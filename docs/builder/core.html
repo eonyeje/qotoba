@@ -346,7 +346,7 @@ svg .ld { fill: var(--fw); font-size: 13px; font-weight: 700; }
     <div class="bar"><b>Top bar, about the whole project</b><span>Back</span><span>Title and path</span><span>Search</span><span>Zoom</span><span>Theme</span><span>Send</span><span>Save version</span></div>
     <div><b>Menu</b><ul><li>Home</li><li>Design (empty)</li><li>Ready to build</li><li>Build reports</li><li>Comments</li><li>Rulings</li><li>Audit</li><li>Glossary</li><li>Settings</li></ul></div>
     <div class="mid"><div><b>The page</b>A designer page is shown here.<br>An empty project has none.</div></div>
-    <div><b>Side panel</b>Comments, and For you: questions from Claude, replies, and what is ready to approve</div>
+    <div><b>Side panel</b>Two tabs: Comments, from you and from the session, and Changes</div>
   </div></div>
   <figcaption><b>The parts of an empty project.</b> This shows what exists, not how the screen will look.</figcaption>
 </figure>
@@ -361,13 +361,21 @@ svg .ld { fill: var(--fw); font-size: 13px; font-weight: 700; }
 <tr><td><b>Home</b></td><td>The core shows what waits for you and what changed. Everything else comes from pages that choose Home</td><td><span class="st good">Agreed</span></td></tr>
 <tr><td><b>Panels that take tabs</b></td><td>The menu and the side panel can each hold extra tabs, added by the page that is open</td><td><span class="st good">Agreed</span></td></tr>
 <tr class="grp"><td colspan="3">Working with Claude</td></tr>
-<tr><td><b>Comments and Send</b></td><td>Comment on any part, then send them together</td><td><span class="st good">Agreed</span></td></tr>
-<tr><td><b>For you</b></td><td>Everything that needs your answer, in one panel</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Comments and Send</b></td><td>Comment on any part, then send them together. The session can start a comment too</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Changes</b></td><td>What changed: before, now and why</td><td><span class="st good">Agreed</span></td></tr>
 <tr class="grp"><td colspan="3">Building and records</td></tr>
 <tr><td><b>Ready to build, Build reports</b></td><td>Each page shows its own panel and its own report there</td><td><span class="st good">Agreed</span></td></tr>
 <tr><td><b>Audit</b></td><td>Who did what and when. The core writes it, and no page can opt out</td><td><span class="st good">Agreed</span></td></tr>
 <tr><td><b>Save version</b></td><td>Puts the design in the repo</td><td><span class="st good">Agreed</span></td></tr>
 <tr><td><b>Rulings, Glossary, Settings</b></td><td>Your rules, the project's words, and its setup</td><td><span class="st good">Agreed</span></td></tr>
+</tbody></table></div>
+<h3>Who starts a comment</h3>
+<p>You or the session can start a comment thread. Both kinds sit together under Comments.</p>
+<div class="tw"><table>
+<thead><tr><th>Started by</th><th>What it is</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td><b>You</b></td><td>A comment</td><td>What you want to say about that part</td></tr>
+<tr><td><b>The session</b></td><td>A comment or a question</td><td>What it noticed or needs to know, always with its recommendation</td></tr>
 </tbody></table></div>
 <details class="more"><summary>The smaller features, and which builder each comes from</summary><div class="in">
 <div class="tw"><table>
@@ -420,12 +428,12 @@ svg .ld { fill: var(--fw); font-size: 13px; font-weight: 700; }
     <div class="tabs"><h4>A screen page is open</h4>
       <div><div class="strip"><span>Menu</span><span class="own">Tree</span></div>Header<br>Player card<br>&nbsp;&nbsp;Photo<br>&nbsp;&nbsp;Rating</div>
       <div class="mid">The screen being designed</div>
-      <div><div class="strip"><span>Comments</span><span>For you</span><span class="own">Palette</span></div>Text, button, picture, card, list</div>
+      <div><div class="strip"><span>Comments</span><span>Changes</span><span class="own">Palette</span></div>Text, button, picture, card, list</div>
     </div>
     <div class="tabs"><h4>Rulings is open</h4>
       <div><div class="strip"><span>Menu</span></div>Home, Design, Rulings, Audit</div>
       <div class="mid">Your rules</div>
-      <div><div class="strip"><span>Comments</span><span>For you</span></div>Comments on this page</div>
+      <div><div class="strip"><span>Comments</span><span>Changes</span></div>Comments on this page</div>
     </div>
   </div>
   <figcaption><b>Blue tabs belong to the page.</b> They come and go with it. The other tabs are the core's and are always there.</figcaption>
@@ -437,7 +445,7 @@ svg .ld { fill: var(--fw); font-size: 13px; font-weight: 700; }
 <tr><td><b>Only while its page is open</b></td><td>Leaving the page takes its tabs away</td><td><span class="st good">Agreed</span></td></tr>
 <tr><td><b>Hidden with the panel</b></td><td>Hiding the side panel hides the palette too</td><td><span class="st good">Agreed</span></td></tr>
 <tr><td><b>The core's tabs come first</b></td><td>A page can't remove, rename or replace them</td><td><span class="st warn">Proposed</span></td></tr>
-<tr><td><b>Counts stay in sight</b></td><td>Comments still shows how many are waiting while you use the palette</td><td><span class="st warn">Proposed</span></td></tr>
+<tr><td><b>Counts stay in sight</b></td><td>Comments and Changes still show how many are waiting while you use the palette</td><td><span class="st warn">Proposed</span></td></tr>
 <tr><td><b>It remembers your tab</b></td><td>Come back to a page and the tab you last used there is open. On a page without that tab, the core's first tab shows</td><td><span class="st warn">Proposed</span></td></tr>
 </tbody></table></div>
 <details class="more"><summary>Who does what <span class="st warn">Proposed</span></summary><div class="in">
@@ -490,7 +498,7 @@ svg .ld { fill: var(--fw); font-size: 13px; font-weight: 700; }
 <figure>
   <div class="canvas"><div class="flow">
     <div class="n"><b>Being discussed</b>A comment or question is open, so it can't be approved</div>
-    <div class="n"><b>Ready to approve</b>Nothing is open. It is listed in For you</div>
+    <div class="n"><b>Ready to approve</b>Nothing is open. Home lists it as waiting for you</div>
     <div class="n hl"><b>Approved</b>The exact design is kept</div>
     <div class="n d"><b>Reopened</b>It, or something it relies on, changed later</div>
   </div></div>
