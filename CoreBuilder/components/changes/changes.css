@@ -1,0 +1,13 @@
+/* A change: before, now, and the marks on the page. */
+.fb .changed { box-shadow: -3px 0 0 var(--good); border-radius: 0; }
+.fb tr.changed { box-shadow: none; }
+.fb tr.changed > td:first-child { box-shadow: inset 3px 0 0 var(--good); }
+.fb button.tag { min-height: 0; padding: 1px 7px; margin-left: 8px; font: 700 12px/1.4 var(--display); color: var(--good); border: 1px solid var(--good); border-radius: 99px; vertical-align: 2px; }
+.fb .n.chg { background: var(--good); color: var(--surface); }
+.fb .was { border-left: 4px solid var(--bad); background: color-mix(in srgb, var(--bad) 8%, transparent); }
+.fb .is { border-left: 4px solid var(--good); background: color-mix(in srgb, var(--good) 9%, transparent); }
+.fb .was, .fb .is { border-radius: 0 7px 7px 0; padding: 7px 10px; margin-top: 7px; font-size: 14.5px; overflow-x: auto; }
+.fb .was > small, .fb .is > small { display: block; font-weight: 700; }
+.fb .was table, .fb .is table { font-size: 14px; }
+.fb .was h3, .fb .is h3 { margin: 2px 0; }
+.fb .lone, .fb .lone tbody, .fb .lone tr, .fb .lone td { display: block; border: 0; padding: 1px 0; }

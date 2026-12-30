@@ -1,0 +1,10 @@
+/* The Requests page. */
+.fb .req { border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); margin: 0 0 9px; }
+.fb .req .head { display: block; width: 100%; text-align: left; white-space: normal; padding: 12px 16px; font: inherit; border-radius: 10px; }
+.fb .req .head b { display: block; font-family: var(--display); line-height: 1.35; }
+.fb .req .in { padding: 0 16px 14px; }
+.fb .req .in p { margin: 6px 0; }
+.fb .req .words { white-space: pre-wrap; }
+.fb .req.on { border-color: var(--accent); }
+.fb .sheet > .headed:has(.pick) { margin: 18px 0 12px; }
+.fb .pick button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }

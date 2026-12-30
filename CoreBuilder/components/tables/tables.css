@@ -1,0 +1,21 @@
+/* What the standard pages are made of: tables, headings, figures and states. */
+.fb .headed { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: space-between; }
+.fb .headed h2, .fb .headed h3, .fb .headed p { margin: 0; }
+.fb .headed .btns { margin: 0; }
+.fb .sheet > .headed:has(h2) { margin: 34px 0 10px; }
+.fb .sheet h2 .n { display: inline-block; margin-left: 9px; padding: 1px 9px; border-radius: 99px; background: var(--accent); color: var(--surface); font-size: 14px; vertical-align: 3px; }
+.fb .work td:first-child { white-space: nowrap; }
+.fb input[type="checkbox"] { width: 18px; height: 18px; margin: 2px 0; accent-color: var(--accent); vertical-align: -3px; }
+.fb .work details.more { margin: 0; border: 0; padding: 0; background: none; }
+.fb .work details.more summary { padding: 0; }
+.fb .state { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; margin: 12px 0; font-size: 15.5px; }
+.fb .state.last { background: var(--sunk); }
+.fb .state.bad { box-shadow: inset 4px 0 0 var(--bad); }
+.fb .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 10px; margin: 14px 0 18px; }
+.fb .tile { border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); padding: 12px 16px; }
+.fb .tile b { display: block; font: 700 25px/1.2 var(--display); }
+.fb .tile span { font-size: 14.5px; color: var(--ink2); line-height: 1.35; display: block; margin-top: 3px; }
+.fb .tile.bad { box-shadow: inset 4px 0 0 var(--bad); }
+.fb .state .headed { flex-wrap: nowrap; }
+.fb .state .headed p { overflow-wrap: anywhere; }
+.fb td .btns { margin: 0; }

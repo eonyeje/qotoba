@@ -1,0 +1,17 @@
+/* Pages and files as a tree. */
+.fb .files, .fb .files ul { list-style: none; max-width: none; margin: 0; padding: 0; }
+.fb .files { margin: 10px 0 14px; font-size: 16px; }
+.fb .files li { margin: 0; }
+.fb .files li ul { margin-left: 12px; padding-left: 8px; border-left: 1px solid var(--rule); }
+.fb .files .row { display: flex; align-items: center; gap: 8px; min-height: 32px; border-radius: 6px; }
+.fb .files .row:hover { background: var(--sunk); }
+.fb .files .name { min-width: 0; overflow-wrap: anywhere; line-height: 1.3; }
+.fb .files .row small { margin-left: auto; padding-left: 10px; text-align: right; color: var(--ink2); font-size: 14px; }
+.fb .files .n { flex: none; padding: 0 8px; border-radius: 99px; background: var(--sunk); color: var(--ink2); font-size: 13px; line-height: 20px; }
+.fb .files input[type="checkbox"] { flex: none; margin: 0; }
+.fb .files .nofold { flex: none; width: 24px; }
+.fb .files button.fold { flex: none; width: 24px; min-height: 32px; padding: 0; border: 0; display: grid; place-items: center; color: var(--ink3); background: none; }
+.fb .files button.fold::before { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateX(-1px) rotate(-45deg); }
+.fb .files button.fold[aria-expanded="true"]::before { transform: translateY(-2px) rotate(45deg); }
+.fb tr.under > td { white-space: normal; background: var(--surface); }
+@media (max-width: 860px) { .fb .files .row { min-height: 42px; } .fb .files button.fold { width: 34px; min-height: 42px; } .fb .files .nofold { width: 34px; } }

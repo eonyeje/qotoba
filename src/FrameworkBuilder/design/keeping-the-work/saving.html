@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undo and comparing</title>
+<meta name="group" content="Keeping the work">
+<meta name="order" content="120">
+<link rel="stylesheet" href="../../../../CoreBuilder/components/look/look.css">
+</head>
+<body>
+<h1>Undo and comparing</h1>
+<section data-kind="text" data-id="saving-what">
+<p class="say">Your work is kept in the artifact as you go. Commit and Push, on the <a href="#repository">Repository page</a>, put it in the repo.</p>
+</section>
+<section data-kind="table" data-id="saving-kinds">
+<div class="tw"><table>
+<thead><tr><th>Kind</th><th>What it covers</th><th>Kept by</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="saving-kinds-undo-and-redo"><td><b>Undo and redo</b></td><td>Your own small steps before you press Send</td><td>The Builder</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="saving-kinds-save-version"><td><b>Commit and Push</b></td><td>Ready designs, custom designers and code</td><td>Git, in the product's repo</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="saving-kinds-joining-before-a-save"><td><b>Joining</b></td><td>Work someone else pushed first. If the same part changed twice, you choose, and nothing goes in until you have</td><td>Git, through the session</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="saving-kinds-builder-releases"><td><b>The core</b></td><td><code>CoreBuilder</code>. A project gets a newer one only when you choose to</td><td>Git, in the Qotoba repo and in each product's own</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="text" data-id="saving-word">
+<div class="note decision"><span class="eyebrow">Agreed</span><p>Pressing Commit or Push is your word to do it, for designs and code alike. Push also merges into main.</p></div>
+</section>
+<section data-kind="text" data-id="saving-compare">
+<h3>Comparing two versions</h3>
+<p>You asked for side by side and for colours. Because every part has a fixed identity, the core can compare part by part, not line by line.</p>
+</section>
+<section data-kind="html" data-id="saving-compare-picture">
+<figure>
+  <div class="canvas"><div class="diff">
+    <div><h4>As last built</h4>
+      <div class="c">Player's name and photo</div><div class="c chg">Rating out of 10</div><div class="c rem">Shirt number</div><div class="c none">Not there yet</div></div>
+    <div><h4>Now</h4>
+      <div class="c">Player's name and photo</div><div class="c chg">Rating out of 5 stars</div><div class="c none">Removed</div><div class="c add">Matches played</div></div>
+  </div></div>
+  <figcaption><b>Side by side, in colour.</b> An invented example. Amber is changed, red removed, green added.</figcaption>
+</figure>
+</section>
+<section data-kind="fold" data-id="saving-compare-how">
+<details class="more"><summary>How comparing would work <span class="st warn">Proposed</span></summary><div class="in">
+<ul>
+<li><b>What to compare:</b> now with what was last built, or any two saved versions.</li>
+<li><b>Ready-made parts</b> get the colours without extra work.</li>
+<li><b>Special designers</b>, such as a process diagram, supply their own comparison. Without one, you see the two side by side with no colours.</li>
+<li><b>Older versions</b> have to be fetched by the session, so they aren't instant.</li>
+</ul>
+</div></details>
+</section>
+<section data-kind="fold" data-id="saving-alone">
+<details class="more"><summary>When no session is listening, or a press fails <span class="st warn">Proposed</span></summary><div class="in">
+<p>Each button asks the session to do the work. If none is listening, it says "Waiting for a session" and starts when one connects. A busy session starts when it finishes what it is doing. If the push fails, it says so and keeps the commits marked as not pushed. Every press is written to Audit.</p>
+</div></details>
+</section>
+<section data-kind="table" data-id="saving-reach">
+<h3>How a press reaches the session</h3>
+<p>This was tested with Save version. Commit, Push, Update and Build reach it the same way. Each press leaves a note on the page, so finished ones need clearing away.</p>
+<div class="tw"><table>
+<thead><tr><th>When you press Save version</th><th>What happened in the test</th></tr></thead>
+<tbody>
+<tr data-id="saving-reach-the-session-is-idle"><td><b>The session is idle</b></td><td>It wakes, saves, and answers in a note beside the button</td></tr>
+<tr data-id="saving-reach-the-session-is-busy"><td><b>The session is busy</b></td><td>The request waits until it finishes. In the test that took about two minutes</td></tr>
+<tr data-id="saving-reach-you-press-again-meanwhile"><td><b>You press again meanwhile</b></td><td>One save covers both presses</td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="fold" data-id="saving-tried">
+<details class="more"><summary>What was tried</summary><div class="in">
+<div class="tw"><table>
+<thead><tr><th>Test</th><th>What was shown</th><th>Result</th></tr></thead>
+<tbody>
+<tr data-id="saving-tried-new-release"><td><b>New release</b></td><td>A product moved to a release that stores text differently. Its design data and approvals were untouched</td><td><span class="st good">Tried</span></td></tr>
+</tbody></table></div>
+<p>Three faults were found. The last one still needs a rule.</p>
+<div class="tw"><table>
+<thead><tr><th>Fault found</th><th>What the core must do</th></tr></thead>
+<tbody>
+<tr data-id="saving-fault-making-a-choice-blocked-its"><td><b>Making a choice blocked its own merge.</b> The choice was written to Audit, which then counted as unsaved work</td><td>Leave Audit out of "is everything saved?"</td></tr>
+<tr data-id="saving-fault-the-count-of-unsaved-changes"><td><b>The count of unsaved changes was too high.</b> One edit and one approval showed as 3</td><td>Leave Audit out of the count too</td></tr>
+<tr data-id="saving-fault-a-save-request-doesn-t"><td><b>A save request doesn't count as your word.</b> It reaches the session marked as sent by the page's code, and a session is told not to commit on that alone</td><td>Put your rule, that Save version means commit and push the design, in the instructions every session starts with</td></tr>
+</tbody></table></div>
+<p>Refused, with nothing changed:</p>
+<ul>
+<li>a session writing over something that changed after it last read it</li>
+<li>opening a part made with a newer release, which says "Update to open it"</li>
+<li>saving when the same part was changed twice on one branch, until a choice was made</li>
+</ul>
+<p>Unfinished code on the machine was left alone by every save.</p>
+</div></details>
+</section>
+<section data-kind="fold" data-id="saving-not-tried">
+<details class="more"><summary>What the tests don't show</summary><div class="in">
+<ul>
+<li><b>The rule for save requests.</b> The test save was covered by your request to run the test. Whether a rule in the session's instructions is enough has not been tried.</li>
+<li><b>No session at all.</b> The page has a message for it, but a session was always there.</li>
+<li><b>A closed app.</b> The session on the PC was open throughout. Waking a cloud session from the page wasn't tried.</li>
+<li><b>Size.</b> The design had two pages. The limits on a large design, and how Audit is grouped, weren't tested.</li>
+</ul>
+</div></details>
+</section>
+</body>
+</html>

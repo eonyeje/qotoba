@@ -1,0 +1,9 @@
+/* Commit and Push in the top bar, and the list of what goes in. */
+.fb .one { display: inline-flex; }
+.fb .one button:not(:last-child) { border-radius: 7px 0 0 7px; }
+.fb .one button + button { border-radius: 0 7px 7px 0; border-left: 0; padding: 8px; }
+.fb .ask { position: absolute; right: 12px; top: calc(100% + 4px); z-index: 7; width: min(330px, calc(100vw - 24px)); background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; box-shadow: 0 10px 34px #0005; font-size: 15px; }
+.fb .ask ul { margin: 8px 0; padding-left: 20px; }
+.fb .ask .what { max-height: min(50vh, 420px); overflow: auto; margin: 6px -4px; }
+.fb .ask .what .files { font-size: 15px; margin: 0; }
+.fb .ask > button { display: block; width: 100%; text-align: left; }

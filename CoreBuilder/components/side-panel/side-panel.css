@@ -1,0 +1,23 @@
+/* The panel on the right, and the cards in it. */
+.fb .side { grid-area: 1 / 3; width: 372px; border-left: 1px solid var(--rule); background: var(--surface); display: grid; grid-template-rows: auto auto minmax(0, 1fr); min-height: 0; }
+.fb .tabs1 { display: flex; gap: 2px; padding: 8px 8px 0; border-bottom: 1px solid var(--rule); align-items: end; }
+.fb .tabs1 button { border-radius: 7px 7px 0 0; border-bottom: 3px solid transparent; }
+.fb .tabs1 button[aria-selected="true"] { border-bottom-color: var(--accent); }
+.fb .tabs1 .x { margin-left: auto; }
+.fb .scope { margin: 0 0 10px; color: var(--ink2); font-size: 14px; }
+.fb .list { overflow-y: auto; padding: 10px 14px 40px; font-size: 15px; line-height: 1.45; }
+.fb .list h3 { font-size: 14px; margin: 18px 0 6px; color: var(--ink2); }
+.fb .list h3:first-of-type { margin-top: 4px; }
+.fb .card { border: 1px solid var(--rule); border-radius: 9px; padding: 10px 12px; margin-bottom: 9px; overflow-wrap: anywhere; }
+.fb .card.now { border-color: var(--accent); }
+.fb .card a.at { display: block; font: 700 13.5px/1.3 var(--display); margin-bottom: 5px; text-decoration: none; }
+.fb .card a.at:hover { text-decoration: underline; }
+.fb .msg { margin: 6px 0 0; white-space: pre-wrap; }
+.fb .msg + .msg { border-top: 1px dashed var(--rule); padding-top: 6px; }
+.fb .msg small, .fb .card small { color: var(--ink3); font-size: 13px; }
+.fb .msg.rec { background: var(--sunk); border-radius: 7px; padding: 7px 10px; }
+.fb .reach { font: 700 12.5px/1.3 var(--display); color: var(--ink2); }
+
+@media (max-width: 1180px) {
+  .fb .side { grid-area: auto; position: absolute; inset: 0 0 0 auto; width: min(400px, 100%); z-index: 4; box-shadow: 0 0 40px #0004; }
+}

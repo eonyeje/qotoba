@@ -1,0 +1,29 @@
+/* The bar at the top. */
+.fb .top { display: flex; align-items: center; gap: 4px; padding: 7px 12px; border-bottom: 1px solid var(--rule); background: var(--surface); position: relative; z-index: 5; }
+.fb .where { flex: 1; min-width: 0; padding: 0 8px; font-family: var(--display); line-height: 1.25; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14.5px; color: var(--ink2); }
+/* A long path gives way before the name of the page you are on does. */
+.fb .where { display: flex; }
+.fb .where .path { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.fb .where b { flex: 0 0 auto; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.fb .where a { color: var(--ink2); text-decoration: none; }
+.fb .where a:hover { text-decoration: underline; }
+.fb .where b { color: var(--ink); }
+.fb .where i { font-style: normal; color: var(--ink3); padding: 0 6px; }
+.fb .tools { display: flex; align-items: center; gap: 4px; }
+.fb .saved { font-size: 13.5px; color: var(--ink3); padding: 0 6px; white-space: nowrap; }
+.fb .only { display: none; }
+.fb .also { margin-left: 8px; }
+
+@media (max-width: 760px) {
+  .fb .also, .fb .also + .n { display: none; }
+  .fb .top { padding: 6px 8px; gap: 2px; }
+  .fb .top button { padding: 8px 9px; }
+  .fb .only { display: inline-block; }
+  .fb .tools:not(.open) { display: none; }
+  .fb .tools { position: absolute; right: 8px; top: calc(100% + 4px); flex-direction: column; align-items: stretch; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 8px; box-shadow: 0 8px 30px #0004; min-width: 200px; }
+  .fb .tools .saved { white-space: normal; padding: 4px 10px; }
+  .fb .top { flex-wrap: wrap; }
+  .fb .where { order: 9; flex: 1 0 100%; padding: 2px 9px 4px; }
+  .fb #back { margin-right: auto; }
+  .fb .path a:first-child, .fb .path i:first-of-type { display: none; }
+}

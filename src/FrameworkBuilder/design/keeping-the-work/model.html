@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How work moves</title>
+<meta name="group" content="Keeping the work">
+<meta name="order" content="100">
+<link rel="stylesheet" href="../../../../CoreBuilder/components/look/look.css">
+</head>
+<body>
+<h1>How work moves</h1>
+<section data-kind="text" data-id="model-what">
+<p class="say">It works like any code project, with one difference: the Builder takes the place of the IDE, and the designs are the source.</p>
+</section>
+<section data-kind="html" data-id="model-steps">
+<figure>
+  <div class="canvas"><div class="flow">
+    <div class="n"><b>Design</b>Change pages and comment</div>
+    <div class="n"><b>Ready</b>Every change seen and every comment closed</div>
+    <div class="n"><b>Build</b>Generate the code, test it and run it</div>
+    <div class="n hl"><b>Commit</b>Designs, designers and code go into the repo together</div>
+    <div class="n"><b>Push</b>Merged with main, and sent to origin</div>
+  </div></div>
+  <figcaption><b>The whole path.</b> A project with only designs, such as Gubernia, skips Build.</figcaption>
+</figure>
+</section>
+<section data-kind="table" data-id="model-compare">
+<p>The <b>working copy</b> is the session's own copy of the repo. It is on a PC or in the cloud, wherever the session runs.</p>
+<div class="tw"><table>
+<thead><tr><th>Traditional</th><th>Here</th><th>Where the result is</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="model-compare-update"><td><b>Clone or pull</b></td><td><b>Update</b> brings in main, and loads its designers and designs into the artifact</td><td>Working copy and artifact</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="model-compare-design"><td><b>Edit in the IDE</b></td><td>Design and comment in the Builder</td><td>Artifact</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="model-compare-accept"><td><b>The code is ready</b></td><td>The page is <b>ready</b>: every change is seen and every comment closed</td><td>Artifact</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="model-compare-build"><td><b>Build and run</b></td><td><b>Build</b>, on the Build page</td><td>Working copy, not committed yet</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="model-compare-commit"><td><b>Commit</b></td><td><b>Commit</b></td><td>The working copy's own repo</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="model-compare-push"><td><b>Merge and push</b></td><td><b>Push</b></td><td>Origin main</td><td><span class="st good">Agreed</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="table" data-id="model-rules">
+<h3>What is different</h3>
+<div class="tw"><table>
+<thead><tr><th>Rule</th><th>Why</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="model-rules-unaccepted"><td><b>Designs that aren't ready never reach the repo</b></td><td>They are like code with bugs</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="model-rules-designers"><td><b>The designers change like the source</b></td><td>The IDE is part of the project. Updating from main can change your designers too</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="model-rules-design-first"><td><b>Code changes only through the design</b></td><td>If someone edits generated code directly, the design no longer describes the app. A fix found in the code goes back into the design before Commit</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="model-rules-code-kept"><td><b>Generated code is committed too</b></td><td>Generating twice doesn't give identical code</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="model-rules-merge"><td><b>Designs merge first</b></td><td>The code they affect is then built and tested again</td><td><span class="st warn">Proposed</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="fold" data-id="model-large">
+<details class="more"><summary>Large files, such as pictures and sound <span class="st warn">Proposed</span></summary><div class="in">
+<p>They go in the repo, with Git's large file support. A network drive keeps no matching history, so an old version of the app could pick up a newer file, and a cloud session can't reach it.</p>
+<p>The costs are paid storage as it grows, and that two people can't merge the same picture, so one of them has to lock it.</p>
+</div></details>
+</section>
+</body>
+</html>

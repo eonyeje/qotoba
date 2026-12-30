@@ -1,0 +1,4 @@
+/* The Builder versions page. */
+.fb .vers { border: 1px solid var(--rule); background: var(--surface); border-radius: 9px; padding: 14px 16px; margin-bottom: 12px; }
+.fb .vers p { margin: 4px 0 10px; }
+.fb .vers.bad { box-shadow: inset 4px 0 0 var(--bad); }

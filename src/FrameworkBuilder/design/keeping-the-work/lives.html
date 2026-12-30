@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where everything lives</title>
+<meta name="group" content="Keeping the work">
+<meta name="order" content="110">
+<link rel="stylesheet" href="../../../../CoreBuilder/components/look/look.css">
+</head>
+<body>
+<h1>Where everything lives</h1>
+<section data-kind="text" data-id="lives-what">
+<p class="say">The artifact is where you work. The repos are where everything is kept, so losing an artifact loses only what wasn't committed.</p>
+</section>
+<section data-kind="html" data-id="lives-map">
+<figure>
+  <div class="canvas">
+  <svg viewBox="0 0 800 440" role="img" aria-label="Two repos at the top, the Claude Code session in the middle and the artifact at the bottom. Code goes down from the repos to the app. Ready designs go up from the database to the product's repo.">
+    <defs>
+      <marker id="ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--apps)"/></marker>
+      <marker id="ad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--fw)"/></marker>
+    </defs>
+    <rect class="bx" x="20" y="14" width="330" height="92" rx="9"/>
+    <text class="t" x="38" y="42">Qotoba repo</text>
+    <text class="s" x="38" y="66">CoreBuilder, the one folder</text>
+    <text class="s" x="38" y="86">that every product copies</text>
+    <rect class="bx" x="450" y="14" width="330" height="92" rx="9"/>
+    <text class="t" x="468" y="42">The product's repo</text>
+    <text class="s" x="468" y="66">Its copy of CoreBuilder, its own</text>
+    <text class="s" x="468" y="86">designers, ready designs, its code</text>
+    <rect class="ses" x="20" y="184" width="760" height="58" rx="9"/>
+    <text class="t" x="38" y="208">Claude Code session</text>
+    <text class="s" x="38" y="228">Carries things both ways. The Builder can't reach a repo by itself.</text>
+    <path class="code" d="M130 108V180" marker-end="url(#ac)"/><text class="lc" x="142" y="150">code</text>
+    <path class="code" d="M500 108V180" marker-end="url(#ac)"/><text class="lc" x="512" y="150">code</text>
+    <path class="dat" d="M660 180V110" marker-end="url(#ad)"/><text class="ld" x="672" y="150">ready designs</text>
+    <rect class="bx" x="20" y="318" width="760" height="112" rx="9"/>
+    <text class="t" x="38" y="416">Artifact</text>
+    <text class="s" x="110" y="416">open on any machine or phone with your account</text>
+    <rect x="38" y="332" width="330" height="58" rx="7" fill="var(--surface)" stroke="var(--apps)"/>
+    <text class="t" x="54" y="356">The app</text><text class="s" x="54" y="376">a published copy of the code</text>
+    <rect x="432" y="332" width="330" height="58" rx="7" fill="var(--surface)" stroke="var(--fw)"/>
+    <text class="t" x="448" y="356">Its database</text><text class="s" x="448" y="376">the live design, comments and Audit</text>
+    <path class="code" d="M203 244V328" marker-end="url(#ac)"/><text class="lc" x="215" y="286">published</text>
+    <path class="dat" d="M597 328V248" marker-start="url(#ad)" marker-end="url(#ad)"/><text class="ld" x="609" y="286">reads and writes</text>
+    <path class="dat" d="M372 361H428" marker-start="url(#ad)" marker-end="url(#ad)"/>
+  </svg></div>
+  <figcaption><b>Blue is code, green is design data.</b> Designer code goes down to the artifact. Designs are changed in the database, and go up to the repo when you commit.</figcaption>
+</figure>
+</section>
+<section data-kind="table" data-id="lives-folders">
+<h3>The folders in a repo</h3>
+<div class="tw"><table>
+<thead><tr><th>Folder</th><th>What it holds</th><th>When the core changes</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="lives-folders-core"><td><b>CoreBuilder</b></td><td>The Builder itself, the same in every product</td><td>Replaced whole. Nobody edits it inside a product</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="lives-folders-parts"><td><b>A folder for each part</b></td><td>Inside CoreBuilder. Each component and page has its own, with its code, styles, checks and a short guide</td><td>Comes with CoreBuilder</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="lives-folders-product"><td><b>The product's folder</b></td><td>Its name and settings, its designs and its own designers. Any name and place</td><td>Not touched</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="table" data-id="lives-places">
+<div class="tw"><table>
+<thead><tr><th>What</th><th>Kept in</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="lives-places-core-and-base-designers"><td><b>Core and shared designers</b></td><td>Made in the Qotoba repo, in <code>CoreBuilder</code>. Every product has a copy</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="lives-places-custom-designers"><td><b>Custom designers</b></td><td>The product's repo</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="lives-places-design-data"><td><b>Design data</b></td><td>The artifact while you work. The product's repo once ready and committed</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="lives-places-generated-code"><td><b>Generated code</b></td><td>The session's working copy after Build, on a PC or in the cloud. The product's repo once committed. It is never in the artifact</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="lives-places-comments-and-audit"><td><b>Comments, Changes and Audit</b></td><td>The artifact. Those of a ready page are committed with it, as long as the repo is private. Open comments stay in the artifact</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="lives-places-list-of-pages-names-and"><td><b>List of pages, names and order</b></td><td>With the design data, in both</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="lives-places-which-release-and-which-artifact"><td><b>Which core and which artifact</b></td><td>In the product's folder: a note of the core it has, and a small file for each branch that names its artifact</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="text" data-id="lives-here">
+<h3>For this Builder, both repos are one</h3>
+<p>Its product is the Builder itself. So the Qotoba repo has <code>CoreBuilder</code>, where the core is made, and <code>src/FrameworkBuilder</code>, with only this project's settings and designs. The designs are in folders that <a href="#repository-folders">follow the menu</a>. That repo is public, so comments and Audit stay in the artifact for now.</p>
+</section>
+<section data-kind="fold" data-id="lives-deleted">
+<details class="more"><summary>If the artifact is deleted <span class="st good">Tried</span></summary><div class="in">
+<p>Everything it needs is in the product's repo. A session makes a new artifact from <code>CoreBuilder</code> and the product's own designers, and loads the committed designs into it. You lose only what changed since your last Push. The Builder gets a new link.</p>
+</div></details>
+</section>
+<section data-kind="fold" data-id="lives-changes">
+<details class="more"><summary>What happens when something changes</summary><div class="in">
+<ul>
+<li><b>You or Claude change a design:</b> it goes to the database and shows on the open page. Nothing is published.</li>
+<li><b>A designer's code changes:</b> the session publishes the app again and the page reloads. The design isn't touched.</li>
+<li><b>You go back to an older design:</b> the session reads it from the repo and writes it into the database.</li>
+</ul>
+<p>Designs are always changed in the database first. If the repo copy could be edited too, the two would drift apart.</p>
+</div></details>
+</section>
+<section data-kind="fold" data-id="lives-release">
+<details class="more"><summary>A new product, and a newer core <span class="st good">Agreed</span> <span class="st built">Built</span></summary><div class="in">
+<ul>
+<li><b>New product:</b> a session copies <code>CoreBuilder</code> into its repo and runs one command. That makes an empty project and prepares the artifact.</li>
+<li><b>Newer core:</b> a session replaces the whole <code>CoreBuilder</code> folder, runs the checks and updates the artifact. Designs, comments and history stay as they are.</li>
+<li><b>If somebody edited the core in a product:</b> the update stops and names the files, because it would undo that edit. The change is asked for in Qotoba, so that every product gets it.</li>
+<li><b>If the new core does not start:</b> the artifact still has the one before it.</li>
+</ul>
+</div></details>
+</section>
+<section data-kind="fold" data-id="lives-tried">
+<details class="more"><summary>What was tried</summary><div class="in">
+<div class="tw"><table>
+<thead><tr><th>Test</th><th>What was shown</th><th>Result</th></tr></thead>
+<tbody>
+<tr data-id="lives-tried-save-and-restore"><td><b>Save and restore</b></td><td>A save joined work another session had pushed, even when a push arrived halfway through. A new artifact built only from the repos matched the first in every page, comment and Audit entry</td><td><span class="st good">Tried</span></td></tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead><tr><th>Fault found</th><th>What the core must do</th></tr></thead>
+<tbody>
+<tr data-id="lives-fault-untouched-files-looked-changed-two"><td><b>Untouched files looked changed.</b> Two copies of the repo ended their lines differently</td><td>Set one line ending in every product's repo when it is created</td></tr>
+</tbody></table></div>
+<p>Refused, with nothing changed:</p>
+<ul>
+<li>a product's designer with the same file name as a base designer</li>
+</ul>
+<p>Not shown: <b>A real loss.</b> The first artifact was not deleted. The second was built without using it.</p>
+</div></details>
+</section>
+</body>
+</html>

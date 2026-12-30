@@ -1,0 +1,2 @@
+# One line ending on every machine, so an untouched file never looks changed
+* text=auto eol=lf

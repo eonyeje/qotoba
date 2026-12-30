@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Several sessions</title>
+<meta name="group" content="Keeping the work">
+<meta name="order" content="130">
+<link rel="stylesheet" href="../../../../CoreBuilder/components/look/look.css">
+</head>
+<body>
+<h1>Several sessions</h1>
+<section data-kind="text" data-id="sessions-what">
+<p class="say">Normally a product has one artifact and one session. The design must also allow more of each, in the cloud or on a device.</p>
+</section>
+<section data-kind="html" data-id="sessions-branches">
+<figure>
+  <div class="canvas">
+  <svg viewBox="0 0 800 350" role="img" aria-label="The main branch runs across the middle. Two branches leave it, one for the design language and one for the database philosophy, each with its own artifact and session. Both merge back into main.">
+    <path d="M30 175H770" stroke="var(--ink3)" stroke-width="3" fill="none"/>
+    <text class="t" x="30" y="163">main</text>
+    <path d="M130 175C180 175 180 84 235 84H560C615 84 615 175 660 175" stroke="var(--lang)" stroke-width="3" fill="none"/>
+    <path d="M130 175C180 175 180 266 235 266H640C690 266 690 175 725 175" stroke="var(--fw)" stroke-width="3" fill="none"/>
+    <g fill="var(--surface)" stroke-width="3">
+      <circle cx="130" cy="175" r="7" stroke="var(--ink3)"/>
+      <circle cx="290" cy="84" r="6" stroke="var(--lang)"/><circle cx="410" cy="84" r="6" stroke="var(--lang)"/><circle cx="530" cy="84" r="6" stroke="var(--lang)"/>
+      <circle cx="330" cy="266" r="6" stroke="var(--fw)"/><circle cx="560" cy="266" r="6" stroke="var(--fw)"/>
+      <circle cx="660" cy="175" r="7" stroke="var(--ink3)"/><circle cx="725" cy="175" r="7" stroke="var(--ink3)"/>
+    </g>
+    <text class="t" x="235" y="36">Design language</text><text class="s" x="235" y="57">its own branch, artifact and session, in the cloud</text>
+    <text class="t" x="235" y="303">Database philosophy</text><text class="s" x="235" y="324">its own branch, artifact and session, on your PC</text>
+    <text class="s" x="225" y="200">Both start from the same main</text>
+    <text class="s" x="652" y="150">Merged when you push</text>
+  </svg></div>
+  <figcaption><b>Your two-machine example.</b> Each dot on a branch is a commit. Neither side can disturb the other.</figcaption>
+</figure>
+</section>
+<section data-kind="table" data-id="sessions-rules">
+<div class="tw"><table>
+<thead><tr><th>Rule</th><th>What it means</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="sessions-rules-two-artifacts-are-possible"><td><b>Two artifacts are possible</b></td><td>Not the normal way of working, but the design must allow it</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="sessions-rules-cloud-or-device"><td><b>Cloud or device</b></td><td>A product can have sessions in either, or both</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="sessions-rules-one-artifact-for-each-branch"><td><b>One artifact for each branch</b></td><td>A small file for each branch names its artifact</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="sessions-rules-each-dev"><td><b>Each developer has their own</b></td><td>Artifact, session and working copy, as each has their own IDE today</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="sessions-rules-one-session-answers-send"><td><b>One session answers Send</b></td><td>For each artifact. Other sessions can still build and test on its branch</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="sessions-rules-merging-into-main-waits-for"><td><b>Merging into main waits for you</b></td><td>It happens only when you press Push</td><td><span class="st good">Agreed</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="table" data-id="sessions-work">
+<h3>Which session can do what</h3>
+<p>So a cloud session can write the code and push it, and a session on a device can then fetch it, run the UI tests and push the report. Both use the same branch, which is why each has to update before it pushes.</p>
+<div class="tw"><table>
+<thead><tr><th>Work</th><th>Cloud</th><th>Device</th></tr></thead>
+<tbody>
+<tr data-id="sessions-work-designing-and-answering-comments"><td>Designing and answering comments</td><td class="free">Yes</td><td class="free">Yes</td></tr>
+<tr data-id="sessions-work-ui-tests-html-product"><td>UI tests, HTML product</td><td class="free">Yes</td><td class="free">Yes</td></tr>
+<tr data-id="sessions-work-ui-tests-windows-product"><td>UI tests, Windows product</td><td class="taken">No</td><td>Windows PC</td></tr>
+<tr data-id="sessions-work-ui-tests-iphone-product"><td>UI tests, iPhone product</td><td class="taken">No</td><td>Mac</td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="fold" data-id="sessions-shown">
+<details class="more"><summary>How the Builder shows this <span class="st warn">Proposed</span></summary><div class="in">
+<p>The core lists the connected sessions, where each one runs and what it can test. Work that needs a device waits and says so, such as "Waiting for a Windows PC". A build report isn't complete until the device tests have run.</p>
+</div></details>
+</section>
+<section data-kind="fold" data-id="sessions-merge">
+<details class="more"><summary>What happens when two branches merge <span class="st warn">Proposed</span></summary><div class="in">
+<ul>
+<li><b>Different pages changed:</b> they join without questions.</li>
+<li><b>The same part changed in both:</b> you see the two side by side in colour and choose.</li>
+<li><b>Comments</b> come with their pages.</li>
+<li><b>A ready page</b> stays ready, unless the merge changed it.</li>
+<li><b>The extra artifact</b> is retired once its design is in the main one.</li>
+</ul>
+</div></details>
+</section>
+<section data-kind="fold" data-id="sessions-five">
+<details class="more"><summary>Five things to get right from the start <span class="st warn">Proposed</span></summary><div class="in">
+<p>These would be hard to add later. The merge screen itself can wait until it is needed.</p>
+<ul>
+<li>Each page is saved as its own file.</li>
+<li>Every part and comment has an identity that can't clash. With numbers like C133, two sessions would each make their own C133.</li>
+<li>Audit entries are saved separately, so two histories join without overwriting each other.</li>
+<li>Each branch names its artifact in a file of its own. In one shared file, every merge would clash.</li>
+<li>Both sides have the same version of <code>CoreBuilder</code> before they merge.</li>
+</ul>
+</div></details>
+</section>
+<section data-kind="fold" data-id="sessions-tried">
+<details class="more"><summary>What was tried</summary><div class="in">
+<div class="tw"><table>
+<thead><tr><th>Test</th><th>What was shown</th><th>Result</th></tr></thead>
+<tbody>
+<tr data-id="sessions-tried-branch-and-merge"><td><b>Branch and merge</b></td><td>The one part changed on both sides was shown side by side, and nothing was saved until a choice was made. The branch's comment and approval came across</td><td><span class="st good">Tried</span></td></tr>
+<tr data-id="sessions-tried-cloud-and-device"><td><b>Cloud and device</b></td><td>A cloud session and one on this PC shared one artifact and one branch on GitHub. The cloud session changed the live design and pushed a test report. The save from the PC kept both. Pressing Save version woke the PC session</td><td><span class="st good">Tried</span></td></tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead><tr><th>Fault found</th><th>What the core must do</th></tr></thead>
+<tbody>
+<tr data-id="sessions-fault-every-merge-clashed-in-the"><td><b>Every merge clashed in the settings file.</b> Each branch wrote its own artifact there</td><td>Give each branch a small file of its own</td></tr>
+</tbody></table></div>
+<p>Refused, with nothing changed:</p>
+<ul>
+<li>merging two branches on different releases</li>
+<li>merging while the design has an unsaved edit</li>
+</ul>
+<p>Not shown: <b>UI tests on a device.</b> The cloud session confirmed that it can't run a Windows or iPhone app's. None were run on the PC.</p>
+</div></details>
+</section>
+</body>
+</html>

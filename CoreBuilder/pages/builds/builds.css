@@ -1,0 +1,24 @@
+/* The Build page and its reports. */
+.fb .report { margin: 0 0 10px; scroll-margin-top: 12px; }
+.fb .report h3 { font-size: 21px; }
+.fb .report h3 .st { margin-left: 8px; vertical-align: 3px; }
+.fb .report h4 { margin: 24px 0 6px; font-size: 16.5px; }
+.fb .report .small { margin: 4px 0; }
+.fb .report td .small { margin: 2px 0 0; }
+.fb .better { color: var(--good); }
+.fb .worse { color: var(--bad); }
+.fb .report ul { margin: 4px 0; }
+.fb .report details.more { margin-top: 20px; }
+.fb .report .work td:first-child, .fb .report td { white-space: normal; }
+.fb .report td .st { white-space: nowrap; }
+.fb .trend { margin: 10px 0 14px; }
+.fb .trend svg { display: block; width: 100%; min-width: 0; max-width: 760px; height: auto; }
+.fb .trend text { font: 13px var(--body); fill: var(--ink2); }
+.fb .trend .end { font: 700 16px var(--display); fill: var(--ink); }
+.fb .trend .grid { stroke: var(--rule); }
+.fb .trend .ln { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.fb .trend circle { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+.fb .trend .bad circle { fill: var(--bad); }
+.fb .trend .pt circle.hit { fill: transparent; stroke: none; }
+.fb .trend .pt:hover circle:not(.hit) { stroke: var(--ink); }
+.fb .state.running { box-shadow: inset 4px 0 0 var(--good); }

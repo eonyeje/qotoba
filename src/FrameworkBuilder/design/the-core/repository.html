@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repository Page</title>
+<meta name="group" content="The core">
+<meta name="order" content="61">
+<meta name="build" content="{}">
+<link rel="stylesheet" href="../../../../CoreBuilder/components/look/look.css">
+</head>
+<body>
+<h1>Repository Page</h1>
+<section data-kind="text" data-id="repository-what">
+<p class="say">The design of the standard Repository page. It shows where your work is, and how it moves between the artifact, the working copy and origin.</p>
+</section>
+<section data-kind="table" data-id="repository-parts">
+<div class="tw"><table>
+<thead><tr><th>Part</th><th>What it shows</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="repository-parts-update"><td><b>Update</b></td><td>What is new on main, and who changed it</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="repository-parts-commit"><td><b>Commit</b></td><td>What is waiting: pages, custom designers and code, <a href="#repository-trees">as a tree</a>. A tick leaves one out. What is not ready is shown with what is in the way</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="repository-parts-push"><td><b>Push</b></td><td>The commits that aren't on origin yet</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="repository-parts-history"><td><b>History</b></td><td>Every commit on your branch, also those that changed nothing in the Builder. An earlier version of a page can be opened from here</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="table" data-id="repository-trees">
+<h3>Pages and files as trees</h3>
+<p>Wherever this page lists pages or files. The list under the Commit button is the same.</p>
+<div class="tw"><table>
+<thead><tr><th>Part</th><th>How it works</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="repository-trees-pages"><td><b>Pages</b></td><td>They stand as they do in the menu: sections, pages, and the pages under them</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="repository-trees-files"><td><b>Files</b></td><td>They stand in their folders</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="repository-trees-fold"><td><b>Folding</b></td><td>Everything folds, and says how many it holds. With more than 15 things, it starts folded</td><td><span class="st warn">Proposed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="repository-trees-tick"><td><b>One tick for many</b></td><td>A tick on a section or a folder is for all that is in it. A page with pages under it has a tick of its own</td><td><span class="st warn">Proposed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="repository-trees-commits"><td><b>Commits</b></td><td>A commit says how much it changed, such as "30 pages and 45 other files". Press that to open its tree</td><td><span class="st warn">Proposed</span> <span class="st built">Built</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="table" data-id="repository-button">
+<h3>One button in the top bar</h3>
+<p>The details are on this page. The top bar has shortcuts to what you use most.</p>
+<div class="tw"><table>
+<thead><tr><th>When</th><th>The button</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="repository-button-commit"><td><b>Something can be committed</b></td><td><b>Commit</b>, with a dropdown that also offers <b>Commit and Push</b></td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="repository-button-push"><td><b>Nothing to commit, but some commits aren't pushed</b></td><td><b>Push</b></td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="repository-button-held"><td><b>A page isn't ready</b></td><td>It is greyed out, and the top bar says how many pages are not ready</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="repository-button-none"><td><b>Neither</b></td><td>It is greyed out</td><td><span class="st warn">Proposed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="repository-button-list"><td><b>You press it</b></td><td>It first lists what will go in</td><td><span class="st warn">Proposed</span> <span class="st built">Built</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="table" data-id="repository-update">
+<h3>What Update does</h3>
+<p>Your work in progress and open comments are never overwritten.</p>
+<div class="tw"><table>
+<thead><tr><th>What came in</th><th>What happens</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="repository-update-untouched"><td><b>A page you haven't changed</b></td><td>It is updated</td><td><span class="st warn">Proposed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="repository-update-both"><td><b>A page you both changed</b></td><td>Different parts join by themselves. For the same part, you see both and choose</td><td><span class="st warn">Proposed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="repository-update-designer"><td><b>A custom designer</b></td><td>The page uses the new one, and your design in it stays</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="repository-update-code"><td><b>Code</b></td><td>It joins yours, and what it affects is marked "build again"</td><td><span class="st warn">Proposed</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="table" data-id="repository-folders">
+<h3>Folders follow the menu</h3>
+<p>The pages in the repo are kept in the same tree as you see on the left.</p>
+<div class="tw"><table>
+<thead><tr><th>In the menu</th><th>In the design folder</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="repository-folders-section"><td><b>A section, such as The core</b></td><td>A folder: <code>the-core</code></td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="repository-folders-page"><td><b>A page in it, such as The screen</b></td><td>A file: <code>the-core/screen.html</code></td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="repository-folders-under"><td><b>A page under that page, such as Getting around</b></td><td>A file in a folder named after the page above it: <code>the-core/screen/around.html</code></td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="repository-folders-move"><td><b>A page moves in the menu</b></td><td>Its file moves too, with the files of the pages under it</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="repository-folders-names"><td><b>A page gets a new title</b></td><td>Its file name stays, so its history stays in one place. File names come from the page's fixed id</td><td><span class="st warn">Proposed</span> <span class="st built">Built</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="table" data-id="repository-rules">
+<h3>Rules</h3>
+<div class="tw"><table>
+<thead><tr><th>Rule</th><th>What it means</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="repository-rules-tests"><td><b>Tests before Commit</b></td><td>Generated code can be committed only when its tests passed</td><td><span class="st warn">Proposed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="repository-rules-ready"><td><b>Every page ready first</b></td><td>While a page with something to commit isn't ready, nothing is committed or pushed, not even other pages. A comment on a page with nothing to commit holds nothing</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="repository-rules-push-updates"><td><b>Push updates first</b></td><td>Only if main has moved since your last Update</td><td><span class="st warn">Proposed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="repository-rules-cloud"><td><b>Cloud commits are pointed out</b></td><td>A cloud session's working copy may not outlast the session. The Builder says "2 commits only in this cloud session" until you push</td><td><span class="st warn">Proposed</span> <span class="st built">Built</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="text" data-id="repository-today">
+<p>Two things on this page aren't built yet: updating a custom designer, because there are none, and marking code "build again" after an Update. The Repository page itself is in the menu, under Project.</p>
+</section>
+</body>
+</html>

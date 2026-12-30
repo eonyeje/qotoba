@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a session works with this Builder</title>
+<style>body { font: 17px/1.6 "Source Sans 3", "Segoe UI", system-ui, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px; } table { border-collapse: collapse; width: 100%; } th, td { text-align: left; vertical-align: top; border-bottom: 1px solid #8885; padding: 6px 10px 6px 0; } code { font-size: .92em; } pre { white-space: pre-wrap; background: #8882; padding: 10px; border-radius: 8px; }</style>
+</head>
+<body>
+<h1>How a session works with this Builder</h1>
+<p>For a Claude session that has not used this Builder before. It describes what the Builder does today. What a person asks in the chat always comes before this page.</p>
+
+<h2>What it is</h2>
+<p>A design tool for one product. The owner reads the design pages in the artifact, comments on any part and presses Send. The session changes the design, says what changed and why, and answers. The app is in the artifact's files. The design is in the artifact's database.</p>
+
+<h2>The folders</h2>
+<p>A product's repo has two folders for its Builder.</p>
+<table>
+<thead><tr><th>Folder</th><th>What it holds</th><th>Who changes it</th></tr></thead>
+<tbody>
+<tr><td><code>CoreBuilder/</code></td><td>The Builder itself, the same in every product: <code>components/</code>, <code>pages/</code>, <code>app/</code> (what the parts share), <code>session/</code> (the commands and their tests) and <code>new/</code> (the empty project). Each component and page has a folder of its own, with its code, its styles, its checks and a short guide</td><td>Only the repo where the core is made. In a product it is replaced whole and never edited</td></tr>
+<tr><td>The product's folder, <code>Builder/</code> unless another was named</td><td><code>builder.json</code> (its name, main branch, and in <code>code</code> any folder whose code its builds make), <code>design/</code> (a copy of its pages, in folders that follow the menu: one for each section, and one for the pages under a page) and <code>core.json</code> (which core it has)</td><td>Its own sessions</td></tr>
+</tbody>
+</table>
+
+<h2>A Builder for a new product</h2>
+<ol>
+<li>From any <code>CoreBuilder</code> folder, run <code>new</code>, with the product's repo and its name. It copies the core and makes an empty project. The repo needs its first commit already.</li>
+<li>Run <code>artifact</code>. It gives the title and every file for the artifact. Create the artifact from them, and keep it private.</li>
+<li>Let the artifact use its database (<code>db</code>) and comments (<code>comments</code>).</li>
+<li>Open it. It is empty, and works. Make the first pages with <code>change</code>, as the owner asks for them.</li>
+</ol>
+
+<h2>Bringing a product up to a newer core</h2>
+<ol>
+<li>From the newer <code>CoreBuilder</code> folder, run <code>core</code> with <code>--home</code> set to the product's folder. It replaces the product's <code>CoreBuilder</code> and nothing else. It stops if the core was edited there, because that edit would be lost. If the folder was already copied by hand, run it all the same, so that it is noted.</li>
+<li>Run the tests below.</li>
+<li>Write the paths that the artifact serves now to a file, one on each line, and run <code>artifact</code> with <code>--had</code>. Update the artifact with the files it gives, and take away the ones it lists. The version before stays, in case the new one doesn't start.</li>
+</ol>
+<p>The product's pages, comments and history are not touched. A new core always opens older designs. If the saved form ever has to change, the core that changes it also converts it.</p>
+
+<h2>What is in the database</h2>
+<table>
+<thead><tr><th>Collection</th><th>One document is</th><th>Written by</th></tr></thead>
+<tbody>
+<tr><td><code>pages/&lt;id&gt;</code></td><td>A page: <code>title</code>, <code>group</code> (its section), <code>order</code>, <code>under</code> (the page it sits under, if any), <code>build</code> (only on a page that chooses Build; its <code>run</code> lists where it can be run: <code>desktop</code>, <code>mobile</code>, <code>browser</code>) and <code>parts</code>, a list of <code>{ id, kind, html }</code>. Kinds: <code>text</code>, <code>table</code>, <code>fold</code>, <code>html</code></td><td>The session</td></tr>
+<tr><td><code>comments/&lt;id&gt;</code></td><td>A comment or an answer: <code>on</code> (a page, part or row id, or <code>project</code>), <code>text</code>, <code>by</code> (<code>owner</code> or <code>session</code>), <code>at</code>, <code>sentAt</code>, <code>closedAt</code>. An answer also has <code>to</code>, the id of the first comment</td><td>Both</td></tr>
+<tr><td><code>changes/&lt;id&gt;</code></td><td>One change: <code>on</code>, <code>page</code>, <code>title</code>, <code>why</code>, <code>before</code>, <code>after</code>, <code>reach</code> (<code>page</code>, or <code>builder</code> when the Builder itself changed too), <code>comment</code> (the comment behind it), <code>show</code> (its own way of being shown), <code>seenAt</code></td><td>The session. The owner sets <code>seenAt</code></td></tr>
+<tr><td><code>audit/&lt;id&gt;</code></td><td>Who did what, and when. Every action adds an entry</td><td>Both</td></tr>
+<tr><td><code>builds/&lt;id&gt;</code></td><td>One build: <code>name</code>, <code>state</code> (<code>passed</code> or <code>failed</code>), <code>pages</code> (each page and the version of it that was built), <code>tests</code>, <code>note</code>, <code>files</code> (the code exactly as tested), and the rest of the standard report below</td><td>The session</td></tr>
+<tr><td><code>requests/&lt;id&gt;</code></td><td>Something the owner wants added or put right: <code>title</code>, <code>text</code> (their own words, never changed), <code>kind</code> (<code>feature</code> or <code>fault</code>), <code>about</code>, <code>comment</code>, <code>state</code> (<code>open</code>, <code>designing</code>, <code>designed</code>, <code>building</code>, <code>built</code>, <code>done</code> or <code>later</code>), <code>note</code>, <code>sentAt</code></td><td>Both. Only the owner sets <code>done</code> and <code>later</code></td></tr>
+<tr><td><code>app/run</code></td><td>What is running now: <code>state</code> (<code>running</code> or <code>stopped</code>), <code>page</code>, <code>on</code>, <code>text</code> (where it is)</td><td>The session</td></tr>
+<tr><td><code>app/ask</code></td><td>The one thing asked of the session: <code>do</code>, <code>state</code> (<code>asked</code>, <code>working</code>, <code>choose</code>, <code>done</code>, <code>failed</code> or <code>cancelled</code>) and what was ticked</td><td>Both</td></tr>
+<tr><td><code>app/repo</code></td><td>How the repo stood when the session last looked. The Repository page can't see the repo by itself</td><td>The session</td></tr>
+<tr><td><code>app/send</code>, <code>app/old</code>, <code>app/thread</code></td><td>The last Send, an earlier version of a page being shown, and the comment thread that wakes the session</td><td>Both</td></tr>
+</tbody>
+</table>
+<p>Every part, and every row of a table, has an id that never changes. Comments and changes point at it.</p>
+
+<h2>When Send wakes you</h2>
+<ol>
+<li>Read the comments named in the message. One with <code>sentAt: null</code> is still a draft: leave it alone.</li>
+<li>Read the pages again before changing them, because they may have changed.</li>
+<li>Change the design. If that part is already built, change the Builder too, and say so with <code>reach: "builder"</code>.</li>
+<li>Write one change for each thing you changed, with a title and a why in plain words, and the id of the comment behind it. A new page is one change, which says that it is new. The tool sees to that.</li>
+<li>Answer every comment, with <code>to</code> set to its id. Never close a comment and never mark a change as seen: only the owner does that.</li>
+<li>Reply in the artifact's comment thread, and leave that thread open. Send uses it again.</li>
+</ol>
+<p>Send can carry requests too. Give each a short <code>title</code> with <code>request</code> and leave the words as they are. A request is not an order to build: it waits until the owner says to take it up. A comment that asks for something new belongs there as well.</p>
+<p>To start a thread of your own, write a comment or a question with <code>kind</code>, and always put your recommendation in <code>advice</code>.</p>
+
+<h2>What the states mean</h2>
+<ul>
+<li><b>Waiting for you</b> means waiting for the owner: the session spoke last. <b>Waiting for Claude</b> means the session has to answer.</li>
+<li><b>A page is ready</b> when every change on it is seen and every comment on it is closed. Nothing else is pressed.</li>
+</ul>
+
+<h2>When a button on Repository or Build is pressed</h2>
+<p>The message says what was pressed. The request is in <code>app/ask</code>. Pressing Commit or Push is the owner's word to do it, for exactly what was ticked. It is never done without a press, or their word in the chat.</p>
+<table>
+<thead><tr><th><code>do</code></th><th>What the session does</th></tr></thead>
+<tbody>
+<tr><td><code>look</code></td><td>Runs <code>look</code>. Do the same after any work in the repo, so the page stays right</td></tr>
+<tr><td><code>update</code></td><td>Runs <code>update</code>. It joins main into the branch and the artifact. If code was changed on both sides, join that code by hand, test it, then run it again</td></tr>
+<tr><td><code>commit</code></td><td>Runs <code>commit</code>. It refuses a page that isn't ready, code whose tests have not passed as it stands, and anything that changed after the press. While any page with something to commit isn't ready, it commits nothing, and <code>push</code> pushes nothing. With <code>push: true</code> it pushes as well</td></tr>
+<tr><td><code>push</code></td><td>Runs <code>push</code>. It brings in main first if main has moved, then pushes to main</td></tr>
+<tr><td><code>open</code></td><td>Runs <code>open</code>. It shows a page as it was in that commit</td></tr>
+<tr><td><code>build</code></td><td>Runs <code>working</code>, changes the code to match the designs in <code>pages</code>, runs the tests, then runs <code>built</code> with the real results. A failed build is reported too. The code stays uncommitted</td></tr>
+<tr><td><code>run</code></td><td>Starts the page in <code>page</code> on what <code>on</code> names, then runs <code>ran</code> to say where it is. Keep the process id: you will be asked to stop it</td></tr>
+<tr><td><code>stop</code></td><td>Stops what was started, and only that, then runs <code>stopped</code>. When something you ran ends by itself, run <code>stopped</code> too</td></tr>
+</tbody>
+</table>
+<p>If a command answers <code>CHOOSE</code>, the page shows the owner both sides. Wait for their choice, then run the same command again. Never choose for them. If it answers <code>FAILED</code>, write its answer all the same: it says why on the page.</p>
+
+<h2>The standard build report</h2>
+<p>Whoever builds sends back the same facts, whatever is being built. The Build page shows them and adds nothing about the design. When several agents build, the session joins what they send into one report. Leave out what you don't have: a part that isn't sent isn't shown.</p>
+<table>
+<thead><tr><th>Part</th><th>What to send</th></tr></thead>
+<tbody>
+<tr><td><code>name</code>, <code>note</code>, <code>started</code></td><td>What was built, a sentence or two on how it went, and when it began</td></tr>
+<tr><td><code>designs</code></td><td>Each page: <code>built</code>, <code>part</code> or <code>failed</code>, and a note</td></tr>
+<tr><td><code>steps</code></td><td>What ran, in order: its result and how many seconds it took</td></tr>
+<tr><td><code>problems</code></td><td>Each error and warning: what is wrong, the file and line, and how to fix it</td></tr>
+<tr><td><code>suites</code></td><td>Each group of tests: passed, failed, skipped, and for a failed one why</td></tr>
+<tr><td><code>measures</code></td><td>Any number worth following, such as size or speed: name, value, unit, and whether up or down is better. What only one kind of app has goes here</td></tr>
+<tr><td><code>outputs</code></td><td>What came out and where it is, such as an installer or an address</td></tr>
+<tr><td><code>left</code></td><td>What was not built, and why</td></tr>
+<tr><td><code>asks</code></td><td>What the owner has to settle, with your recommendation. Each becomes a question on its page</td></tr>
+</tbody>
+</table>
+<p>Send only what really ran. A failed test, an error or a failed step makes the build a failed one.</p>
+
+<h2>The tools</h2>
+<p>They are in <code>CoreBuilder/session</code>. Run them from the product's folder, or name it with <code>--home</code>. Export <code>pages</code>, <code>comments</code>, <code>changes</code>, <code>builds</code>, <code>requests</code> and <code>app</code> to <code>&lt;collection&gt;.jsonl</code> in one folder first. Ask for 1,000 documents at a time and check that nothing is left, because a missing change or comment makes a page look ready when it isn't. The tool works out the writes, and the session sends them to the database with the version each document had, so nothing newer is overwritten.</p>
+<pre>node CoreBuilder/session/builder.mjs COMMAND ...
+
+new      --repo DIR --name WORDS [--at FOLDER]   start a Builder for a product
+core     --home DIR                              bring a product up to this core
+artifact --out DIR [--had FILE]                  the files for the artifact
+load     --out DIR                               fill an empty Builder from design/
+change   --live DIR --out DIR --plan FILE        change parts of pages
+say      --live DIR --out DIR --plan FILE        answer comments, or start a thread
+request  --live DIR --out DIR --plan FILE        file a request, or bring one up to date
+built    --live DIR --out DIR --plan FILE        report a build
+look, update, commit, push, open   --live DIR --out DIR
+working, failed, ran   --live DIR --out DIR --text WORDS
+stopped  --live DIR --out DIR
+check                                            check ids, links and folders of design/</pre>
+<p>The start of <code>builder.mjs</code> explains the plan files. To try the Builder on this machine, run <code>node CoreBuilder/session/try.mjs PORT FOLDER</code>. With no folder it opens the sample.</p>
+
+<h2>The tests</h2>
+<p>They don't depend on each other, so run them at the same time.</p>
+<ul>
+<li><code>session/tests/design-tests.mjs</code>, <code>repo-tests.mjs</code> and <code>core-tests.mjs</code>, with node.</li>
+<li>The page checks: open the sample with <code>try.mjs</code> at desktop, tablet and phone size, and in each run <code>import('/session/tests/page-checks.js').then(m => m.run())</code>. Open the product's own pages the same way: there it only checks that every page draws well.</li>
+</ul>
+
+<h2>Changing the Builder itself</h2>
+<ul>
+<li>Do it only in the repo where the core is made. In a product, ask for it there instead.</li>
+<li>Nothing about one product goes in the core. A standard page has to make sense in every product.</li>
+<li>Work in the folder of the part it is about. Change its checks and its guide with it. A new part is a new folder, and one line in <code>builder.js</code>.</li>
+<li>New features come as a new version: a new number and what it brought, in <code>versions.json</code>. A fix can go into the version that is there. Older versions are in the repo's history.</li>
+<li>Updating the artifact reloads the owner's page. What they were typing comes back, but update as rarely as you can.</li>
+<li>Keep this page in step with what the Builder does.</li>
+</ul>
+</body>
+</html>

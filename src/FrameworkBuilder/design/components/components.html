@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Common components</title>
+<meta name="group" content="Components">
+<meta name="order" content="100">
+<link rel="stylesheet" href="../../../../CoreBuilder/components/look/look.css">
+</head>
+<body>
+<h1>Common components</h1>
+<section data-kind="text" data-id="components-what">
+<p class="say">Designers share a set of parts that already know how to be commented on, changed, searched and jumped to. No page has to use them.</p>
+</section>
+<section data-kind="text" data-id="components-how">
+<p>Each one below is the real component, working. Point at an example, or tap it, and a comment button appears on the parts you can comment on.</p>
+</section>
+<section data-kind="text" data-id="components-text">
+<h3>Text panel</h3>
+<p>A header and text. One comment or change for the whole panel.</p>
+<p><b>Use it for:</b> one idea in a few sentences.</p>
+</section>
+<section data-kind="text" data-id="components-text-live">
+<h3>Opening hours</h3>
+<p>The shop opens at nine on weekdays and at ten on Saturdays. It is closed on Sundays.</p>
+<p class="small">An invented example.</p>
+</section>
+<section data-kind="text" data-id="components-table">
+<h3>Table panel</h3>
+<p>A header and rows. A comment or change on each row.</p>
+<p><b>Use it for:</b> several things that share the same facts.</p>
+</section>
+<section data-kind="table" data-id="components-table-live">
+<h3>Opening hours</h3>
+<div class="tw"><table>
+<thead><tr><th>Day</th><th>Opens</th><th>Closes</th></tr></thead>
+<tbody>
+<tr data-id="components-table-live-monday-to-friday"><td><b>Monday to Friday</b></td><td>9:00</td><td>18:00</td></tr>
+<tr data-id="components-table-live-saturday"><td><b>Saturday</b></td><td>10:00</td><td>16:00</td></tr>
+<tr data-id="components-table-live-sunday"><td><b>Sunday</b></td><td colspan="2">Closed</td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="text" data-id="components-fold">
+<h3>Folding section</h3>
+<p>A header that opens and closes, and opens itself when you jump inside. One comment for the section, and one for each row of a table in it.</p>
+<p><b>Use it for:</b> reasons and detail that most readers can skip.</p>
+</section>
+<section data-kind="fold" data-id="components-fold-live">
+<details class="more"><summary>Why the shop closes on Sundays</summary><div class="in">
+<p>Deliveries come on Sunday, and the floor is needed for them.</p>
+<p class="small">An invented example.</p>
+</div></details>
+</section>
+<section data-kind="text" data-id="components-fold-try">
+<p><a href="#components-fold-live">Jump inside the example</a> to see it open itself.</p>
+</section>
+<section data-kind="text" data-id="components-free">
+<h3>Free part</h3>
+<p>Any HTML, for something no other component can show. One comment for the whole part.</p>
+<p><b>Use it for:</b> a picture or diagram that explains one thing, often used on one page only.</p>
+</section>
+<section data-kind="html" data-id="components-free-live">
+<figure>
+<div class="canvas"><div class="flow">
+<div class="n"><b>Order</b>The customer picks a table</div>
+<div class="n hl"><b>Pay</b>At the till</div>
+<div class="n"><b>Collect</b>From the counter</div>
+</div></div>
+<figcaption><b>How an order goes.</b> An invented example.</figcaption>
+</figure>
+</section>
+<section data-kind="table" data-id="components-list">
+<h3>All of them</h3>
+<p class="small">Gubernia's 27 pages already lean on headings, text, tables, cards, flows and choices.</p>
+<div class="tw"><table>
+<thead><tr><th>Part</th><th>Used for</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="components-list-text-panel-table-panel-folding"><td><b>Text panel, table panel, folding section</b></td><td>Most of what a page says</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="components-list-cards"><td><b>Cards</b></td><td>A few things of equal weight, side by side</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="components-list-flow"><td><b>Flow</b></td><td>Steps in order</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="components-list-choice"><td><b>Choice</b></td><td>A question from Claude, with options and a recommendation</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="components-list-picture"><td><b>Picture</b></td><td>An image or a live preview</td><td><span class="st warn">Proposed</span></td></tr>
+</tbody></table></div>
+</section>
+</body>
+</html>
