@@ -257,6 +257,15 @@ details.more > .in > :last-child { margin-bottom: 0; }
 .tabs .strip .own { border: 2px solid var(--accent); background: var(--accent-soft); color: var(--ink); }
 @media (max-width: 720px) { .tabs { grid-template-columns: minmax(0, 1fr); } .tabs .mid { min-height: 60px; } }
 
+/* A page made of parts */
+.made { border: 2px solid var(--accent); border-radius: 9px; padding: 12px; font-family: var(--display); font-size: 13.5px; line-height: 1.4; display: grid; gap: 7px; max-width: 620px; }
+.made h4 { margin: 0; font-size: 14px; }
+.made div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; border: 1px solid var(--rule); border-radius: 7px; background: var(--sunk); padding: 10px 12px; color: var(--ink2); }
+.made div b { color: var(--ink); display: block; }
+.made div em { font-style: normal; font-weight: 700; color: var(--apps); }
+.made .q { border: 2px solid var(--lang); }
+.made .q em { color: var(--lang); }
+
 /* Compare */
 .diff { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; font-family: var(--display); font-size: 13.5px; }
 .diff h4 { margin: 0 0 2px; font-size: 13.5px; color: var(--ink2); }
@@ -291,6 +300,7 @@ svg .ld { fill: var(--fw); font-size: 13px; font-weight: 700; }
     <li><a class="p" href="#what"><i style="background:var(--accent)"></i>What it is</a></li>
     <li><a class="p" href="#core"><i style="background:var(--accent)"></i>What the core does</a></li>
     <li><a class="p" href="#join"><i style="background:var(--lang)"></i>How a page joins in</a></li>
+    <li><a class="p" href="#format"><i style="background:var(--lang)"></i>What a page is made of</a></li>
     <li><a class="p" href="#parts"><i style="background:var(--lang)"></i>Ready-made parts</a></li>
     <li><a class="p" href="#approve"><i style="background:var(--lang)"></i>Approval</a></li>
     <li><a class="p" href="#lives"><i style="background:var(--fw)"></i>Where everything lives</a></li>
@@ -469,8 +479,47 @@ svg .ld { fill: var(--fw); font-size: 13px; font-weight: 700; }
 
 <section class="part lang">
 <div class="eyebrow">Pages</div>
+<h2 id="format">What a page is made of</h2>
+<p class="say">A page is made of parts. A part that explains something is HTML. A part that will be built is written in QDL, the Qotoba design language.</p>
+<figure>
+  <div class="canvas"><div class="made"><h4>A page about roads in a game</h4>
+    <div><span><b>Why roads matter</b>Text and tables</span><em>HTML</em></div>
+    <div><span><b>How traffic spreads</b>A moving picture, used only on this page</span><em>HTML</em></div>
+    <div class="q"><span><b>The "build a road" panel</b>The real panel, drawn on the page and later built</span><em>QDL</em></div>
+  </div></div>
+  <figcaption><b>One page can hold both.</b> The QDL part goes to the build as the exact design. The rest goes along as background.</figcaption>
+</figure>
+<div class="tw"><table>
+<thead><tr><th></th><th>Explains something</th><th>Will be built</th></tr></thead>
+<tbody>
+<tr><td><b>Example</b></td><td>How a game works, and why</td><td>A screen in an app</td></tr>
+<tr><td><b>Written in</b></td><td>HTML, as expressive as it needs to be</td><td>QDL</td></tr>
+<tr><td><b>Seen as</b></td><td>HTML</td><td>HTML, drawn from the QDL</td></tr>
+<tr><td><b>What matters most</b></td><td>It is clear and looks right</td><td>Nothing is left to guess</td></tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead><tr><th>Point</th><th>What it means</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><b>HTML explains, QDL is built</b></td><td>The choice is made for each part, not for the whole page</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Every part has an id</b></td><td>Comments attach to it, whichever way the part is written</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Ids never change</b></td><td>A comment stays on its part when the page is rewritten</td><td><span class="st warn">Proposed</span></td></tr>
+<tr><td><b>QDL is the only saved copy</b></td><td>The HTML drawn from it is never saved as the design, so the two can't drift apart</td><td><span class="st warn">Proposed</span></td></tr>
+<tr><td><b>Colours and fonts come from the Builder</b></td><td>HTML parts look related and work in light and dark</td><td><span class="st warn">Proposed</span></td></tr>
+<tr><td><b>Interactive parts run in their own frame</b></td><td>A mistake in one can't break the Builder</td><td><span class="st warn">Proposed</span></td></tr>
+</tbody></table></div>
+<details class="more"><summary>Why explaining parts are not written in QDL</summary><div class="in">
+<p>Pages that explain a product are nearly all different. Gubernia's 27 pages use 53 kinds of component, and 39 of those appear on only one page. Describing each in a design language would be work with no return, because nothing is generated from it.</p>
+</div></details>
+<details class="more"><summary>Why parts that get built are not left as HTML</summary><div class="in">
+<p>HTML and pictures show how a screen looks, but not what each thing is or what repeats. LEMA's first trial build got the words and rules right and the look wrong. Pictures fixed most of the look in the second. With QDL, pictures are still made, but only to check the built screen.</p>
+</div></details>
+<p class="small">How QDL is written, and how it is drawn, is not settled yet.</p>
+</section>
+
+<section class="part lang">
+<div class="eyebrow">Pages</div>
 <h2 id="parts">Ready-made parts</h2>
-<p class="say">Designers share a set of parts that already know how to be commented on, changed, searched and jumped to.</p>
+<p class="say">Designers share a set of parts that already know how to be commented on, changed, searched and jumped to. No page has to use them.</p>
 <figure>
   <div class="canvas"><div class="flow set">
     <div class="n"><b>Text panel</b>A header and text. One comment or change for the whole panel</div>
