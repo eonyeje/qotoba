@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Framework Builder: the Core</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* A copy of ../assets/qotoba-docs.css, kept inside so this page is one self-contained file */
+/* Qotoba documentation system.
+   Layout: a sticky contents rail beside one reading column; figures and tables may use the full column,
+   prose stays near 68 characters. Light first; dark follows the viewer's theme or an explicit data-theme. */
+:root {
+  --bg: #f6f7f4;
+  --surface: #ffffff;
+  --sunk: #eceee9;
+  --ink: #1b1f2a;
+  --ink2: #4a5261;
+  --ink3: #7a8392;
+  --rule: #d6dad3;
+  --accent: #274a78;          /* aizome indigo, the one accent */
+  --accent-soft: #e4ebf5;
+  --lang: #5b3fb8;            /* part colours: used for bands, chips and diagram marks only */
+  --fw: #0f7a6a;
+  --ade: #b4356a;
+  --wb: #b36a00;
+  --apps: #2a6fbd;
+  --agents: #5c6b2f;
+  --good: #1f7a3f;
+  --warn: #9a6300;
+  --bad: #b3342a;
+  --display: "Zen Kaku Gothic New", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1216; --surface: #171b21; --sunk: #1e232b; --ink: #e6e9ee; --ink2: #aab2bf; --ink3: #7f8896;
+    --rule: #2b323c; --accent: #8db0ea; --accent-soft: #1b2a40; --lang: #b49cff; --fw: #43c5b0; --ade: #f080ab;
+    --wb: #f0a63c; --apps: #7fb3f0; --agents: #b5c96a; --good: #58c784; --warn: #f0b64a; --bad: #ff7d70; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1216; --surface: #171b21; --sunk: #1e232b; --ink: #e6e9ee; --ink2: #aab2bf; --ink3: #7f8896;
+  --rule: #2b323c; --accent: #8db0ea; --accent-soft: #1b2a40; --lang: #b49cff; --fw: #43c5b0; --ade: #f080ab;
+  --wb: #f0a63c; --apps: #7fb3f0; --agents: #b5c96a; --good: #58c784; --warn: #f0b64a; --bad: #ff7d70; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 72px;
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+.page { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 48px; max-width: 1240px; margin: 0 auto; }
+@media (max-width: 960px) { .page { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+
+/* Contents rail */
+.toc { position: sticky; top: env(safe-area-inset-top, 0px); align-self: start; max-height: 100vh; overflow-y: auto; padding-block: 28px; font-family: var(--display); font-size: 14px; }
+.toc .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; text-decoration: none; color: var(--ink); }
+.toc .brand .mark { width: 34px; height: 34px; border-radius: 8px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 16px; letter-spacing: -0.02em; flex: none; }
+.toc .brand b { font-weight: 900; font-size: 18px; letter-spacing: -0.01em; display: block; line-height: 1.1; }
+.toc .brand span { font-size: 12px; color: var(--ink3); display: block; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc > ol > li { margin-bottom: 10px; }
+.toc a { color: var(--ink2); text-decoration: none; display: block; padding: 2px 0; }
+.toc a:hover { color: var(--ink); }
+.toc .p { font-weight: 700; color: var(--ink); display: flex; gap: 8px; align-items: center; }
+.toc .p i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; flex: none; background: var(--ink3); }
+.toc ol ol { padding-left: 17px; margin-top: 2px; }
+.toc .back { margin-top: 22px; font-size: 13px; color: var(--ink3); }
+@media (max-width: 960px) {
+  .toc { position: static; max-height: none; border-bottom: 1px solid var(--rule); padding-block: 20px 16px; }
+  .toc ol ol { display: none; }
+  .toc > ol { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .toc > ol > li { margin: 0; }
+}
+main { min-width: 0; padding-block: 28px 0; }
+
+/* Type */
+h1, h2, h3, h4 { font-family: var(--display); line-height: 1.15; text-wrap: balance; letter-spacing: -0.015em; margin: 0; font-weight: 700; }
+h1 { font-size: clamp(34px, 5.5vw, 58px); font-weight: 900; letter-spacing: -0.03em; }
+h2 { font-size: clamp(25px, 3.2vw, 32px); margin-top: 56px; margin-bottom: 14px; }
+h3 { font-size: 20px; margin-top: 34px; margin-bottom: 8px; }
+h4 { font-size: 16px; margin-top: 20px; margin-bottom: 6px; }
+p, ul, ol.prose { max-width: 70ch; }
+p { margin: 0 0 14px; }
+ul { padding-left: 22px; margin: 0 0 14px; }
+li { margin-bottom: 5px; }
+.lede { font-size: 20px; line-height: 1.5; color: var(--ink2); max-width: 64ch; }
+.eyebrow { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.09em; font-size: 12px; font-weight: 700; color: var(--ink3); }
+.small { font-size: 14px; color: var(--ink2); }
+.src { font-family: var(--display); font-size: 12.5px; color: var(--ink3); margin: 0 0 18px; }
+code { font-family: var(--mono); font-size: 0.84em; background: var(--sunk); padding: 1px 5px; border-radius: 4px; }
+pre { font-family: var(--mono); font-size: 13px; line-height: 1.55; background: var(--sunk); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 0 0 14px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+blockquote { margin: 18px 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--accent); color: var(--ink2); max-width: 66ch; }
+blockquote cite { display: block; font-style: normal; font-family: var(--display); font-size: 13px; color: var(--ink3); margin-top: 6px; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+
+/* Hero */
+.hero { padding-block: 20px 8px; }
+.hero .lede { margin-top: 16px; }
+.hero .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-family: var(--display); font-size: 13px; color: var(--ink3); }
+
+/* Status chips */
+.st { display: inline-block; font-family: var(--display); font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; line-height: 1.5; white-space: nowrap; vertical-align: 1px; }
+.st.good { color: var(--good); background: color-mix(in srgb, var(--good) 10%, transparent); }
+.st.warn { color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, transparent); }
+.st.bad { color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, transparent); }
+.st.neutral { color: var(--ink3); background: var(--sunk); border-color: var(--rule); }
+.st.lang { color: var(--lang); } .st.fw { color: var(--fw); } .st.ade { color: var(--ade); } .st.wb { color: var(--wb); } .st.apps { color: var(--apps); } .st.agents { color: var(--agents); }
+.st.vision { border-style: dashed; }
+
+/* Stat tiles */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; margin: 26px 0; }
+.stats div { background: var(--surface); padding: 14px 16px; }
+.stats b { display: block; font-family: var(--display); font-size: 28px; font-weight: 900; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stats span { font-size: 13.5px; color: var(--ink2); line-height: 1.4; display: block; }
+
+/* Part bands */
+.part { margin-top: 72px; border-top: 4px solid var(--pc, var(--accent)); padding-top: 18px; }
+.part .eyebrow { color: var(--pc, var(--accent)); }
+.part > h2 { margin-top: 6px; font-size: clamp(30px, 4.4vw, 44px); }
+.part.lang { --pc: var(--lang); } .part.fw { --pc: var(--fw); } .part.ade { --pc: var(--ade); } .part.wb { --pc: var(--wb); } .part.apps { --pc: var(--apps); } .part.agents { --pc: var(--agents); }
+
+/* Cards row */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 26px 0; }
+.cards article { background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--pc, var(--accent)); border-radius: 8px; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.cards h3 { margin: 0; font-size: 19px; }
+.cards p { font-size: 15px; margin: 0; color: var(--ink2); }
+.cards .where { font-family: var(--mono); font-size: 12px; color: var(--ink3); }
+
+/* Tables */
+.tw { overflow-x: auto; margin: 18px 0 24px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.45; }
+th { font-family: var(--display); font-weight: 700; text-align: left; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink3); background: var(--sunk); padding: 9px 12px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+td { padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td b { font-family: var(--display); font-weight: 700; }
+table.wide { min-width: 760px; }
+td.free { color: var(--good); font-weight: 600; } td.taken { color: var(--bad); } td.unk { color: var(--ink3); }
+
+/* Figures and flow diagrams */
+figure { margin: 22px 0 8px; min-width: 0; }
+figure .canvas { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; overflow-x: auto; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--display); font-size: 13.5px; color: var(--ink3); margin-top: 10px; line-height: 1.45; }
+figcaption b { color: var(--ink); }
+.diagram { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; margin: 22px 0 8px; overflow-x: auto; }
+.diagram .cap { font-family: var(--display); font-size: 13px; color: var(--ink3); margin-top: 12px; }
+.diagram h4 { margin: 0 0 12px; font-size: 15px; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; font-family: var(--display); }
+.flow > .n { background: var(--sunk); border: 1px solid var(--rule); border-radius: 7px; padding: 9px 11px; font-size: 13.5px; color: var(--ink2); flex: 1 1 130px; min-width: 120px; position: relative; margin: 0 22px 10px 0; }
+.flow > .n b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 1px; }
+.flow > .n::after { content: "→"; position: absolute; right: -19px; top: 50%; transform: translateY(-50%); color: var(--ink3); font-size: 16px; }
+.flow > .n:last-child::after { content: none; }
+.flow > .n.d { background: transparent; border-style: dashed; }
+.flow > .n.hl { border-color: var(--pc, var(--accent)); box-shadow: inset 3px 0 0 var(--pc, var(--accent)); }
+.flow > .n .m { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--ink3); margin-top: 3px; }
+@media (max-width: 640px) { .flow { flex-direction: column; } .flow > .n { margin: 0 0 22px 0; } .flow > .n::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -21px; transform: translateX(-50%); } }
+
+/* Callouts */
+.note { background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--pc, var(--accent)); border-radius: 6px; padding: 12px 16px; margin: 18px 0; font-size: 15.5px; max-width: 78ch; }
+.note p:last-child, .note ul:last-child { margin-bottom: 0; }
+.note .eyebrow { display: block; margin-bottom: 4px; color: var(--pc, var(--accent)); }
+.note.risk { --pc: var(--bad); } .note.decision { --pc: var(--good); }
+
+/* Timeline / phases */
+.phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin: 18px 0; font-family: var(--display); }
+.phases div { border: 1px solid var(--rule); border-radius: 7px; padding: 9px 11px; background: var(--surface); font-size: 13px; color: var(--ink2); min-width: 0; }
+.phases div b { display: block; color: var(--ink); font-size: 14px; }
+.phases div.done { border-left: 4px solid var(--good); }
+.phases div.next { border-left: 4px solid var(--accent); }
+.phases div.later { border-style: dashed; background: transparent; }
+
+/* Two-column compare */
+.cmp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin: 18px 0; }
+.cmp > div { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+.cmp h4 { margin-top: 0; }
+.cmp ul { font-size: 15px; margin: 0; }
+@media (max-width: 720px) { .cmp { grid-template-columns: minmax(0, 1fr); } }
+
+/* Glossary and definition lists */
+dl.gloss { display: grid; grid-template-columns: minmax(140px, 220px) minmax(0, 1fr); gap: 8px 18px; font-size: 15.5px; max-width: 900px; }
+dl.gloss dt { font-family: var(--display); font-weight: 700; }
+dl.gloss dd { margin: 0; color: var(--ink2); }
+@media (max-width: 560px) { dl.gloss { grid-template-columns: minmax(0, 1fr); gap: 2px; } dl.gloss dd { margin-bottom: 10px; } }
+
+/* Reading links */
+.reading { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin: 16px 0 8px; }
+.reading a { display: block; background: var(--surface); border: 1px solid var(--rule); border-radius: 7px; padding: 11px 13px; text-decoration: none; color: var(--ink); font-family: var(--display); min-width: 0; }
+.reading a:hover { border-color: var(--accent); }
+.reading a b { display: block; font-size: 15px; font-weight: 700; }
+.reading a span { display: block; font-size: 13px; color: var(--ink2); margin-top: 3px; line-height: 1.4; }
+.reading a em { display: inline-block; font-style: normal; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink3); margin-top: 6px; }
+
+footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rule); font-family: var(--display); font-size: 13px; color: var(--ink3); }
+</style>
+<style>
+section > .say { font-size: 19px; line-height: 1.5; color: var(--ink2); max-width: 64ch; }
+.st { text-transform: none; letter-spacing: 0; font-size: 12px; }
+td .st { margin-top: 1px; }
+td:last-child:has(.st) { white-space: nowrap; }
+tr.grp td { background: var(--sunk); font-family: var(--display); font-weight: 700; font-size: 13.5px; }
+
+details.more { border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); margin: 12px 0; }
+details.more > summary { cursor: pointer; list-style: none; padding: 12px 16px; font-family: var(--display); font-weight: 700; font-size: 15.5px; display: flex; gap: 10px; align-items: baseline; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::before { content: "+"; font-family: var(--mono); font-weight: 600; color: var(--accent); width: 12px; flex: none; }
+details.more[open] > summary::before { content: "–"; }
+details.more > summary:hover { color: var(--accent); }
+details.more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+details.more > .in { padding: 2px 16px 14px 38px; font-size: 16px; }
+details.more > .in > :last-child { margin-bottom: 0; }
+@media (max-width: 640px) { details.more > .in { padding-left: 16px; } }
+
+.key { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 18px 0 0; font-size: 15px; color: var(--ink2); }
+
+/* The map of the core */
+.map { display: grid; grid-template-columns: 180px minmax(0, 1fr) 190px; gap: 8px; font-family: var(--display); font-size: 13.5px; line-height: 1.4; }
+.map > div { border: 1px solid var(--rule); border-radius: 7px; background: var(--sunk); padding: 10px 12px; color: var(--ink2); min-width: 0; }
+.map b { display: block; color: var(--ink); margin-bottom: 3px; font-size: 14px; }
+.map .bar { grid-column: 1 / -1; }
+.map .bar span { display: inline-block; margin-right: 14px; }
+.map .mid { background: transparent; border-style: dashed; border-color: var(--accent); min-height: 150px; display: grid; align-content: center; text-align: center; }
+.map ul { list-style: none; padding: 0; margin: 0; }
+.map li { margin: 0 0 3px; }
+@media (max-width: 720px) { .map { grid-template-columns: minmax(0, 1fr); } .map .mid { min-height: 90px; } }
+
+/* A page and the places it can choose */
+.join { display: grid; grid-template-columns: 210px 28px minmax(0, 1fr); align-items: center; font-family: var(--display); }
+.join .pg { border: 2px solid var(--accent); border-radius: 9px; padding: 14px; background: var(--accent-soft); font-size: 13.5px; color: var(--ink2); }
+.join .pg b { display: block; font-size: 15px; color: var(--ink); }
+.join .ar { text-align: center; color: var(--ink3); font-size: 18px; }
+.join .slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 7px; }
+.join .slots span { border: 1px solid var(--rule); border-radius: 7px; padding: 8px 10px; font-size: 13.5px; font-weight: 700; background: var(--sunk); }
+.join .slots span.off { border-style: dashed; background: transparent; color: var(--ink3); font-weight: 500; }
+@media (max-width: 640px) { .join { grid-template-columns: minmax(0, 1fr); gap: 8px; } .join .ar { transform: rotate(90deg); } }
+
+/* Tabs a page adds to the core's panels */
+.tabs { display: grid; grid-template-columns: 190px minmax(0, 1fr) 210px; gap: 8px; font-family: var(--display); font-size: 13.5px; line-height: 1.4; }
+.tabs + .tabs { margin-top: 20px; }
+.tabs h4 { grid-column: 1 / -1; margin: 0; font-size: 14px; }
+.tabs > div { border: 1px solid var(--rule); border-radius: 7px; background: var(--sunk); color: var(--ink2); min-width: 0; padding: 10px 12px; }
+.tabs .mid { background: transparent; border-style: dashed; display: grid; place-content: center; text-align: center; min-height: 104px; }
+.tabs .strip { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.tabs .strip span { border: 1px solid var(--rule); border-radius: 6px; padding: 2px 9px; font-weight: 700; color: var(--ink2); }
+.tabs .strip .own { border: 2px solid var(--accent); background: var(--accent-soft); color: var(--ink); }
+@media (max-width: 720px) { .tabs { grid-template-columns: minmax(0, 1fr); } .tabs .mid { min-height: 60px; } }
+
+/* Compare */
+.diff { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; font-family: var(--display); font-size: 13.5px; }
+.diff h4 { margin: 0 0 2px; font-size: 13.5px; color: var(--ink2); }
+.diff .c { border-left: 4px solid var(--rule); background: var(--sunk); border-radius: 0 6px 6px 0; padding: 8px 10px; margin-top: 6px; }
+.diff .add { border-color: var(--good); background: color-mix(in srgb, var(--good) 13%, var(--surface)); }
+.diff .chg { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 14%, var(--surface)); }
+.diff .rem { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, var(--surface)); }
+.diff .none { background: transparent; border: 1px dashed var(--rule); color: var(--ink3); border-radius: 6px; }
+
+.flow.set > .n::after { content: none; }
+.flow.set { gap: 10px; }
+.flow.set > .n { margin: 0; }
+@media (max-width: 640px) { .flow > .n { flex-basis: auto; } th, td { padding-inline: 9px; } th { white-space: normal; } }
+
+svg text { font-family: var(--display); fill: var(--ink); font-size: 14px; }
+svg .t { font-weight: 700; font-size: 15px; }
+svg .s { fill: var(--ink2); font-size: 13px; }
+svg .bx { fill: var(--sunk); stroke: var(--rule); }
+svg .ses { fill: var(--accent-soft); stroke: var(--accent); }
+svg .code { stroke: var(--apps); fill: none; stroke-width: 2; }
+svg .dat { stroke: var(--fw); fill: none; stroke-width: 2; }
+svg .lc { fill: var(--apps); font-size: 13px; font-weight: 700; }
+svg .ld { fill: var(--fw); font-size: 13px; font-weight: 700; }
+@media (max-width: 720px) { figure svg { min-width: 660px; } }
+</style>
+</head>
+<body>
+<div class="page">
+<nav class="toc" aria-label="Contents">
+  <a class="brand" href="../index.html"><span class="mark">言</span><span><b>Qotoba</b><span>documentation</span></span></a>
+  <ol>
+    <li><a class="p" href="#what"><i style="background:var(--accent)"></i>What it is</a></li>
+    <li><a class="p" href="#core"><i style="background:var(--accent)"></i>What the core does</a></li>
+    <li><a class="p" href="#join"><i style="background:var(--lang)"></i>How a page joins in</a></li>
+    <li><a class="p" href="#parts"><i style="background:var(--lang)"></i>Ready-made parts</a></li>
+    <li><a class="p" href="#approve"><i style="background:var(--lang)"></i>Approval</a></li>
+    <li><a class="p" href="#lives"><i style="background:var(--fw)"></i>Where everything lives</a></li>
+    <li><a class="p" href="#save"><i style="background:var(--fw)"></i>Saving and versions</a></li>
+    <li><a class="p" href="#parallel"><i style="background:var(--fw)"></i>Several sessions</a></li>
+    <li><a class="p" href="#open"><i style="background:var(--good)"></i>What was tried</a></li>
+  </ol>
+  <div class="back"><a href="../index.html">← All documents</a></div>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="eyebrow">Design · Qotoba Framework Builder · 30 December 2026</div>
+  <h1>Framework Builder: the Core</h1>
+  <p class="lede">The Builder is where a product is designed before it is built. This page covers the part every product shares: what the core does, how a designer page joins it, and where everything is kept. The designer pages themselves are not covered here.</p>
+  <div class="key">
+    <span><span class="st good">Agreed</span> you said it, or said yes to it</span>
+    <span><span class="st warn">Proposed</span> suggested, not yet answered</span>
+    <span><span class="st neutral">Untested</span> should work, not yet tried</span>
+    <span><span class="st good">Tried</span> shown to work on a throwaway Builder</span>
+  </div>
+</header>
+
+<section>
+<h2 id="what">What it is</h2>
+<p class="say">Qotoba is a design tool that applies one philosophy to any product, in any language. It has no code library of its own.</p>
+<figure>
+  <div class="canvas"><div class="flow set">
+    <div class="n hl"><b>Designers</b>Pages where you and Claude design one kind of thing: a screen, a model, a process</div>
+    <div class="n hl"><b>Philosophy</b>How a good product is made, with a recipe and tests for each language</div>
+    <div class="n hl"><b>Factory</b>Turns approved designs into code, and proves the code matches</div>
+  </div></div>
+  <figcaption><b>The three parts.</b> The core on this page is what holds the designers together.</figcaption>
+</figure>
+<div class="tw"><table>
+<thead><tr><th>Word</th><th>What it means</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><b>Base</b></td><td>Qotoba with no product in it: the core and the designers every product can use</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Instance</b></td><td>One product's own Builder, such as KraveSoccer's or Dope's</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Designer page</b></td><td>Every page that isn't part of the core. Common ones, such as screen and model, come with the base</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Custom designer</b></td><td>A designer made for one product. It can move to the base later if others need it</td><td><span class="st warn">Proposed</span></td></tr>
+</tbody></table></div>
+<details class="more"><summary>How the first instance comes about</summary><div class="in">
+<p>The Builder is used to design the Builder, so the first instance is the Builder itself. It starts from an empty project: the core, with no designer pages. Gubernia's Builder can be the starting point, but with more structure than it has now.</p>
+</div></details>
+</section>
+
+<section>
+<h2 id="core">What the core does</h2>
+<p class="say">The core gives every page the same way to move around, talk to Claude, approve, save and look back.</p>
+<figure>
+  <div class="canvas"><div class="map">
+    <div class="bar"><b>Top bar, about the whole project</b><span>Back</span><span>Title and path</span><span>Search</span><span>Zoom</span><span>Theme</span><span>Send</span><span>Save version</span></div>
+    <div><b>Menu</b><ul><li>Home</li><li>Design (empty)</li><li>Ready to build</li><li>Build reports</li><li>Comments</li><li>Rulings</li><li>Audit</li><li>Glossary</li><li>Settings</li></ul></div>
+    <div class="mid"><div><b>The page</b>A designer page is shown here.<br>An empty project has none.</div></div>
+    <div><b>Side panel</b>Comments, and For you: questions from Claude, replies, and what is ready to approve</div>
+  </div></div>
+  <figcaption><b>The parts of an empty project.</b> This shows what exists, not how the screen will look.</figcaption>
+</figure>
+<div class="tw"><table>
+<thead><tr><th>Feature</th><th>What it does</th><th>Status</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Getting around</td></tr>
+<tr><td><b>Back, title and path</b></td><td>Return to the page you came from, at the same place, and always see where you are</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Search</b></td><td>Across pages and comments</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Zoom and theme</b></td><td>Text size, light and dark</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Menu with counts</b></td><td>What waits and what changed, with a filter for each</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Home</b></td><td>The core shows what waits for you and what changed. Everything else comes from pages that choose Home</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Panels that take tabs</b></td><td>The menu and the side panel can each hold extra tabs, added by the page that is open</td><td><span class="st good">Agreed</span></td></tr>
+<tr class="grp"><td colspan="3">Working with Claude</td></tr>
+<tr><td><b>Comments and Send</b></td><td>Comment on any part, then send them together</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>For you</b></td><td>Everything that needs your answer, in one panel</td><td><span class="st good">Agreed</span></td></tr>
+<tr class="grp"><td colspan="3">Building and records</td></tr>
+<tr><td><b>Ready to build, Build reports</b></td><td>Each page shows its own panel and its own report there</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Audit</b></td><td>Who did what and when. The core writes it, and no page can opt out</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Save version</b></td><td>Puts the design in the repo</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Rulings, Glossary, Settings</b></td><td>Your rules, the project's words, and its setup</td><td><span class="st good">Agreed</span></td></tr>
+</tbody></table></div>
+<details class="more"><summary>The smaller features, and which builder each comes from</summary><div class="in">
+<div class="tw"><table>
+<thead><tr><th>Feature</th><th>From</th></tr></thead>
+<tbody>
+<tr><td>Opens where you left off</td><td>LEMA</td></tr>
+<tr><td>Each step of the path can be pressed</td><td>Framework Builder</td></tr>
+<tr><td>"Next for me" jumps to the next thing waiting</td><td>Framework Builder</td></tr>
+<tr><td>Side panels dock when there is room, and stay hidden once you hide them</td><td>Gubernia</td></tr>
+<tr><td>Works on a phone, beside the chat and on a 4K screen</td><td>Gubernia</td></tr>
+<tr><td>Comments for one part, one page or the whole project</td><td>KraveSoccer</td></tr>
+<tr><td>Edit, remove or undo a comment; half-written words are kept</td><td>Gubernia</td></tr>
+<tr><td>Comment on the Builder itself</td><td>Gubernia</td></tr>
+<tr><td>Changes shown as before, now and why, with the comment that caused them</td><td>Gubernia</td></tr>
+</tbody></table></div>
+<p>All of these are agreed. KraveSoccer's Home, with its picture of the product and its progress tiles, is the model for what pages put there.</p>
+</div></details>
+</section>
+
+<section class="part lang">
+<div class="eyebrow">Pages</div>
+<h2 id="join">How a page joins in</h2>
+<p class="say">Nothing is added anywhere automatically. A page appears in a core place only because it chose to, and supplies what goes there.</p>
+<figure>
+  <div class="canvas"><div class="join">
+    <div class="pg"><b>A glossary page</b>chooses three features and leaves the rest</div>
+    <div class="ar">→</div>
+    <div class="slots"><span>Comments</span><span>Changes</span><span>Search</span><span class="off">Home</span><span class="off">Approval</span><span class="off">Ready to build</span><span class="off">Build reports</span><span class="off">Saved for building</span><span class="off">Panel tabs</span></div>
+  </div></div>
+  <figcaption><b>One page's choices.</b> A screen page would choose all nine. A quick sketch might choose only comments.</figcaption>
+</figure>
+<div class="tw"><table>
+<thead><tr><th>If a page chooses</th><th>It must supply</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><b>Home</b></td><td>Its own piece to show there</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Comments</b></td><td>Which of its parts can be commented on</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Changes</b></td><td>What changed: before, now and why</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Search</b></td><td>What can be found on it</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Approval</b></td><td>What is approved: the whole page or named parts</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Ready to build</b></td><td>Its own panel, in any format</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Build reports</b></td><td>Its own report, in any format</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Saved for building</b></td><td>The file the factory reads its approved design from</td><td><span class="st warn">Proposed</span></td></tr>
+<tr><td><b>Panel tabs</b></td><td>Which panel, the tab's name, and what the tab shows</td><td><span class="st good">Agreed</span></td></tr>
+</tbody></table></div>
+<p>A name and a place in the menu are the only things every page must have.</p>
+<h3 id="tabs">Tabs a page adds to the core's panels</h3>
+<p>A page can put its own tools beside the core's. A screen page, for example, needs a palette of things to place and a tree of what is on the screen.</p>
+<figure>
+  <div class="canvas">
+    <div class="tabs"><h4>A screen page is open</h4>
+      <div><div class="strip"><span>Menu</span><span class="own">Tree</span></div>Header<br>Player card<br>&nbsp;&nbsp;Photo<br>&nbsp;&nbsp;Rating</div>
+      <div class="mid">The screen being designed</div>
+      <div><div class="strip"><span>Comments</span><span>For you</span><span class="own">Palette</span></div>Text, button, picture, card, list</div>
+    </div>
+    <div class="tabs"><h4>Rulings is open</h4>
+      <div><div class="strip"><span>Menu</span></div>Home, Design, Rulings, Audit</div>
+      <div class="mid">Your rules</div>
+      <div><div class="strip"><span>Comments</span><span>For you</span></div>Comments on this page</div>
+    </div>
+  </div>
+  <figcaption><b>Blue tabs belong to the page.</b> They come and go with it. The other tabs are the core's and are always there.</figcaption>
+</figure>
+<div class="tw"><table>
+<thead><tr><th>Rule</th><th>What it means</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><b>Any page, any panel</b></td><td>The core asks each page whether it adds tabs, and to which panel</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Only while its page is open</b></td><td>Leaving the page takes its tabs away</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Hidden with the panel</b></td><td>Hiding the side panel hides the palette too</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>The core's tabs come first</b></td><td>A page can't remove, rename or replace them</td><td><span class="st warn">Proposed</span></td></tr>
+<tr><td><b>Counts stay in sight</b></td><td>Comments still shows how many are waiting while you use the palette</td><td><span class="st warn">Proposed</span></td></tr>
+<tr><td><b>It remembers your tab</b></td><td>Come back to a page and the tab you last used there is open. On a page without that tab, the core's first tab shows</td><td><span class="st warn">Proposed</span></td></tr>
+</tbody></table></div>
+<details class="more"><summary>Who does what <span class="st warn">Proposed</span></summary><div class="in">
+<ul>
+<li><b>The core</b> draws the tabs and handles showing, hiding, width and small screens, so every page's tabs behave the same.</li>
+<li><b>The page</b> fills its tab and keeps it in step with itself. Choosing an item in the tree selects it on the screen, and the other way round.</li>
+</ul>
+</div></details>
+<details class="more"><summary>The few facts the core needs from every buildable page <span class="st warn">Proposed</span></summary><div class="in">
+<p>The panel and report can look like anything, but the core still has to list, count and warn. So it needs a few facts in the same form from each page:</p>
+<ul>
+<li><b>Ready to build:</b> whether it is ready, what blocks it, and which pages it relies on.</li>
+<li><b>Build reports:</b> which run, which version of the design was built, and whether it passed.</li>
+</ul>
+<p>A page counts as ready only when both sides say so. The core checks that it is approved, has no open comments and that nothing it relies on has changed. The page checks what only it understands.</p>
+</div></details>
+<details class="more"><summary>Choices that depend on another <span class="st warn">Proposed</span></summary><div class="in">
+<p>Ready to build needs Approval, because nothing should be called ready that you haven't approved. The core refuses a page that chooses one without the other.</p>
+</div></details>
+</section>
+
+<section class="part lang">
+<div class="eyebrow">Pages</div>
+<h2 id="parts">Ready-made parts</h2>
+<p class="say">Designers share a set of parts that already know how to be commented on, changed, searched and jumped to.</p>
+<figure>
+  <div class="canvas"><div class="flow set">
+    <div class="n"><b>Text panel</b>A header and text. One comment or change for the whole panel</div>
+    <div class="n"><b>Table panel</b>A header and rows. A comment or change on each row</div>
+    <div class="n"><b>Folding section</b>A header that opens and closes, and opens itself when you jump inside</div>
+  </div></div>
+  <figcaption><b>The three you named.</b> A page made only from these gets comments, changes and search without extra work.</figcaption>
+</figure>
+<div class="tw"><table>
+<thead><tr><th>Part</th><th>Used for</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><b>Text panel, table panel, folding section</b></td><td>Most of what a page says</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Cards</b></td><td>A few things of equal weight, side by side</td><td><span class="st warn">Proposed</span></td></tr>
+<tr><td><b>Flow</b></td><td>Steps in order</td><td><span class="st warn">Proposed</span></td></tr>
+<tr><td><b>Choice</b></td><td>A question from Claude, with options and a recommendation</td><td><span class="st warn">Proposed</span></td></tr>
+<tr><td><b>Picture</b></td><td>An image or a live preview</td><td><span class="st warn">Proposed</span></td></tr>
+</tbody></table></div>
+<p class="small">Gubernia's 27 pages already lean on headings, text, tables, cards, flows and choices.</p>
+</section>
+
+<section class="part lang">
+<div class="eyebrow">Pages</div>
+<h2 id="approve">Approval</h2>
+<p class="say">Approval sits on the page beside the thing it approves. It is never in the top bar, because that is about the whole project.</p>
+<figure>
+  <div class="canvas"><div class="flow">
+    <div class="n"><b>Being discussed</b>A comment or question is open, so it can't be approved</div>
+    <div class="n"><b>Ready to approve</b>Nothing is open. It is listed in For you</div>
+    <div class="n hl"><b>Approved</b>The exact design is kept</div>
+    <div class="n d"><b>Reopened</b>It, or something it relies on, changed later</div>
+  </div></div>
+  <figcaption><b>The life of an approval.</b> A reopened part goes back to the start.</figcaption>
+</figure>
+<div class="tw"><table>
+<thead><tr><th>Rule</th><th>Why</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><b>Only where a page supports it</b></td><td>A sketch has nothing to approve</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Not while anything is open</b></td><td>The page says what is still open</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Part by part, if the page wants</b></td><td>A page is approved once every part is</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>It never spreads</b></td><td>Approving a page doesn't approve the pages under it</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>It doesn't save a version</b></td><td>Ten approvals would make ten versions. Save version puts them all in the repo together</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>A later change reopens it</b></td><td>You approved something that is no longer there</td><td><span class="st warn">Proposed</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="part fw">
+<div class="eyebrow">Keeping it</div>
+<h2 id="lives">Where everything lives</h2>
+<p class="say">The artifact is where the Builder runs. The repos are where everything is kept, so losing an artifact loses only what wasn't saved.</p>
+<figure>
+  <div class="canvas">
+  <svg viewBox="0 0 800 440" role="img" aria-label="Two repos at the top, the Claude Code session in the middle and the artifact at the bottom. Code goes down from the repos to the app. Saved designs go up from the database to the product's repo.">
+    <defs>
+      <marker id="ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--apps)"/></marker>
+      <marker id="ad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--fw)"/></marker>
+    </defs>
+    <rect class="bx" x="20" y="14" width="330" height="92" rx="9"/>
+    <text class="t" x="38" y="42">Qotoba repo</text>
+    <text class="s" x="38" y="66">The core and the base designers,</text>
+    <text class="s" x="38" y="86">as numbered releases</text>
+    <rect class="bx" x="450" y="14" width="330" height="92" rx="9"/>
+    <text class="t" x="468" y="42">The product's repo</text>
+    <text class="s" x="468" y="66">Custom designers, saved designs,</text>
+    <text class="s" x="468" y="86">list of pages, the product's code</text>
+    <rect class="ses" x="20" y="184" width="760" height="58" rx="9"/>
+    <text class="t" x="38" y="208">Claude Code session</text>
+    <text class="s" x="38" y="228">Carries things both ways. The Builder can't reach a repo by itself.</text>
+    <path class="code" d="M130 108V180" marker-end="url(#ac)"/><text class="lc" x="142" y="150">code</text>
+    <path class="code" d="M500 108V180" marker-end="url(#ac)"/><text class="lc" x="512" y="150">code</text>
+    <path class="dat" d="M660 180V110" marker-end="url(#ad)"/><text class="ld" x="672" y="150">saved designs</text>
+    <rect class="bx" x="20" y="318" width="760" height="112" rx="9"/>
+    <text class="t" x="38" y="416">Artifact</text>
+    <text class="s" x="110" y="416">open on any machine or phone with your account</text>
+    <rect x="38" y="332" width="330" height="58" rx="7" fill="var(--surface)" stroke="var(--apps)"/>
+    <text class="t" x="54" y="356">The app</text><text class="s" x="54" y="376">a published copy of the code</text>
+    <rect x="432" y="332" width="330" height="58" rx="7" fill="var(--surface)" stroke="var(--fw)"/>
+    <text class="t" x="448" y="356">Its database</text><text class="s" x="448" y="376">the live design, comments and Audit</text>
+    <path class="code" d="M203 244V328" marker-end="url(#ac)"/><text class="lc" x="215" y="286">published</text>
+    <path class="dat" d="M597 328V248" marker-start="url(#ad)" marker-end="url(#ad)"/><text class="ld" x="609" y="286">reads and writes</text>
+    <path class="dat" d="M372 361H428" marker-start="url(#ad)" marker-end="url(#ad)"/>
+  </svg></div>
+  <figcaption><b>Blue is code, green is design data.</b> Code only ever goes down. Designs are changed in the database, then saved up to the repo.</figcaption>
+</figure>
+<div class="tw"><table>
+<thead><tr><th>What</th><th>Kept in</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><b>Core and base designers</b></td><td>Qotoba repo, in <code>src/Builder</code></td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Custom designers</b></td><td>The product's repo</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Design data</b></td><td>The artifact while you work, and the product's repo once saved</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Comments and Audit</b></td><td>With the design data, in both, as long as the repo is private</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>List of pages, names and order</b></td><td>With the design data, in both</td><td><span class="st warn">Proposed</span></td></tr>
+<tr><td><b>Which release and which artifact</b></td><td>In the product's repo: one settings file for the release, and one small file for each branch that names its artifact</td><td><span class="st warn">Proposed</span></td></tr>
+</tbody></table></div>
+<details class="more"><summary>If the artifact is deleted <span class="st good">Tried</span></summary><div class="in">
+<p>A session reads the settings file, gets the right release, adds the custom designers, publishes a new artifact and loads the saved designs into it. You lose only what changed since the last Save version. The Builder gets a new link.</p>
+</div></details>
+<details class="more"><summary>What happens when something changes</summary><div class="in">
+<ul>
+<li><b>You or Claude change a design:</b> it goes to the database and shows on the open page. Nothing is published.</li>
+<li><b>A designer's code changes:</b> the session publishes the app again and the page reloads. The design isn't touched.</li>
+<li><b>You go back to an older design:</b> the session reads it from the repo and writes it into the database.</li>
+</ul>
+<p>Designs are always changed in the database first. If the repo copy could be edited too, the two would drift apart.</p>
+</div></details>
+<details class="more"><summary>Why a product records a release number and not a copy of the base <span class="st warn">Proposed</span></summary><div class="in">
+<p>A copy invites someone to fix something in it, and then each product's core drifts from the others. The cost is that every product depends on the Qotoba repo, so old releases must never be deleted.</p>
+</div></details>
+<details class="more"><summary>A limit that shapes the design</summary><div class="in">
+<p>An artifact's database holds 25,000 records and 100 MB, with at most 256 KB in one record. Audit only ever grows, so its entries have to be grouped and not stored one to a record.</p>
+</div></details>
+</section>
+
+<section class="part fw">
+<div class="eyebrow">Keeping it</div>
+<h2 id="save">Saving and versions</h2>
+<p class="say">Your work is kept as you go. Save version puts it in the repo, first joining anything another session has put there.</p>
+<figure>
+  <div class="canvas"><div class="flow">
+    <div class="n"><b>You press Save version</b>The session takes the design from the database</div>
+    <div class="n"><b>Look for other saves</b>Has another session changed this branch?</div>
+    <div class="n hl"><b>Join them</b>Different parts join by themselves. For the same part, you choose</div>
+    <div class="n"><b>Commit and push</b>One step, so every machine can get it</div>
+    <div class="n"><b>"In the repo, 14:20"</b>Shown only once the push worked</div>
+  </div></div>
+  <figcaption><b>What one press does.</b> The third step is there because a cloud session and a device session can work on the same branch.</figcaption>
+</figure>
+<div class="tw"><table>
+<thead><tr><th>Kind</th><th>What it covers</th><th>Kept by</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><b>Undo and redo</b></td><td>Your own small steps before you press Send</td><td>The Builder</td><td><span class="st warn">Proposed</span></td></tr>
+<tr><td><b>Save version</b></td><td>The design, committed and pushed</td><td>Git, in the product's repo</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Joining before a save</b></td><td>Work another session pushed first. If the same part changed twice, you choose, and nothing is saved until you have</td><td>Git, through the session</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Builder releases</b></td><td>The tool itself. A product changes release only when you accept it</td><td>Git, in the Qotoba repo</td><td><span class="st warn">Proposed</span></td></tr>
+</tbody></table></div>
+
+<div class="note decision"><span class="eyebrow">Agreed</span><p>Pressing Save version is your word to commit and push, for the design files on that branch only. Code, and merging into main, still wait for you.</p></div>
+
+<h3>Comparing two versions</h3>
+<figure>
+  <div class="canvas"><div class="diff">
+    <div><h4>As approved</h4>
+      <div class="c">Player's name and photo</div><div class="c chg">Rating out of 10</div><div class="c rem">Shirt number</div><div class="c none">Not there yet</div></div>
+    <div><h4>Now</h4>
+      <div class="c">Player's name and photo</div><div class="c chg">Rating out of 5 stars</div><div class="c none">Removed</div><div class="c add">Matches played</div></div>
+  </div></div>
+  <figcaption><b>Side by side, in colour.</b> An invented example. Amber is changed, red removed, green added.</figcaption>
+</figure>
+<p>You asked for side by side and for colours. Because every part has a fixed identity, the core can compare part by part, not line by line.</p>
+<details class="more"><summary>How comparing would work <span class="st warn">Proposed</span></summary><div class="in">
+<ul>
+<li><b>What to compare:</b> now with the last approved, now with what was built, or any two saved versions.</li>
+<li><b>Ready-made parts</b> get the colours without extra work.</li>
+<li><b>Special designers</b>, such as a process diagram, supply their own comparison. Without one, you see the two side by side with no colours.</li>
+<li><b>Older versions</b> have to be fetched by the session, so they aren't instant.</li>
+</ul>
+</div></details>
+<details class="more"><summary>When no session is listening, or a save fails <span class="st warn">Proposed</span></summary><div class="in">
+<p>The button asks the session to save. If none is listening, it says "Waiting for a session" and saves when one connects. A busy session saves when it finishes what it is doing. If the push fails, it says so and never shows "In the repo". Every save is written to Audit.</p>
+</div></details>
+</section>
+
+<section class="part fw">
+<div class="eyebrow">Keeping it</div>
+<h2 id="parallel">Several sessions</h2>
+<p class="say">Normally a product has one artifact and one session. The design must also allow more of each, in the cloud or on a device.</p>
+<figure>
+  <div class="canvas">
+  <svg viewBox="0 0 800 350" role="img" aria-label="The main branch runs across the middle. Two branches leave it, one for the design language and one for the database philosophy, each with its own artifact and session. Both merge back into main.">
+    <path d="M30 175H770" stroke="var(--ink3)" stroke-width="3" fill="none"/>
+    <text class="t" x="30" y="163">main</text>
+    <path d="M130 175C180 175 180 84 235 84H560C615 84 615 175 660 175" stroke="var(--lang)" stroke-width="3" fill="none"/>
+    <path d="M130 175C180 175 180 266 235 266H640C690 266 690 175 725 175" stroke="var(--fw)" stroke-width="3" fill="none"/>
+    <g fill="var(--surface)" stroke-width="3">
+      <circle cx="130" cy="175" r="7" stroke="var(--ink3)"/>
+      <circle cx="290" cy="84" r="6" stroke="var(--lang)"/><circle cx="410" cy="84" r="6" stroke="var(--lang)"/><circle cx="530" cy="84" r="6" stroke="var(--lang)"/>
+      <circle cx="330" cy="266" r="6" stroke="var(--fw)"/><circle cx="560" cy="266" r="6" stroke="var(--fw)"/>
+      <circle cx="660" cy="175" r="7" stroke="var(--ink3)"/><circle cx="725" cy="175" r="7" stroke="var(--ink3)"/>
+    </g>
+    <text class="t" x="235" y="36">Design language</text><text class="s" x="235" y="57">its own branch, artifact and session, in the cloud</text>
+    <text class="t" x="235" y="303">Database philosophy</text><text class="s" x="235" y="324">its own branch, artifact and session, on your PC</text>
+    <text class="s" x="225" y="200">Both start from the same saved version</text>
+    <text class="s" x="652" y="150">Merged when you say</text>
+  </svg></div>
+  <figcaption><b>Your two-machine example.</b> Each dot on a branch is a Save version. Neither side can disturb the other.</figcaption>
+</figure>
+<div class="tw"><table>
+<thead><tr><th>Rule</th><th>What it means</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><b>Two artifacts are possible</b></td><td>Not the normal way of working, but the design must allow it</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>Cloud or device</b></td><td>A product can have sessions in either, or both</td><td><span class="st good">Agreed</span></td></tr>
+<tr><td><b>One artifact for each branch</b></td><td>A small file for each branch names its artifact</td><td><span class="st warn">Proposed</span></td></tr>
+<tr><td><b>One session answers Send</b></td><td>For each artifact. Other sessions can still build and test on its branch</td><td><span class="st warn">Proposed</span></td></tr>
+<tr><td><b>Merging into main waits for you</b></td><td>Your existing rule. Save version never does it</td><td><span class="st good">Agreed</span></td></tr>
+</tbody></table></div>
+
+<h3>Which session can do what</h3>
+<div class="tw"><table>
+<thead><tr><th>Work</th><th>Cloud</th><th>Device</th></tr></thead>
+<tbody>
+<tr><td>Designing and answering comments</td><td class="free">Yes</td><td class="free">Yes</td></tr>
+<tr><td>UI tests, HTML product</td><td class="free">Yes</td><td class="free">Yes</td></tr>
+<tr><td>UI tests, Windows product</td><td class="taken">No</td><td>Windows PC</td></tr>
+<tr><td>UI tests, iPhone product</td><td class="taken">No</td><td>Mac</td></tr>
+</tbody></table></div>
+<p>So a cloud session can write the code and push it, and a session on a device can then fetch it, run the UI tests and push the report. Both use the same branch, which is why Save version has to join first.</p>
+<details class="more"><summary>How the Builder shows this <span class="st warn">Proposed</span></summary><div class="in">
+<p>The core lists the connected sessions, where each one runs and what it can test. Work that needs a device waits and says so, such as "Waiting for a Windows PC". A build report isn't complete until the device tests have run.</p>
+</div></details>
+<details class="more"><summary>What happens when two branches merge <span class="st warn">Proposed</span></summary><div class="in">
+<ul>
+<li><b>Different pages changed:</b> they join without questions.</li>
+<li><b>The same part changed in both:</b> you see the two side by side in colour and choose.</li>
+<li><b>Comments</b> come with their pages.</li>
+<li><b>Approvals</b> stay, unless the merge changed that part or something it relies on.</li>
+<li><b>The extra artifact</b> is retired once its design is in the main one.</li>
+</ul>
+</div></details>
+<details class="more"><summary>Five things to get right from the start <span class="st warn">Proposed</span></summary><div class="in">
+<p>These would be hard to add later. The merge screen itself can wait until it is needed.</p>
+<ul>
+<li>Each page is saved as its own file.</li>
+<li>Every part and comment has an identity that can't clash. With numbers like C133, two sessions would each make their own C133.</li>
+<li>Audit entries are saved separately, so two histories join without overwriting each other.</li>
+<li>Each branch names its artifact in a file of its own. In one shared file, every merge would clash.</li>
+<li>Both sides are on the same Builder release before they merge.</li>
+</ul>
+</div></details>
+</section>
+
+<section class="part" style="--pc: var(--good)">
+<div class="eyebrow">Evidence</div>
+<h2 id="open">What was tried</h2>
+<p class="say">All five tests worked. They also found six faults in the design. One of them, about who a save request comes from, still needs a rule.</p>
+<div class="tw"><table>
+<thead><tr><th>Test</th><th>What was shown</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><b>Two sources</b></td><td>One app ran with a base designer and a product's own designer. The core knew nothing about the product's one, and it still got comments, approval and a place on Home</td><td><span class="st good">Tried</span></td></tr>
+<tr><td><b>Save and restore</b></td><td>A save joined work another session had pushed, even when a push arrived halfway through. A new artifact built only from the repos matched the first in every page, comment and Audit entry</td><td><span class="st good">Tried</span></td></tr>
+<tr><td><b>New release</b></td><td>A product moved to a release that stores text differently. Its design data and approvals were untouched</td><td><span class="st good">Tried</span></td></tr>
+<tr><td><b>Branch and merge</b></td><td>The one part changed on both sides was shown side by side, and nothing was saved until a choice was made. The branch's comment and approval came across</td><td><span class="st good">Tried</span></td></tr>
+<tr><td><b>Cloud and device</b></td><td>A cloud session and one on this PC shared one artifact and one branch on GitHub. The cloud session changed the live design and pushed a test report. The save from the PC kept both. Pressing Save version woke the PC session</td><td><span class="st good">Tried</span></td></tr>
+</tbody></table></div>
+
+<h3>What the tests changed</h3>
+<div class="tw"><table>
+<thead><tr><th>Fault found</th><th>What the core must do</th></tr></thead>
+<tbody>
+<tr><td><b>Making a choice blocked its own merge.</b> The choice was written to Audit, which then counted as unsaved work</td><td>Leave Audit out of "is everything saved?"</td></tr>
+<tr><td><b>The count of unsaved changes was too high.</b> One edit and one approval showed as 3</td><td>Leave Audit out of the count too</td></tr>
+<tr><td><b>Every merge clashed in the settings file.</b> Each branch wrote its own artifact there</td><td>Give each branch a small file of its own</td></tr>
+<tr><td><b>Untouched files looked changed.</b> Two copies of the repo ended their lines differently</td><td>Set one line ending in every product's repo when it is created</td></tr>
+<tr><td><b>A session's change left no Audit entry.</b> Only the page wrote to Audit, and a session changes the design without the page</td><td>Give sessions one way to change the design, which writes the Audit entry in the same step</td></tr>
+<tr><td><b>A save request doesn't count as your word.</b> It reaches the session marked as sent by the page's code, and a session is told not to commit on that alone</td><td>Put your rule, that Save version means commit and push the design, in the instructions every session starts with</td></tr>
+</tbody></table></div>
+
+<h3>How a save reaches the session</h3>
+<div class="tw"><table>
+<thead><tr><th>When you press Save version</th><th>What happened in the test</th></tr></thead>
+<tbody>
+<tr><td><b>The session is idle</b></td><td>It wakes, saves, and answers in a note beside the button</td></tr>
+<tr><td><b>The session is busy</b></td><td>The request waits until it finishes. In the test that took about two minutes</td></tr>
+<tr><td><b>You press again meanwhile</b></td><td>One save covers both presses</td></tr>
+</tbody></table></div>
+<p>Each press leaves a note on the page, so finished ones need clearing away.</p>
+
+<h3>What stops mistakes</h3>
+<p>Each of these was tried, and was refused with nothing changed:</p>
+<ul>
+<li>a product's designer with the same file name as a base designer</li>
+<li>merging two branches on different releases</li>
+<li>merging while the design has an unsaved edit</li>
+<li>a session writing over something that changed after it last read it</li>
+<li>opening a part made with a newer release, which says "Update to open it"</li>
+<li>saving when the same part was changed twice on one branch, until a choice was made</li>
+</ul>
+<p>Unfinished code on the machine was left alone by every save.</p>
+
+<details class="more"><summary>What the tests don't show</summary><div class="in">
+<ul>
+<li><b>The rule for save requests.</b> The test save was covered by your request to run the test. Whether a rule in the session's instructions is enough has not been tried.</li>
+<li><b>No session at all.</b> The page has a message for it, but a session was always there.</li>
+<li><b>A closed app.</b> The session on the PC was open throughout. Waking a cloud session from the page wasn't tried.</li>
+<li><b>UI tests on a device.</b> The cloud session confirmed that it can't run a Windows or iPhone app's. None were run on the PC.</li>
+<li><b>Panel tabs.</b> They were added to the design after the tests.</li>
+<li><b>Size.</b> The design had two pages. The limits on a large design, and how Audit is grouped, weren't tested.</li>
+<li><b>A real loss.</b> The first artifact was not deleted. The second was built without using it.</li>
+</ul>
+</div></details>
+</section>
+
+<footer>Qotoba documentation · Framework Builder: the core · written 30 December 2026 from the design conversation. The tests ran on a throwaway Builder. The core itself has not been built.</footer>
+</main>
+</div>
+</body>
+</html>
