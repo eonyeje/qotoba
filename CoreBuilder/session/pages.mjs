@@ -51,7 +51,7 @@ export function check(pages) {
     if (stable(fromFile(toFile(p))) !== stable(p)) bad.push(`${id}: does not come back the same from its file`);
     for (const b of p.parts) for (const [t] of b.html.matchAll(/<tr>/g)) if (!/<thead>/.test(b.html) || b.html.match(/<tr>/g).length > b.html.match(/<thead>/g).length) { bad.push(`${id}/${b.id}: a row has no id`); break; }
   }
-  for (const id of ['home', 'requests', 'build', 'repo', 'versions', 'project']) if (pages[id]) bad.push(`${id}: the Builder uses this name itself`);
+  for (const id of ['home', 'requests', 'build', 'repo', 'versions', 'test', 'project']) if (pages[id]) bad.push(`${id}: the Builder uses this name itself`);
   for (const [id, p] of Object.entries(pages)) for (const n of p.build?.needs || []) if (!pages[n] || n === id) bad.push(`${id}: needs ${n} for its build, which is not there`);
   for (const [id, p] of Object.entries(pages)) if (!p.build && p.parts.some(b => /<table data-skill=/.test(b.html))) bad.push(`${id}: describes a skill, so it must choose Build`);
   for (const [id, p] of Object.entries(pages)) if (p.build?.run && !(p.build.run.length && p.build.run.every(x => ['desktop', 'mobile', 'browser'].includes(x)))) bad.push(`${id}: can be run on desktop, mobile or browser, and names something else`);
