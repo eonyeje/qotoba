@@ -1,8 +1,8 @@
 // The session's side of the Repository and Build pages. Each command does what app/ask asks for, and answers it: a request is done, failed, or
 // waits for the owner to choose. Nothing is written to the artifact unless the repo part worked, and a press covers only what was on the page.
 import { execFileSync } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
-import { hash, stable } from '../app/shared.js'; import { computer, history } from './history.mjs'; import { join } from './join.mjs'; import { check, drop, filesIn, fromFile, idOf, idsIn, placeOf, toFile, write } from './pages.mjs'; import { reportFaults } from './report.mjs';
-export const COMMANDS = ['look', 'update', 'commit', 'push', 'open', 'keep', 'working', 'built', 'failed', 'ran', 'stopped'];
+import { hash, stable } from '../app/shared.js'; import { computer, history } from './history.mjs'; import { edited, noteOf } from './core.mjs'; import { join } from './join.mjs'; import { bringNewer } from './newer.mjs'; import { check, drop, filesIn, fromFile, idOf, idsIn, placeOf, toFile, write } from './pages.mjs'; import { reportFaults } from './report.mjs';
+export const COMMANDS = ['look', 'update', 'commit', 'push', 'open', 'keep', 'newer', 'working', 'built', 'failed', 'ran', 'stopped'];
 const many = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
 class No extends Error {}
 export function repoWork(cmd, { o, home, core, design, db, set, give, git, tryGit, now, uid }) {
@@ -10,7 +10,7 @@ export function repoWork(cmd, { o, home, core, design, db, set, give, git, tryGi
   const cfg = JSON.parse(fs.readFileSync(path.join(home, 'builder.json'), 'utf8')), main = 'origin/' + cfg.main, branch = git(root, 'branch', '--show-current'), head = () => git(root, 'rev-parse', 'HEAD'), has = (a, b) => tryGit(root, 'merge-base', '--is-ancestor', a, b).ok;
   const sh = (input, ...a) => execFileSync('git', ['-C', root, ...a], { input, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'pipe'] });
   // The code of this Builder: the product's own folder, the core, and whatever folders builder.json names. Paths are from the top of the repo.
-  const folders = [...new Set([rel(home), rel(core), ...(cfg.code || [])])].filter(d => !d.startsWith('..') && !path.isAbsolute(d)).map(d => d || '.');
+  const note = noteOf(root), shared = fs.existsSync(note), folders = [...new Set([rel(home), rel(core), ...(shared ? [rel(note)] : []), ...(cfg.code || [])])].filter(d => !d.startsWith('..') && !path.isAbsolute(d)).map(d => d || '.');
   // Comments and changes only go in with their page. A benchmark is shown with the files, but it is not code.
   const past = history(home), pastAt = rel(past.at), bench = f => f.startsWith(pastAt + '/benchmarks/'), quiet = f => f.startsWith(pastAt + '/') && !bench(f);
   if (!branch) throw Error('The working copy is on no branch.');
@@ -24,8 +24,9 @@ export function repoWork(cmd, { o, home, core, design, db, set, give, git, tryGi
   // Files of the Builder that differ from the last commit. Designs are not among them: those are compared from the artifact.
   function code() {
     const all = git(root, 'status', '--porcelain', '-z', '-uall', '--no-renames', '--', ...folders).split('\0').filter(Boolean).map(l => ({ st: l.slice(0, 2), f: l.slice(3) })).filter(x => !x.f.startsWith(under + '/') && !quiet(x.f));
-    const gone = x => !fs.existsSync(path.join(root, x.f)), here = all.filter(x => !gone(x)), hs = here.length ? lines(sh(here.map(x => x.f).join('\n') + '\n', 'hash-object', '--stdin-paths')) : [];
-    return all.map(x => ({ path: x.f, hash: gone(x) ? '' : hs[here.indexOf(x)], state: gone(x) ? 'Taken out' : bench(x.f) ? 'Benchmark' : /[?A]/.test(x.st) ? 'New' : 'Changed', ...(bench(x.f) ? { benchmark: true } : {}) }));
+    // The core was tested where it is made. As long as it is exactly what came in, it needs no build here.
+    const whole = shared && fs.existsSync(core) && !edited(root, core).length, isCore = f => whole && (f === rel(note) || f.startsWith(rel(core) + '/')), gone = x => !fs.existsSync(path.join(root, x.f)), here = all.filter(x => !gone(x)), hs = here.length ? lines(sh(here.map(x => x.f).join('\n') + '\n', 'hash-object', '--stdin-paths')) : [];
+    return all.map(x => ({ path: x.f, hash: gone(x) ? '' : hs[here.indexOf(x)], state: gone(x) ? 'Taken out' : bench(x.f) ? 'Benchmark' : /[?A]/.test(x.st) ? 'New' : 'Changed', ...(bench(x.f) ? { benchmark: true } : {}), ...(isCore(x.f) ? { core: true } : {}) }));
   }
   function look() {
     const h = head(), pages = at(h), seen = tryGit(root, 'rev-parse', main).ok;
@@ -45,8 +46,8 @@ export function repoWork(cmd, { o, home, core, design, db, set, give, git, tryGi
   }
   // ---------- answering ----------
   const ask = db.app.ask?.data || { do: cmd, at: now() }, ops = [];
-  function end(state, text, more = {}) {
-    const saved = look(); const { clashes, ...was } = ask; give([...ops, set('app/repo', saved, db.app.repo), set('app/saved', { commit: head(), at: now(), hashes: saved.pages }, db.app.saved), set('app/ask', { ...was, state, text, doneAt: now(), ...more }, db.app.ask)], { result: state.toUpperCase(), text });
+  function end(state, text, more = {}, say = {}) {
+    const saved = look(); const { clashes, ...was } = ask; give([...ops, set('app/repo', saved, db.app.repo), set('app/saved', { commit: head(), at: now(), hashes: saved.pages }, db.app.saved), set('app/ask', { ...was, state, text, doneAt: now(), ...more }, db.app.ask)], { result: state.toUpperCase(), text, ...say });
   }
   // A new repo has no main on origin until the first push. That is not a fault.
   const reach = () => { const r = tryGit(root, 'fetch', '-q', 'origin', cfg.main); if (r.ok) return r; const l = tryGit(root, 'ls-remote', '--heads', 'origin', cfg.main); return l.ok && !l.out.trim() ? { ok: true, none: true } : r; }, seen = () => tryGit(root, 'rev-parse', '--verify', '-q', main).ok, ahead = () => seen() ? `${main}..HEAD` : 'HEAD';
@@ -78,10 +79,10 @@ export function repoWork(cmd, { o, home, core, design, db, set, give, git, tryGi
     for (const f of files) if (!kept.has(f)) drop(design, f); if (Object.keys(was).length) git(root, 'checkout', '-q', 'HEAD', '--', under);
   }
   function commit() {
-    const pages = mine(), h = head(), was = at(h), ready = standing(pages), want = Object.entries(ask.pages || {}), files = Object.entries(ask.code || {}), now1 = new Map(code().map(c => [c.path, c.hash])), name = id => pages[id]?.title || was[id]?.title || id;
+    const pages = mine(), h = head(), was = at(h), ready = standing(pages), want = Object.entries(ask.pages || {}), files = Object.entries(ask.code || {}), there = code(), now1 = new Map(there.map(c => [c.path, c.hash])), ours = new Set(there.filter(c => c.core).map(c => c.path)), name = id => pages[id]?.title || was[id]?.title || id;
     const moved = want.filter(([id, v]) => (pages[id] ? hash(pages[id]) : '') !== v).map(([id]) => name(id)), codeMoved = files.filter(([f, v]) => now1.get(f) !== v).map(([f]) => f); if (moved.length || codeMoved.length) throw new No('Changed since you pressed Commit: ' + [...moved, ...codeMoved].slice(0, 5).join(', '));
     const open = want.filter(([id]) => ready(id)).map(([id]) => name(id)); if (open.length) throw new No('Not ready any more: ' + open.join(', '));
-    const raw = files.filter(([f, v]) => !bench(f) && !Object.values(db.builds).some(b => b.data.state === 'passed' && b.data.files?.[f] === v)).map(([f]) => f); if (raw.length) throw new No('Not tested as it is now: ' + raw.slice(0, 5).join(', '));
+    const raw = files.filter(([f, v]) => !bench(f) && !ours.has(f) && !Object.values(db.builds).some(b => b.data.state === 'passed' && b.data.files?.[f] === v)).map(([f]) => f); if (raw.length) throw new No('Not tested as it is now: ' + raw.slice(0, 5).join(', '));
     const next = { ...was }; for (const [id] of want) if (pages[id]) next[id] = pages[id]; else delete next[id]; const bad = check(next); if (bad.length) throw new No('These pages do not stand on their own yet. ' + bad.slice(0, 3).join('; ') + '. Commit the pages they mention too');
     // A page that moved in the menu takes the files of the pages under it along, as they were committed.
     const from = placed(h), wanted = new Set(want.map(([id]) => id)), along = want.length ? Object.keys(was).filter(id => !wanted.has(id) && from[id] !== placeOf(id, next)) : [], put = new Set(), ids = [...wanted, ...along];
@@ -115,6 +116,12 @@ export function repoWork(cmd, { o, home, core, design, db, set, give, git, tryGi
   try {
     if (cmd === 'look') { const r = reach(); if (ask.do === 'look' || !['asked', 'working', 'choose'].includes(ask.state)) return end('done', r.ok ? 'Looked at the repo' : tryGit(root, 'remote', 'get-url', 'origin').ok ? 'Looked at the repo here. Origin could not be reached' : 'Looked at the repo here. It has no origin to push to yet'); return give([set('app/repo', look(), db.app.repo)]); }
     if (['update', 'commit', 'push', 'open', 'keep'].includes(cmd) && (ask.do !== cmd || ask.state !== 'asked')) { console.error(`NOTHING DONE: ${cmd} was not asked for. It needs a press in the Builder.`); process.exit(1); }
+    if (cmd === 'newer') {
+      const was = db.app.core?.data, c = bringNewer({ root, home, core, ...(o.from ? { from: o.from } : {}), now: now() }), behind = c.state === 'updated' || was?.version && was.version < c.version && c.state !== 'made', text = { made: 'CoreBuilder is made in this repo', newest: 'CoreBuilder is the newest', updated: `CoreBuilder was updated from version ${c.from} to ${c.version}`, held: `CoreBuilder version ${c.newest} was held back. ${c.why}`, unreachable: 'The repo where CoreBuilder is made could not be reached: ' + c.why }[c.state];
+      // What an update brought stays on the page until the next one.
+      ops.push(set('app/core', c.state === 'newest' && was?.state === 'updated' && was.version === c.version ? { ...was, at: c.at } : c, db.app.core)); const say = behind ? { next: `Run artifact from the CoreBuilder in this repo, with --had, and update the artifact to version ${c.version}. Then write these files, and not before: they say that the artifact has it.` } : !was && c.state !== 'made' ? { next: `Look in the artifact's versions.json which version it has. If that is older than ${c.version}, run artifact with --had and update it first. Then write these files.` } : {};
+      return ask.do === 'newer' && ['asked', 'working'].includes(ask.state) ? end(['held', 'unreachable'].includes(c.state) ? 'failed' : 'done', text, {}, say) : give([...ops, set('app/repo', look(), db.app.repo)], { result: c.state.toUpperCase(), text, ...say });
+    }
     if (cmd === 'update') { const u = update(); return u.clashes ? choose(u.clashes) : end('done', u); }
     if (cmd === 'commit' && !ask.committed || cmd === 'push') held();
     if (cmd === 'commit') {

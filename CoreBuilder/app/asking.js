@@ -2,7 +2,7 @@
 import { now, h, when, many } from './helpers.js';
 import { show } from '../components/parts/parts.js';
 
-const LABEL = { look: 'look at the repo', update: 'update', commit: 'commit', push: 'push', open: 'open an earlier version', build: 'build', keep: 'keep a benchmark', run: 'run it', stop: 'stop it' };
+const LABEL = { look: 'look at the repo', update: 'update', commit: 'commit', push: 'push', open: 'open an earlier version', build: 'build', keep: 'keep a benchmark', newer: 'look for a newer CoreBuilder', run: 'run it', stop: 'stop it' };
 export const ON = { desktop: 'the desktop', mobile: 'a mobile simulator', browser: 'the browser' };
 
 export function asking(fb) {
@@ -17,7 +17,7 @@ export function asking(fb) {
   }
   async function call(what, said) {
     const slow = setTimeout(() => tell('The app has not answered yet. It may be asking whether this page may comment for you. Your request is kept.'), 15000);
-    const why = await wake(`${what === 'look' ? 'Check now' : what[0].toUpperCase() + what.slice(1)} was pressed in the Builder: ${said}. The request is in the database, in app/ask. How a session works with this Builder is in the artifact's guide.html.`);
+    const why = await wake(`${['look', 'newer'].includes(what) ? 'Check now' : what[0].toUpperCase() + what.slice(1)} was pressed in the Builder: ${said}. The request is in the database, in app/ask. How a session works with this Builder is in the artifact's guide.html.`);
     clearTimeout(slow); tell(why ? 'Your request is kept. ' + why : 'Claude has been asked to ' + said + '.');
   }
   function standingAt() {

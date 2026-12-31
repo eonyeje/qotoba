@@ -8,6 +8,7 @@
 //   change  --live DIR --out DIR --plan FILE                      change parts of pages. The change and its why go together. The copy in design/ follows
 //   say     --live DIR --out DIR --plan FILE                      answer comments, or start one of your own
 //   update, commit, push, open    --live DIR --out DIR            do what was pressed on the Repository page. Each one refuses without a press in app/ask. A commit takes the closed comments and the seen changes of its pages along, into history/
+//   newer   --live DIR --out DIR                                  look for a newer core, and bring it in. Run it when a command says it is time, about once a day, and when Check now is pressed on the Designers page
 //   keep    --live DIR --out DIR                                  put one number of a build report in history/benchmarks. It goes in with the next commit
 //   look    --live DIR --out DIR                                  show the Repository page how the repo stands. Run it after any work in the repo
 //   working, failed, ran   --live DIR --out DIR --text WORDS      say how a request stands: being worked on, not done, or running
@@ -34,7 +35,7 @@
 //
 // PRESSING COMMIT OR PUSH IS THE OWNER'S WORD TO DO IT, for designs and code alike. Push also merges with main. Nothing else is.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { CORE_COMMANDS, coreWork } from './core.mjs'; import { files } from './database.mjs'; import { DESIGN_COMMANDS, designWork } from './design.mjs'; import { git, tryGit } from './git.mjs'; import { styles } from './pages.mjs'; import { COMMANDS, repoWork } from './repo.mjs'; import { SKILL_COMMANDS, skillsWork } from './skills.mjs';
+import { CORE_COMMANDS, coreWork, noteOf } from './core.mjs'; import { files } from './database.mjs'; import { DESIGN_COMMANDS, designWork } from './design.mjs'; import { git, tryGit } from './git.mjs'; import { due } from './newer.mjs'; import { styles } from './pages.mjs'; import { COMMANDS, repoWork } from './repo.mjs'; import { SKILL_COMMANDS, skillsWork } from './skills.mjs';
 const [cmd, ...rest] = process.argv.slice(2), o = {}; for (let i = 0; i < rest.length; i += 2) o[rest[i].slice(2)] = rest[i + 1];
 const core = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), stop = m => { console.error(m); process.exit(1); };
 // The product's folder: the one named, the one this is run in, or the only one in this repo.
@@ -49,4 +50,6 @@ else {
   const home = find(), design = path.join(home, 'design'), all = { o, home, core, design, stop, git, tryGit, ...files(o) }; if (!fs.existsSync(path.join(home, 'builder.json'))) stop('No builder.json in ' + home);
   styles.at = path.relative(design, path.join(core, 'components/look/look.css')).replace(/\\/g, '/');
   if (CORE_COMMANDS.includes(cmd)) coreWork(cmd, all); else if (DESIGN_COMMANDS.includes(cmd)) designWork(cmd, all); else if (SKILL_COMMANDS.includes(cmd)) skillsWork(cmd, all); else repoWork(cmd, { ...all, db: all.live() });
+  // Any command that was given the database can tell that it is time to look for a newer core. It only says so: what was asked for comes first.
+  if (o.live && cmd !== 'newer') { const top = tryGit(home, 'rev-parse', '--show-toplevel'); if (top.ok && fs.existsSync(noteOf(top.out)) && due(all.live().app.core?.data, all.now())) console.error('TIME TO LOOK for a newer CoreBuilder. When what was asked for is done and written, export app again and run: newer'); }
 }

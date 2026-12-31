@@ -4,7 +4,9 @@ import crypto from 'node:crypto'; import fs from 'node:fs'; import path from 'no
 export const CORE_COMMANDS = ['core', 'artifact'];
 const under = (dir, d = '') => fs.existsSync(path.join(dir, d)) ? fs.readdirSync(path.join(dir, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? under(dir, d + e.name + '/') : [d + e.name]).sort() : [];
 const prints = dir => Object.fromEntries(under(dir).map(f => [f, hash(fs.readFileSync(path.join(dir, f), 'utf8').replace(/\r\n/g, '\n'))]));
-const read = f => JSON.parse(fs.readFileSync(f, 'utf8')), write = (f, v) => fs.writeFileSync(f, JSON.stringify(v, null, 2) + '\n'), version = core => read(path.join(core, 'versions.json')).newest, slash = f => f.replace(/\\/g, '/');
+const read = f => JSON.parse(fs.readFileSync(f, 'utf8')), write = (f, v) => fs.writeFileSync(f, JSON.stringify(v, null, 2) + '\n');
+export const version = core => read(path.join(core, 'versions.json')).newest;
+const slash = f => f.replace(/\\/g, '/');
 // What the artifact may do: keep the design in its database, which only its owner changes, wake the session, and use the keys the Builder uses.
 const USES = { db: { rules: [{ path: '', read: 'view', write: 'owner' }] }, comments: {}, ui: { claims: 'all' } };
 // What a person's browser needs. The rest of the core is for sessions.
@@ -16,7 +18,10 @@ const hidden = (repo, core) => { const r = tryGit(repo, 'check-ignore', '--no-in
 function put(from, to) { fs.rmSync(to, { recursive: true, force: true }); fs.cpSync(from, to, { recursive: true }); }
 
 // A repo has one core and any number of Builders, each in Builders/<its name>. What the repo got of the core is noted once, for all of them.
-const noteOf = repo => path.join(repo, 'Builders', 'core.json'), folderFor = name => name.normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+export const noteOf = repo => path.join(repo, 'Builders', 'core.json');
+// What was changed in the core of this repo since it came in.
+export function edited(repo, core) { const was = read(noteOf(repo)).files, there = prints(core); return [...new Set([...Object.keys(was), ...Object.keys(there)])].filter(f => was[f] !== there[f]); }
+const folderFor = name => name.normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
 export const buildersIn = repo => git(repo, '-c', 'core.quotePath=false', 'ls-files', '-co', '--exclude-standard').split('\n').filter(f => path.posix.basename(f) === 'builder.json' && !f.startsWith('CoreBuilder/') && fs.existsSync(path.join(repo, f))).map(f => ({ at: path.join(repo, path.dirname(f)), name: read(path.join(repo, f)).name, main: read(path.join(repo, f)).main }));
 // The branch that finished work goes to. Not simply the one somebody is on: that may be a branch for one piece of work.
 const mainOf = (repo, others, now) => others[0]?.main || tryGit(repo, 'symbolic-ref', '--short', 'refs/remotes/origin/HEAD').out.match(/^origin\/(.+)$/)?.[1] || ['origin/main', 'origin/master', 'main', 'master'].find(b => tryGit(repo, 'rev-parse', '--verify', '-q', b.includes('/') ? 'refs/remotes/' + b : 'refs/heads/' + b).ok)?.replace('origin/', '') || now;
@@ -50,7 +55,7 @@ export function coreWork(cmd, { o, home, core, stop }) {
     // Copied by hand, or already the same: only the note is behind.
     if (same(mine, there)) { if (same(was.files, mine)) { console.log(JSON.stringify({ result: 'NOTHING NEW', version: version(core) })); return; } write(note, { version: version(core), files: mine }); console.log(JSON.stringify({ result: 'NOTED', from: was.version, version: version(core), next: 'Run the checks, then artifact.' }, null, 1)); return; }
     if (to === core) stop('Run this from the newer core, not from the one in this product. If the core here was edited, take the edit out and ask for it where the core is made.');
-    const edited = [...new Set([...Object.keys(was.files), ...Object.keys(there)])].filter(f => was.files[f] !== there[f]); if (edited.length) stop(`NOTHING CHANGED. The core was edited in this product: ${edited.slice(0, 12).join(', ')}${edited.length > 12 ? ` and ${edited.length - 12} more` : ''}. The next core would undo that. Ask for it where the core is made.`);
+    const own = edited(repo, to); if (own.length) stop(`NOTHING CHANGED. The core was edited in this product: ${own.slice(0, 12).join(', ')}${own.length > 12 ? ` and ${own.length - 12} more` : ''}. The next core would undo that. Ask for it where the core is made.`);
     if (version(core) < was.version) stop(`NOTHING CHANGED. This product has version ${was.version}, and this core is version ${version(core)}.`);
     put(core, to); write(note, { version: version(core), files: mine }); const lost = hidden(repo, to); console.log(JSON.stringify({ result: 'BROUGHT IN', from: was.version, version: version(core), ...(lost.length ? { warning: 'This repo ignores: ' + lost.map(slash).join(', ') } : {}), next: 'Run the checks from the new core, then artifact.' }, null, 1)); return;
   }
