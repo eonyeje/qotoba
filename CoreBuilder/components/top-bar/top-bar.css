@@ -14,7 +14,7 @@
 .fb .only { display: none; }
 .fb .also { margin-left: 8px; }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .fb .also, .fb .also + .n { display: none; }
   .fb .top { padding: 6px 8px; gap: 2px; }
   .fb .top button { padding: 8px 9px; }

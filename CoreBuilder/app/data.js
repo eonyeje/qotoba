@@ -2,7 +2,7 @@
 import { show, parts } from '../components/parts/parts.js';
 
 export function data(fb) {
-  const live = { pages: new Map(), comments: new Map(), changes: new Map(), audit: new Map(), app: new Map(), builds: new Map(), requests: new Map() };
+  const live = { pages: new Map(), comments: new Map(), changes: new Map(), app: new Map(), builds: new Map(), requests: new Map() };
   const loaded = new Set();
   const list = c => [...live[c]].map(([id, d]) => ({ id, ...d }));
   const pages = () => list('pages').sort((a, b) => a.order - b.order);

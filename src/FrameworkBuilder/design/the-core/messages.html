@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messages</title>
+<meta name="group" content="The core">
+<meta name="order" content="64">
+<link rel="stylesheet" href="../../../../CoreBuilder/components/look/look.css">
+</head>
+<body>
+<h1>Messages</h1>
+<section data-kind="text" data-id="messages-what">
+<p class="say">Everything the Builder asks of the session is a message. The session looks its name up in the catalogue to know what to do.</p>
+</section>
+<section data-kind="table" data-id="messages-form">
+<h3>What is sent</h3>
+<div class="tw"><table>
+<thead><tr><th>A message carries</th><th>Such as</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="messages-form-name"><td><b>Its name</b></td><td>Commit</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="messages-form-data"><td><b>Its data</b></td><td>The pages and files you ticked</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="messages-form-from"><td><b>Where it came from</b></td><td>The page or part, who pressed, and when</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="messages-form-state"><td><b>How it stands</b></td><td>Asked, working, a choice for you, done, failed or cancelled</td><td><span class="st warn">Proposed</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="table" data-id="messages-standard">
+<h3>The standard messages</h3>
+<p>They come with <code>CoreBuilder</code>. The buttons work today, but each in its own way and not from a catalogue.</p>
+<div class="tw"><table>
+<thead><tr><th>Message</th><th>What the session does</th></tr></thead>
+<tbody>
+<tr data-id="messages-standard-send"><td><b>Send</b></td><td>Reads your new comments and requests, changes the design and answers</td></tr>
+<tr data-id="messages-standard-look"><td><b>Check now</b></td><td>Looks at how the repo stands</td></tr>
+<tr data-id="messages-standard-update"><td><b>Update</b></td><td>Brings in what is new on main</td></tr>
+<tr data-id="messages-standard-commit"><td><b>Commit</b></td><td>Puts what you ticked in the repo</td></tr>
+<tr data-id="messages-standard-push"><td><b>Push</b></td><td>Merges with main and sends it to origin</td></tr>
+<tr data-id="messages-standard-open"><td><b>Open an earlier version</b></td><td>Fetches an old version of a page from the repo</td></tr>
+<tr data-id="messages-standard-build"><td><b>Build</b></td><td>Makes and tests the code for the pages you picked</td></tr>
+<tr data-id="messages-standard-keep"><td><b>Keep</b></td><td>Puts one number of a build report in the repo, to go in with your next Commit</td></tr>
+<tr data-id="messages-standard-run"><td><b>Run</b></td><td>Starts the product where you chose</td></tr>
+<tr data-id="messages-standard-stop"><td><b>Stop</b></td><td>Stops what is running</td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="table" data-id="messages-rules">
+<h3>Rules</h3>
+<div class="tw"><table>
+<thead><tr><th>Rule</th><th>What it means</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="messages-rules-custom"><td><b>Designers can add their own</b></td><td>A process designer could add "Simulate this process". Its description is in that designer's folder, and nothing is installed</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="messages-rules-one"><td><b>No Claude skill for each message</b></td><td>One skill knows how to look them all up</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="messages-rules-repo"><td><b>The meaning comes from the repo</b></td><td>Never from the message itself. Otherwise words on a page could tell the session to do anything</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="messages-rules-allowed"><td><b>A message can't allow itself more</b></td><td>Only the core's own messages can commit or push. A custom one that wants to delete or send something has to ask you</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="messages-rules-unknown"><td><b>An unknown message does nothing</b></td><td>The session says that it doesn't know it</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="messages-rules-queue"><td><b>They wait in line</b></td><td>Today the Builder keeps one request at a time, and Send works apart from it</td><td><span class="st warn">Proposed</span></td></tr>
+</tbody></table></div>
+</section>
+</body>
+</html>

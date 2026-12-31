@@ -22,12 +22,11 @@ import { home } from './pages/home/home.js';
 import { requests } from './pages/requests/requests.js';
 import { buildPage } from './pages/builds/builds.js';
 import { repository } from './pages/repository/repository.js';
-import { audit } from './pages/audit/audit.js';
 import { versions as versionsPage } from './pages/versions/versions.js';
 
 // Each is given the same object, fb. It takes from it what it needs and puts back what others may use. The order is the order they need each other in.
-const PARTS = [data, actions, moving, claude, asking, isReady, tables, fileTree, sidePanel, writing, comments, changes, pageView, menu, topBar, commitButton, home, requests, buildPage, repository, audit, versionsPage];
-const STYLES = ['components/look/look', 'app/app', ...['top-bar', 'menu', 'page-view', 'side-panel', 'comments', 'changes', 'tables', 'file-tree', 'commit-button'].map(n => `components/${n}/${n}`), ...['requests', 'builds', 'repository', 'audit', 'versions'].map(n => `pages/${n}/${n}`)];
+const PARTS = [data, actions, moving, claude, asking, isReady, tables, fileTree, sidePanel, writing, comments, changes, pageView, menu, topBar, commitButton, home, requests, buildPage, repository, versionsPage];
+const STYLES = ['components/look/look', 'app/app', ...['top-bar', 'menu', 'page-view', 'side-panel', 'comments', 'changes', 'tables', 'file-tree', 'commit-button'].map(n => `components/${n}/${n}`), ...['requests', 'builds', 'repository', 'versions'].map(n => `pages/${n}/${n}`)];
 
 export async function start(root, { n, versions, choose, note = '' }) {
   const styles = STYLES.map(f => h('link', { rel: 'stylesheet', href: new URL(f + '.css', import.meta.url).href }));

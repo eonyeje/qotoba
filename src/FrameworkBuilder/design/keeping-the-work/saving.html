@@ -53,7 +53,7 @@
 </section>
 <section data-kind="fold" data-id="saving-alone">
 <details class="more"><summary>When no session is listening, or a press fails <span class="st warn">Proposed</span></summary><div class="in">
-<p>Each button asks the session to do the work. If none is listening, it says "Waiting for a session" and starts when one connects. A busy session starts when it finishes what it is doing. If the push fails, it says so and keeps the commits marked as not pushed. Every press is written to Audit.</p>
+<p>Each button asks the session to do the work. If none is listening, it says "Waiting for a session" and starts when one connects. A busy session starts when it finishes what it is doing. If the push fails, it says so and keeps the commits marked as not pushed.</p>
 </div></details>
 </section>
 <section data-kind="table" data-id="saving-reach">
@@ -78,8 +78,8 @@
 <div class="tw"><table>
 <thead><tr><th>Fault found</th><th>What the core must do</th></tr></thead>
 <tbody>
-<tr data-id="saving-fault-making-a-choice-blocked-its"><td><b>Making a choice blocked its own merge.</b> The choice was written to Audit, which then counted as unsaved work</td><td>Leave Audit out of "is everything saved?"</td></tr>
-<tr data-id="saving-fault-the-count-of-unsaved-changes"><td><b>The count of unsaved changes was too high.</b> One edit and one approval showed as 3</td><td>Leave Audit out of the count too</td></tr>
+<tr data-id="saving-fault-making-a-choice-blocked-its"><td><b>Making a choice blocked its own merge.</b> The choice was written to Audit, which then counted as unsaved work</td><td>Solved: there is no Audit any more</td></tr>
+<tr data-id="saving-fault-the-count-of-unsaved-changes"><td><b>The count of unsaved changes was too high.</b> One edit and one approval showed as 3</td><td>Solved: there is no Audit any more</td></tr>
 <tr data-id="saving-fault-a-save-request-doesn-t"><td><b>A save request doesn't count as your word.</b> It reaches the session marked as sent by the page's code, and a session is told not to commit on that alone</td><td>Put your rule, that Save version means commit and push the design, in the instructions every session starts with</td></tr>
 </tbody></table></div>
 <p>Refused, with nothing changed:</p>
@@ -97,7 +97,7 @@
 <li><b>The rule for save requests.</b> The test save was covered by your request to run the test. Whether a rule in the session's instructions is enough has not been tried.</li>
 <li><b>No session at all.</b> The page has a message for it, but a session was always there.</li>
 <li><b>A closed app.</b> The session on the PC was open throughout. Waking a cloud session from the page wasn't tried.</li>
-<li><b>Size.</b> The design had two pages. The limits on a large design, and how Audit is grouped, weren't tested.</li>
+<li><b>Size.</b> The design had two pages. The limits on a large design weren't tested.</li>
 </ul>
 </div></details>
 </section>

@@ -1,0 +1,20 @@
+{
+ "id": "c-d3b4064d-6c39",
+ "at": "2026-12-30T20:14:22.463Z",
+ "by": "owner",
+ "closedAt": "2026-12-30T20:57:39.775Z",
+ "on": "building-features-reports",
+ "sentAt": "2026-12-30T20:16:33.868Z",
+ "text": "there was no way to stop the run so another reason we need to be careful of runs",
+ "answers": [
+  {
+   "id": "c-a53edc3c-f759",
+   "at": "2026-12-30T20:28:11.197Z",
+   "by": "session",
+   "on": "building-features-reports",
+   "sentAt": "2026-12-30T20:28:11.197Z",
+   "text": "The copy that was running is stopped. From version 7, what runs is named in the top bar on every page, and the Build page has Stop, also while it is starting.",
+   "to": "c-d3b4064d-6c39"
+  }
+ ]
+}

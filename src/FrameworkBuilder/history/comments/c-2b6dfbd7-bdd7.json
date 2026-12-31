@@ -1,0 +1,20 @@
+{
+ "id": "c-2b6dfbd7-bdd7",
+ "at": "2026-12-30T19:36:03.258Z",
+ "by": "owner",
+ "closedAt": "2026-12-30T19:43:13.159Z",
+ "on": "building",
+ "sentAt": "2026-12-30T19:37:21.689Z",
+ "text": "Build is a standard page for building and this is not it so called this the Build Page and do the same for Repository and Designers since those are also standard pages",
+ "answers": [
+  {
+   "id": "c-62186bc3-cfad",
+   "at": "2026-12-30T19:38:03.047Z",
+   "by": "session",
+   "on": "building",
+   "sentAt": "2026-12-30T19:38:03.048Z",
+   "text": "Done. They are now called Build Page, Repository Page and Designers Page. Each one starts by saying that it is the design of the standard page. The names Build, Repository and Designers are free for the real pages when they are built.",
+   "to": "c-2b6dfbd7-bdd7"
+  }
+ ]
+}

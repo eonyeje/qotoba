@@ -1,0 +1,20 @@
+{
+ "id": "c-954b1ee8-e4e4",
+ "at": "2026-12-30T19:22:02.933Z",
+ "by": "owner",
+ "closedAt": "2026-12-30T19:33:37.173Z",
+ "on": "designers-two-repository",
+ "sentAt": "2026-12-30T19:23:30.739Z",
+ "text": "this gets updated with update from the repo - cant update the repo without updating the repo's designers",
+ "answers": [
+  {
+   "id": "c-f17e626c-5765",
+   "at": "2026-12-30T19:25:42.345Z",
+   "by": "session",
+   "on": "designers-two-repository",
+   "sentAt": "2026-12-30T19:25:42.345Z",
+   "text": "Yes, and the page now says so. Update brings in the whole project together: designs, code, its own designers and the list of shared releases it uses. Its own designers can't be updated separately. The Designers page is only for moving to a newer release of a shared designer.",
+   "to": "c-954b1ee8-e4e4"
+  }
+ ]
+}

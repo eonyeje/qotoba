@@ -5,7 +5,7 @@ import { h, many, when } from '../../app/helpers.js';
 const NS = 'http://www.w3.org/2000/svg', s = (tag, at, ...kids) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(at)) e.setAttribute(k, v); e.append(...kids); return e; };
 const RESULT = { passed: ['Passed', 'good'], failed: ['Failed', 'bad'], skipped: ['Skipped', ''], built: ['Built', 'good'], part: ['Partly built', 'warn'], error: ['Error', 'bad'], warning: ['Warning', 'warn'] };
 export function reports(fb) {
-  const { list, live, threads, link, btn, table, row, comma, nameOf, foldList } = fb, redraw = () => fb.draw();
+  const { list, live, threads, link, btn, table, row, nameOf, request, busy } = fb, redraw = () => fb.draw();
   let shown = '';
   const all = () => list('builds').sort((a, b) => b.at.localeCompare(a.at)), good = b => b.state === 'passed', tag = v => h('span', { class: 'st ' + (RESULT[v]?.[1] ?? '') }, RESULT[v]?.[0] || v);
   const long = n => n < 1 ? 'under a second' : n < 60 ? Math.round(n) + ' s' : n < 3600 ? `${Math.floor(n / 60)} min${Math.round(n % 60) ? ' ' + Math.round(n % 60) + ' s' : ''}` : `${Math.floor(n / 3600)} h ${Math.round(n % 3600 / 60)} min`;
@@ -32,7 +32,7 @@ export function reports(fb) {
       part('Designs', table(['Page', 'Result', 'Note'], designs.map(d => row(link(d.page), tag(d.state || (good(b) ? 'built' : 'failed')), d.note)))),
       (b.steps || []).length ? part('Steps', table(['Step', 'Result', 'Time'], b.steps.map(x => row([h('div', {}, x.name), x.note && h('div', { class: 'small' }, x.note)], tag(x.state), x.seconds != null ? long(x.seconds) : '')))) : '',
       (b.suites || []).length ? part('Tests', table(['Group', 'Passed', 'Failed', 'Skipped'], b.suites.map(x => row(x.name, String(x.passed), String(x.failed || 0), String(x.skipped || 0))))) : '',
-      (b.measures || []).length ? part('Measures', table(['Measure', 'Value', 'Since the build before'], b.measures.map(m => row(m.name, num(m.value) + (m.unit ? ' ' + m.unit : ''), change(m, old))))) : '',
+      (b.measures || []).length ? part('Measures', b.computer && h('p', { class: 'small' }, `It ran on ${b.computer.cpu}, ${many(b.computer.cores, 'core')}, ${b.computer.memory} GB, ${b.computer.system}.`), table(['Measure', 'Value', 'Since the build before', ...(b.computer ? ['In the repo'] : [])], b.measures.map(m => row(m.name, num(m.value) + (m.unit ? ' ' + m.unit : ''), change(m, old), ...(b.computer ? [m.kept ? 'Kept' : btn('Keep', () => request('keep', { build: b.id, measure: m.name }, 'keep ' + m.name), 'line', { disabled: busy(), title: 'Keep this number in the repo, with the computer it ran on' })] : []))))) : '',
       (b.outputs || []).length ? part('What came out', table(['What', 'Where'], b.outputs.map(x => row(x.name, x.where)))) : '',
       (b.left || []).length ? part('Left out', table(['What', 'Why'], b.left.map(x => row(x.what, x.why)))) : '');
   }

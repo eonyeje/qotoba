@@ -1,0 +1,20 @@
+{
+ "id": "c-ea452037-972f",
+ "at": "2026-12-31T00:26:51.356Z",
+ "by": "owner",
+ "closedAt": "2026-12-31T00:29:36.379Z",
+ "on": "new-builder-try",
+ "sentAt": "2026-12-31T00:27:44.945Z",
+ "text": "if the session has not been taught about messages and how they work this is a bit premature. are all messages sent in a standard format?",
+ "answers": [
+  {
+   "id": "c-68201ccb-b114",
+   "at": "2026-12-31T00:28:18.424Z",
+   "by": "session",
+   "on": "new-builder-try",
+   "sentAt": "2026-12-31T00:28:18.425Z",
+   "text": "You are right. The session was connected first and only read the guide in the last step. The page now has a new step 6, where it learns the messages before it is connected in step 7. The skill itself changes when you press Build.\n\nNo, the messages are not in one standard format yet. There are two kinds today:\n- Send: the ids of your comments and requests are in the message itself, and in app/send.\n- Every other button, such as Commit or Build: the message is one sentence, and what you ticked is in app/ask, with how it stands.\n\nThe guide explains both, so a new session can work with them. One form for all is on the Messages page, still Proposed: a name, its data, where it came from and how it stands. I recommend we agree that form and build it before other products get this Builder. The skill would not have to change for it, because it reads the guide.",
+   "to": "c-ea452037-972f"
+  }
+ ]
+}

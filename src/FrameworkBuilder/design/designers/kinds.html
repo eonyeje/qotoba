@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The standard designers</title>
+<meta name="group" content="Designers">
+<meta name="order" content="92">
+<link rel="stylesheet" href="../../../../CoreBuilder/components/look/look.css">
+</head>
+<body>
+<h1>The standard designers</h1>
+<section data-kind="text" data-id="kinds-what">
+<p class="say">Each designer is for one kind of thing. They all save in QDL, each with words of its own.</p>
+</section>
+<section data-kind="table" data-id="kinds-list">
+<p>None of them is built yet. The list is yours. What each one holds is a proposal.</p>
+<div class="tw"><table>
+<thead><tr><th>Designer</th><th>What you design in it</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="kinds-list-app"><td><b>App</b></td><td>Where the product runs: console, server, device or web. Also its first page, background services and modes, such as test and release</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="kinds-list-settings"><td><b>Settings</b></td><td>Each setting, its type, its default and who can change it. A secret's value is never in the design</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="kinds-list-data"><td><b>Data</b></td><td>What a thing is, such as a film: its fields, how it is stored, and how it is written as JSON or CSV</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="kinds-list-queries"><td><b>Collections and Queries</b></td><td>Which things, in what order, and what keeps the list up to date</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="kinds-list-task"><td><b>Task</b></td><td>One piece of work: what goes in, what comes out, and what happens when it fails. Calls to other services too</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="kinds-list-bpmn"><td><b>BPMN</b></td><td>A process, as a diagram. For work that waits for a person or a date</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="kinds-list-dmn"><td><b>DMN</b></td><td>A decision: a diagram of what depends on what, and the table of rules</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="kinds-list-model"><td><b>Model</b></td><td>What brings these together for one purpose, such as a film page: what it shows, what can change, and its commands</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="kinds-list-ui"><td><b>UI</b></td><td>The screen. It draws a Model and uses its commands</td><td><span class="st warn">Proposed</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="table" data-id="kinds-agreed">
+<h3>How they are meant</h3>
+<div class="tw"><table>
+<thead><tr><th>Point</th><th>What it means</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="kinds-agreed-words"><td><b>Data and Model are two things</b></td><td>Data is what the product knows. Model is what brings the parts together, as in MVC, MVU and MVVM</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="kinds-agreed-model"><td><b>Model has its own designer</b></td><td>Several screens can share one, and it can be tested without a screen</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="kinds-agreed-diagram"><td><b>BPMN and DMN are saved as the diagram</b></td><td>What you draw is what is saved, and the designer draws it again from that</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="kinds-agreed-pattern"><td><b>A Model names no pattern</b></td><td>The recipe for each language picks it, such as MVVM for WinUI</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="kinds-agreed-place"><td><b>Where a shape stands is kept apart</b></td><td>Moving a box is saved, but the process doesn't have to be built again</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="kinds-agreed-serialize"><td><b>Writing data as JSON or CSV belongs to Data</b></td><td>It is not a designer of its own</td><td><span class="st warn">Proposed</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="html" data-id="kinds-names">
+<figure>
+  <div class="canvas"><pre style="margin:0;white-space:pre-wrap"><code>task MarkWatched {
+    input   : Film
+    uses    : settings.WatchedAfter
+    does    : "Mark it watched and add one to the count"
+    on fail : "Leave the film as it was and say why"
+}
+
+button Watched {
+    runs : MarkWatched(Film)
+}</code></pre></div>
+  <figcaption><b>They know each other by name.</b> A sketch. The button knows the task's name, not how it works.</figcaption>
+</figure>
+</section>
+<section data-kind="table" data-id="kinds-core">
+<h3>How the core knows a designer</h3>
+<p>The core never knows what a task or a screen is. It asks the same questions of each. What a design uses is worked out from the names in it, not from a list kept by hand.</p>
+<div class="tw"><table>
+<thead><tr><th>The core needs to know</th><th>So it asks every designer</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="kinds-core-home"><td><b>For Home</b></td><td>What do you want to show here?</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="kinds-core-search"><td><b>For Search</b></td><td>Which names and words can be found?</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="kinds-core-changes"><td><b>For Comments and Changes</b></td><td>What are your parts, and what changed in them?</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="kinds-core-build"><td><b>For Build</b></td><td>Is it complete, what does it use, and how is it tested?</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="kinds-core-run"><td><b>For Run</b></td><td>Where can it run? Mostly only App answers</td><td><span class="st warn">Proposed</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="text" data-id="kinds-first">
+<h3>Which comes first</h3>
+<p>The proposal is to try them on one real feature, marking a film as watched in Dope: Data, a setting, a query, a task, a Model and a screen. BPMN and DMN come next. Data is first, because the others refer to it.</p>
+<p><span class="st warn">Proposed</span></p>
+</section>
+</body>
+</html>

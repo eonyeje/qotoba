@@ -1,0 +1,21 @@
+{
+  "name": "qotoba",
+  "description": "Commands for Claude Code that start a Qotoba Builder for a product.",
+  "owner": {
+    "name": "Qotoba"
+  },
+  "plugins": [
+    {
+      "name": "qotoba",
+      "source": "./skills",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "description": "Start a Qotoba Builder for a product, and design it there with Claude.",
+      "author": {
+        "name": "Qotoba"
+      }
+    }
+  ]
+}

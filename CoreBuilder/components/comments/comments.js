@@ -16,12 +16,12 @@ export function comments(fb) {
         m.advice && h('div', { class: 'msg rec' }, h('small', {}, 'Claude recommends'), h('br'), m.advice),
         own(m) && h('div', { class: 'btns' }, btn('Edit', () => write({ on: t.on, edit: m.id })), btn('Remove', () => remove(m)))]),
       h('div', { class: 'btns' }, showItem(t.on), t.by === 'owner' && t.turn !== 'closed' && !live.requests.has(t.on) && (t.sentAt || t.said.length === 1) && btn('Make it a request', () => fb.requests.from(t)),
-        t.turn === 'closed' ? btn('Open again', () => act('Opened a comment again', t.on, () => fb.db.doc('comments/' + t.id).update({ closedAt: null })), 'line') : [
-          t.turn === 'you' && !t.draft && t.said.findLast(m => m.by === 'session')?.advice && btn('Do as recommended', () => act('Took the recommendation', t.on, () => fb.db.doc('comments/' + uid('c')).set({ on: t.on, to: t.id, by: 'owner', text: 'Yes, do as you recommend.', at: now(), sentAt: null })), 'main'),
+        t.turn === 'closed' ? btn('Open again', () => act(() => fb.db.doc('comments/' + t.id).update({ closedAt: null })), 'line') : [
+          t.turn === 'you' && !t.draft && t.said.findLast(m => m.by === 'session')?.advice && btn('Do as recommended', () => act(() => fb.db.doc('comments/' + uid('c')).set({ on: t.on, to: t.id, by: 'owner', text: 'Yes, do as you recommend.', at: now(), sentAt: null })), 'main'),
           t.turn !== 'new' && !t.draft && btn('Reply', () => write({ on: t.on, to: t.id }), 'line'),
-          (t.turn === 'you' || (t.turn === 'claude' && !t.draft)) && btn(t.turn === 'you' ? 'Accept and close' : 'Close', () => act('Closed a comment', t.on, () => fb.db.doc('comments/' + t.id).update({ closedAt: now() })))]));
+          (t.turn === 'you' || (t.turn === 'claude' && !t.draft)) && btn(t.turn === 'you' ? 'Accept and close' : 'Close', () => act(() => fb.db.doc('comments/' + t.id).update({ closedAt: now() })))]));
   }
-  async function remove(m) { const { id, ...was } = m; if (await act('Removed a comment', m.on, () => fb.db.doc('comments/' + id).delete())) tell('Your comment was removed.', { text: 'Undo', run: () => act('Brought back a comment', m.on, () => fb.db.doc('comments/' + id).set(was)) }); }
+  async function remove(m) { const { id, ...was } = m; if (await act(() => fb.db.doc('comments/' + id).delete())) tell('Your comment was removed.', { text: 'Undo', run: () => act(() => fb.db.doc('comments/' + id).set(was)) }); }
 
   Object.assign(fb, { drawUnfinished, drawThread });
 }

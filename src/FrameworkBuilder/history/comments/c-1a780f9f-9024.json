@@ -1,0 +1,20 @@
+{
+ "id": "c-1a780f9f-9024",
+ "at": "2026-12-30T20:12:58.838Z",
+ "by": "owner",
+ "closedAt": "2026-12-30T20:56:15.659Z",
+ "on": "building-features-reports",
+ "sentAt": "2026-12-30T20:16:33.868Z",
+ "text": "the report is horrid. look at LEMA Builder. eventually there must be some \"insight\" into the Build info. we need to think of a much better build results UI. look at the framework builder or concept pages of Quanta Workbench",
+ "answers": [
+  {
+   "id": "c-6cdb8bbd-41be",
+   "at": "2026-12-30T20:28:11.197Z",
+   "by": "session",
+   "on": "building-features-reports",
+   "sentAt": "2026-12-30T20:28:11.197Z",
+   "text": "Rebuilt in version 7, from what LEMA and the Quanta Framework Builder have in common. A report now has figures, what they tell you, points for you, what was built and left out, and which test proves which line of the design. Two parts wait: pictures of each screen as designed and as built, and measures such as speed. The new parts are marked Proposed, so comment on any of them.",
+   "to": "c-1a780f9f-9024"
+  }
+ ]
+}

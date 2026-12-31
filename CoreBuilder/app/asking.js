@@ -2,7 +2,7 @@
 import { now, h, when, many } from './helpers.js';
 import { show } from '../components/parts/parts.js';
 
-const LABEL = { look: 'look at the repo', update: 'update', commit: 'commit', push: 'push', open: 'open an earlier version', build: 'build', run: 'run it', stop: 'stop it' };
+const LABEL = { look: 'look at the repo', update: 'update', commit: 'commit', push: 'push', open: 'open an earlier version', build: 'build', keep: 'keep a benchmark', run: 'run it', stop: 'stop it' };
 export const ON = { desktop: 'the desktop', mobile: 'a mobile simulator', browser: 'the browser' };
 
 export function asking(fb) {
@@ -12,7 +12,7 @@ export function asking(fb) {
   const busy = () => ['asked', 'working', 'choose'].includes(ask().state);
   const title = id => live.pages.get(id)?.title || repo().names?.[id] || id;
   async function request(what, data, said) {
-    if (busy() && what !== 'stop') return; const t = now(), ok = await act('Asked to ' + said, '', () => app.set('ask', { do: what, state: 'asked', at: t, ...data })); if (!ok) return;
+    if (busy() && what !== 'stop') return; const t = now(), ok = await act(() => app.set('ask', { do: what, state: 'asked', at: t, ...data })); if (!ok) return;
     await call(what, said);
   }
   async function call(what, said) {
@@ -22,12 +22,12 @@ export function asking(fb) {
   }
   function standingAt() {
     const a = ask();
-    if (a.state === 'choose') return h('div', { class: 'state' }, h('b', {}, 'The same part was changed twice. '), 'Choose which one to keep. Nothing goes in until you have.', ...a.clashes.map(c => h('div', { class: 'clash' }, h('p', {}, fb.link(c.page)), h('div', { class: 'two' }, ...[['mine', 'Yours'], ['theirs', 'From main']].map(([k, t]) => h('div', { class: a.picks?.[c.id] === k ? 'is' : '' }, h('small', {}, t), side(c[k]), btn(a.picks?.[c.id] === k ? 'Chosen' : 'Keep this', () => act('', '', () => app.set('ask', { ...a, picks: { ...a.picks, [c.id]: k } })), 'line')))))),
-      h('div', { class: 'btns' }, btn('Continue', async () => { if (await act('Chose what to keep', '', () => app.set('ask', { ...ask(), state: 'asked' }))) await call(a.do, LABEL[a.do] + ' with your choices'); }, 'main', { disabled: a.clashes.some(c => !a.picks?.[c.id]) }), btn('Cancel', cancel)));
+    if (a.state === 'choose') return h('div', { class: 'state' }, h('b', {}, 'The same part was changed twice. '), 'Choose which one to keep. Nothing goes in until you have.', ...a.clashes.map(c => h('div', { class: 'clash' }, h('p', {}, fb.link(c.page)), h('div', { class: 'two' }, ...[['mine', 'Yours'], ['theirs', 'From main']].map(([k, t]) => h('div', { class: a.picks?.[c.id] === k ? 'is' : '' }, h('small', {}, t), side(c[k]), btn(a.picks?.[c.id] === k ? 'Chosen' : 'Keep this', () => act(() => app.set('ask', { ...a, picks: { ...a.picks, [c.id]: k } })), 'line')))))),
+      h('div', { class: 'btns' }, btn('Continue', async () => { if (await act(() => app.set('ask', { ...ask(), state: 'asked' }))) await call(a.do, LABEL[a.do] + ' with your choices'); }, 'main', { disabled: a.clashes.some(c => !a.picks?.[c.id]) }), btn('Cancel', cancel)));
     if (busy()) return h('div', { class: 'state' }, a.state === 'working' ? a.text || 'Claude is working on it.' : `Waiting for Claude to ${LABEL[a.do] || a.do}. If no session is open, it starts when one is. `, a.state === 'asked' && btn('Cancel', cancel, 'line'));
     return a.text && h('div', { class: 'state last' + (a.state === 'failed' ? ' bad' : '') }, h('b', {}, a.state === 'failed' ? 'Not done. ' : 'Last: '), a.text, ' ', h('small', {}, when(a.doneAt)));
   }
-  const cancel = () => act('Cancelled a request', '', () => app.set('ask', { do: ask().do, state: 'cancelled', at: now() }));
+  const cancel = () => act(() => app.set('ask', { do: ask().do, state: 'cancelled', at: now() }));
   const side = v => v == null ? h('p', {}, 'Taken out') : v.html ? show(/^\s*<tr/.test(v.html) ? `<table><tbody>${v.html}</tbody></table>` : v.html) : v.parts ? h('p', {}, 'The whole page: ' + v.title) : h('p', {}, Array.isArray(v) ? v.join(', ') : typeof v === 'object' ? JSON.stringify(v) : String(v));
   // A page says by itself that it can be run, and on what. Nothing else ever gets a Run button, and what runs can always be stopped.
   const running = () => app('run').state === 'running';

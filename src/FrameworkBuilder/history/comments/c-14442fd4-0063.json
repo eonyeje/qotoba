@@ -1,0 +1,31 @@
+{
+ "id": "c-14442fd4-0063",
+ "advice": "Yes. One folder means one thing to update, and designers that were tested together stay together. A product's own designers stay in the product's folder.",
+ "at": "2026-12-30T21:24:24.318Z",
+ "by": "session",
+ "closedAt": "2026-12-30T21:46:06.316Z",
+ "kind": "question",
+ "on": "designers-what",
+ "sentAt": "2026-12-30T21:24:24.319Z",
+ "text": "This page still says that each shared designer has its own release, updated one at a time. With one CoreBuilder folder, shared designers come with it and are updated together. Shall I change this page to match?",
+ "answers": [
+  {
+   "id": "c-938ea23b-1b7c",
+   "at": "2026-12-30T21:36:01.257Z",
+   "by": "owner",
+   "on": "designers-what",
+   "sentAt": "2026-12-30T21:36:09.123Z",
+   "text": "Yes, do as you recommend.",
+   "to": "c-14442fd4-0063"
+  },
+  {
+   "id": "c-f3f96be6-4fef",
+   "at": "2026-12-30T21:43:00.938Z",
+   "by": "session",
+   "on": "designers-what",
+   "sentAt": "2026-12-30T21:43:00.939Z",
+   "text": "Done. This page now says that shared designers come with CoreBuilder and are updated together, and that a designer from another project goes into the project's own folder. The rule that a designer can need a newer core made no sense any more, so it now says that the project's own designers are checked before an update. I marked that one Proposed. One line on Several sessions changed to match.",
+   "to": "c-14442fd4-0063"
+  }
+ ]
+}

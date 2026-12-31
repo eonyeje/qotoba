@@ -41,9 +41,10 @@
 <tbody>
 <tr data-id="sessions-rules-two-artifacts-are-possible"><td><b>Two artifacts are possible</b></td><td>Not the normal way of working, but the design must allow it</td><td><span class="st good">Agreed</span></td></tr>
 <tr data-id="sessions-rules-cloud-or-device"><td><b>Cloud or device</b></td><td>A product can have sessions in either, or both</td><td><span class="st good">Agreed</span></td></tr>
-<tr data-id="sessions-rules-one-artifact-for-each-branch"><td><b>One artifact for each branch</b></td><td>A small file for each branch names its artifact</td><td><span class="st warn">Proposed</span></td></tr>
-<tr data-id="sessions-rules-each-dev"><td><b>Each developer has their own</b></td><td>Artifact, session and working copy, as each has their own IDE today</td><td><span class="st warn">Proposed</span></td></tr>
-<tr data-id="sessions-rules-one-session-answers-send"><td><b>One session answers Send</b></td><td>For each artifact. Other sessions can still build and test on its branch</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="sessions-rules-one-artifact-for-each-branch"><td><b>The Builder's id finds your artifact</b></td><td>The repo has the id. Your artifact has the same id, and knows its branch. The repo never names an artifact</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="sessions-rules-several"><td><b>Several Builders in one repo</b></td><td>Each has its own id, designs and artifact, and shows only its own work as waiting. A Push sends everything on the branch, so also what another Builder committed</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="sessions-rules-each-dev"><td><b>Each developer has their own</b></td><td>Artifact, session and working copy, as each has their own IDE today</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="sessions-rules-one-session-answers-send"><td><b>One session answers messages</b></td><td>For each artifact. Other sessions can still build and test on its branch</td><td><span class="st warn">Proposed</span></td></tr>
 <tr data-id="sessions-rules-merging-into-main-waits-for"><td><b>Merging into main waits for you</b></td><td>It happens only when you press Push</td><td><span class="st good">Agreed</span></td></tr>
 </tbody></table></div>
 </section>
@@ -81,8 +82,8 @@
 <ul>
 <li>Each page is saved as its own file.</li>
 <li>Every part and comment has an identity that can't clash. With numbers like C133, two sessions would each make their own C133.</li>
-<li>Audit entries are saved separately, so two histories join without overwriting each other.</li>
-<li>Each branch names its artifact in a file of its own. In one shared file, every merge would clash.</li>
+<li>Each comment thread is a file of its own, and so are the changes in each commit. Two histories then join without overwriting each other.</li>
+<li>Nothing that belongs to one person, such as where their artifact is, goes in the repo.</li>
 <li>Both sides have the same version of <code>CoreBuilder</code> before they merge.</li>
 </ul>
 </div></details>
@@ -98,7 +99,7 @@
 <div class="tw"><table>
 <thead><tr><th>Fault found</th><th>What the core must do</th></tr></thead>
 <tbody>
-<tr data-id="sessions-fault-every-merge-clashed-in-the"><td><b>Every merge clashed in the settings file.</b> Each branch wrote its own artifact there</td><td>Give each branch a small file of its own</td></tr>
+<tr data-id="sessions-fault-every-merge-clashed-in-the"><td><b>Every merge clashed in the settings file.</b> Each branch wrote its own artifact there</td><td>Keep the artifact's address out of the repo</td></tr>
 </tbody></table></div>
 <p>Refused, with nothing changed:</p>
 <ul>

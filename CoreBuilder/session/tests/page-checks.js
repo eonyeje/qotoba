@@ -2,7 +2,7 @@
 //   import('/session/tests/page-checks.js').then(m => m.run())
 // Every component and page keeps its own checks in its folder. On the sample they all run, in this order, because each goes on from the one before.
 // On a product's own pages only the last kind runs: every page draws, and nothing sticks out.
-const WHERE = ['components/comments/checks.js', 'components/changes/checks.js', 'components/page-view/checks.js', 'pages/repository/checks.js', 'pages/builds/checks.js', 'pages/requests/checks.js', 'pages/audit/checks.js', 'components/file-tree/checks.js', 'components/menu/checks.js', 'components/page-view/pages-checks.js', 'components/comments/unfinished-checks.js'];
+const WHERE = ['components/comments/checks.js', 'components/changes/checks.js', 'components/page-view/checks.js', 'pages/repository/checks.js', 'pages/builds/checks.js', 'pages/requests/checks.js', 'pages/versions/checks.js', 'components/file-tree/checks.js', 'components/menu/checks.js', 'components/page-view/pages-checks.js', 'components/comments/unfinished-checks.js'];
 export async function run() {
   const out = [], T = {}; for (let i = 0; i < 100 && !document.querySelector('.fb h1'); i++) await new Promise(r => setTimeout(r, 100));
   const { newest } = await (await fetch('/versions.json')).json(), { hash } = await import(`/v/${newest}/app/shared.js`);

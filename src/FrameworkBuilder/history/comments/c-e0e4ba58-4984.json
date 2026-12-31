@@ -1,0 +1,20 @@
+{
+ "id": "c-e0e4ba58-4984",
+ "at": "2026-12-30T19:15:21.300Z",
+ "by": "owner",
+ "closedAt": "2026-12-30T19:33:02.815Z",
+ "on": "building-facts",
+ "sentAt": "2026-12-30T19:23:30.739Z",
+ "text": "this would make it none standard and we end up having various Claude sessions using it differently. every designer must be treated like a skill - must have a detailed explanation on how it is to be used, data structure etc so all sessions use it the same. even with the core builder it must come with a detailed note on how a session uses it or it will not understand send, comments, change etc like this session had to learn all of that. so a Designer page is basically a skill with data and interface and code and if it is to be used by another session it must explain itself or it could be \"private\" and not explain anything",
+ "answers": [
+  {
+   "id": "c-a95be7c8-7414",
+   "at": "2026-12-30T19:25:42.345Z",
+   "by": "session",
+   "on": "building-facts",
+   "sentAt": "2026-12-30T19:25:42.345Z",
+   "text": "Agreed. Every designer now uses the same form on the Build page, and comes with a guide: what it is for, its data, how to work with it and how it becomes code. A designer without a guide is private and can't be added to another project. I also wrote the core's own guide. It is in the artifact as guide.html, and each Send now tells the session where to find it. This replaces what we agreed before, that each page could use any format there.",
+   "to": "c-e0e4ba58-4984"
+  }
+ ]
+}

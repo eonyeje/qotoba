@@ -1,0 +1,20 @@
+{
+ "id": "c-9691839b-0a4a",
+ "at": "2026-12-30T20:16:28.524Z",
+ "by": "owner",
+ "closedAt": "2026-12-30T20:56:45.134Z",
+ "on": "building-features-build",
+ "sentAt": "2026-12-30T20:16:33.868Z",
+ "text": "Send, Commit, Build etc are messages to the session. they must be designed in such  a way that custom messages can be sent and the session will be able to understand what to do. this is another feature request. there can also be standard messages that the session would get from the Core Builder skill description. I think we have to define this format - another feature request",
+ "answers": [
+  {
+   "id": "c-49147db8-2308",
+   "at": "2026-12-30T20:28:11.197Z",
+   "by": "session",
+   "on": "building-features-build",
+   "sentAt": "2026-12-30T20:28:11.197Z",
+   "text": "Filed as two requests: the format of a message, and custom messages. The format comes first, because custom messages are written in it. Nothing is designed yet.",
+   "to": "c-9691839b-0a4a"
+  }
+ ]
+}

@@ -13,7 +13,7 @@ export default async T => {
   await open('t-low'); await showMenu(); ok('going to a page opens what it is folded into', !!item('t-low')?.getAttribute('aria-current')); ok('the path has every step', text('.where').endsWith('Screens/Player card/t-mid/t-low'), text('.where'));
   make('t-mid', { title: 'A page with a really rather long name', under: 't-top', order: 901 }); await wait(200); { const b = q('.where b').getBoundingClientRect(), w = q('.where').getBoundingClientRect(); ok('a long path never hides the page you are on', b.right <= w.right + 1 && b.width > 20 && q('.where b').scrollWidth <= q('.where b').clientWidth + 1, [b.right, w.right]); }
   q('[data-fold="t-top"]').click(); await wait(); ok('folding over the page you are on marks where it is', item('t-top').className === 'holds'); q('[data-fold="t-top"]').click(); await wait();
-  await open('t-own'); await showMenu(); ok('a page can stand in Project, before the core pages', item('t-own').compareDocumentPosition(item('audit')) === 4);
+  await open('t-own'); await showMenu(); ok('a page can stand in Project, before the core pages', item('t-own').compareDocumentPosition(item('versions')) === 4);
   ok('the menu does not scroll sideways', q('.menu').scrollWidth <= q('.menu').clientWidth, [q('.menu').scrollWidth, q('.menu').clientWidth]);
   for (const id of ['t-top', 't-mid', 't-low', 't-lost', 't-loop1', 't-loop2', 't-own']) TRY.put('pages/' + id); TRY.put('comments/t-q'); await wait(200);
 };

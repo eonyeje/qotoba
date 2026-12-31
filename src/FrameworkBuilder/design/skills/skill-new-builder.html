@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>new-builder</title>
+<meta name="group" content="Skills">
+<meta name="order" content="97">
+<meta name="build" content="{}">
+<link rel="stylesheet" href="../../../../CoreBuilder/components/look/look.css">
+</head>
+<body>
+<h1>new-builder</h1>
+<section data-kind="text" data-id="new-builder-what">
+<p class="say">Makes a Builder for a product, in any folder or repo, and opens it. This page is the skill: what you read here is what Claude is told.</p>
+</section>
+<section data-kind="table" data-id="new-builder-skill">
+<div class="tw"><table data-skill="new-builder">
+<thead><tr><th>The skill</th><th></th></tr></thead>
+<tbody>
+<tr data-id="new-builder-skill-use"><td><b>Use it for</b></td><td>Starting a Qotoba Builder for a product: a design workspace in its repo, with a private artifact to work in.</td></tr>
+<tr data-id="new-builder-skill-not"><td><b>Not for</b></td><td>Opening a Builder that is there already, or changing one.</td></tr>
+<tr data-id="new-builder-skill-takes"><td><b>After it you type</b></td><td>the product's name</td></tr>
+<tr data-id="new-builder-skill-who"><td><b>Who can start it</b></td><td>Only you, by typing it</td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="table" data-id="new-builder-where">
+<h3>Where it can be used</h3>
+<div class="tw"><table>
+<thead><tr><th>Where you are</th><th>What happens</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="new-builder-where-none"><td><b>A session with no folder</b></td><td>It asks where the product should be, and moves there</td><td><span class="st warn">Proposed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="new-builder-where-empty"><td><b>An empty folder, or one with files</b></td><td>It becomes a repo. The files stay as they are and are not committed</td><td><span class="st warn">Proposed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="new-builder-where-clone"><td><b>A repo with nothing in it yet, such as a new one on GitHub</b></td><td>The Builder is its first commit. The first Push makes <code>main</code></td><td><span class="st warn">Proposed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="new-builder-where-used"><td><b>A repo in use</b></td><td>Only the Builder is added and committed. Work that is not finished stays as it is</td><td><span class="st warn">Proposed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="new-builder-where-more"><td><b>A repo that has a Builder already</b></td><td>Another name makes another Builder beside it. The same name carries on with the one that is there</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="text" data-id="new-builder-rules">
+<h3 data-always>Always</h3>
+<ul><li>Only add. Never change, move, delete or commit a file that was there.</li><li>Don't push. The person does that in the Builder.</li><li>The artifact stays private, and its address never goes in the repo.</li><li>Say only what you saw happen. If a step failed, say which one and why.</li><li>Use plain words with the person. They don't have to know these steps.</li></ul>
+</section>
+<section data-kind="text" data-id="new-builder-check">
+<h3 data-step>1. Check the computer</h3>
+<pre><code>node --version &amp;&amp; git --version</code></pre>
+<p>Node must be 18 or newer. This session also needs tools that create an artifact from files, declare what it may use, and write to its database. Some may have to be loaded first, so search for them before you say they are not there.</p>
+<p><b>If something is missing:</b> say what, and where to get it, and stop. Nothing has been made yet. Don't install it yourself.</p>
+</section>
+<section data-kind="text" data-id="new-builder-know">
+<h3 data-step>2. Know the product and its folder</h3>
+<p>Two things are needed: what the product is called, and the folder that is or will be its repo. Take them from what was typed, from the chat and from the folder this session is in. Look before you ask.</p>
+<ul><li>In a repo, use that repo, from its top.</li><li>If the chat names a repo on GitHub that is not on this computer, clone it.</li><li>Otherwise a new or existing folder becomes the repo.</li><li>A new folder or a clone goes beside the person's other repos. If you can't see where those are, suggest a folder in their home folder.</li></ul>
+<p>If the name or the folder is not clear, ask once, for both together, with one line on what the product is. Suggest an answer where you have something to go on, and just ask where you don't.</p>
+<p>Never use a temporary or scratch folder, because it would be lost. A session that was started without a project is in one. When the folder is there, move this session to it, if the app has a tool for that. The move may only count from the next message, so use the full path of the repo in every command.</p>
+</section>
+<section data-kind="text" data-id="new-builder-make">
+<h3 data-step>3. Put the Builder in the repo</h3>
+<p>The Builder comes from the public Qotoba repo. Get a copy of it first, in TEMP, which is this session's own temporary folder, outside REPO. If the copy is there already, from an earlier try, use it.</p>
+<pre><code>git clone -q --depth 1 https://github.com/eonyeje/qotoba &quot;TEMP/qotoba&quot;</code></pre>
+<p>Then put the Builder in:</p>
+<pre><code>node &quot;TEMP/qotoba/CoreBuilder/session/builder.mjs&quot; new --repo &quot;REPO&quot; --name &quot;NAME&quot; --about &quot;ONE LINE&quot;</code></pre>
+<p>REPO is the folder from step 2 and NAME is the product. ONE LINE says what the product is. Leave --about out if you don't know.</p>
+<p>This makes the folder a repo if it isn't one, copies <code>CoreBuilder</code> to the top, puts the Builder in <code>Builders</code>, and commits only those. Keep the <code>id</code> and the <code>project</code> it prints. If it prints <code>others</code>, the repo already had Builders, and the new one stands beside them.</p>
+<p><code>main</code> is the branch that Push sends work to. If the person said another one for a new Builder, add <code>--main</code> with its name.</p>
+<p><b>If it fails:</b> it says why. Put that right and run it again. It goes on from where it stopped, and nothing is made twice.</p>
+</section>
+<section data-kind="text" data-id="new-builder-artifact">
+<h3 data-step>4. Make the artifact</h3>
+<p>This may have been started before. Look for artifacts of this person's own with the product's name as title. In each one, read <code>app/builder</code> in its database, or, if that isn't there or can't be read, look for <code>Builder id</code> at the start of its page. If the id is the one from step 3, use that artifact. A title alone proves nothing. Run the command below in either case.</p>
+<pre><code>node &quot;REPO/CoreBuilder/session/builder.mjs&quot; artifact --home &quot;PROJECT&quot; --out &quot;TEMP/artifact&quot;</code></pre>
+<p>PROJECT is the project from step 3. TEMP is the same folder as in step 3. If there was no artifact yet, create one, private, with the title, the icon and all the files this prints, each at the path in <code>as</code>. They are the Builder's own pages and code, copied from the repo.</p>
+<p>Then declare what is in <code>uses</code>, word for word, if the artifact doesn't have it yet.</p>
+</section>
+<section data-kind="text" data-id="new-builder-fill">
+<h3 data-step>5. Fill it</h3>
+<p>Read the artifact's database first. If <code>app/builder</code> is there, it is filled already: go to the next step.</p>
+<pre><code>node &quot;REPO/CoreBuilder/session/builder.mjs&quot; load --home &quot;PROJECT&quot; --out &quot;TEMP/load&quot;
+node &quot;REPO/CoreBuilder/session/builder.mjs&quot; look --home &quot;PROJECT&quot; --live &quot;TEMP/live&quot; --out &quot;TEMP/look&quot;</code></pre>
+<p>Each command prints a list of documents and the files they are in. Write both lists to the database together, in one call, so that it is never half filled. TEMP/live doesn't have to exist: it is for what is in the database, and nothing is.</p>
+</section>
+<section data-kind="text" data-id="new-builder-learn">
+<h3 data-step>6. Learn the Builder's messages</h3>
+<p>Read <code>REPO/CoreBuilder/guide.html</code> now, all of it. When the person presses something in the Builder, a message comes to this session. The guide says which messages there are, where each one keeps what was asked, what to do, and how to answer.</p>
+<p>Don't connect the artifact before this. If a message says something the guide doesn't have, do nothing and ask the person.</p>
+</section>
+<section data-kind="text" data-id="new-builder-try">
+<h3 data-step>7. Connect it and try it</h3>
+<p>Watch the artifact, if there is a tool for that, so that what is pressed in the Builder wakes this session. If the answer is that it is not armed, it won't: tell the person to write "sent" in this chat after they press something.</p>
+<p>Read <code>app/builder</code> back from the database. It must have the id and the branch. Then open the artifact and look at it: it must say "No pages yet", with no error. If the browser isn't signed in, don't sign in. Ask the person to open it and tell you what they see.</p>
+</section>
+<section data-kind="text" data-id="new-builder-show">
+<h3 data-step>8. Hand it over</h3>
+<p>Tell the person, briefly:</p>
+<ul><li>the link to the Builder, and where it is in the repo</li><li>that it is committed on this computer, and goes to the repo's origin, such as GitHub, when they press Push on its Repository page. If there is no origin, say that instead</li><li>if the repo is on another branch than the one step 3 printed as <code>main</code>, both names: the Builder is committed on the one, and Push sends the work to the other</li><li>if there is unfinished work, that it was left alone</li><li>what you could not do, or did not check</li></ul>
+<p>Then ask what they want to design first, and make that page with them.</p>
+</section>
+</body>
+</html>

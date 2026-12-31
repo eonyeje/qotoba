@@ -26,8 +26,8 @@ export function writing(fb) {
     const asks = w.on === 'requests', key = keyOf(w), mark = () => { if (fb.writing === w) kept.set('writing', { ...w, from: t.selectionStart, till: t.selectionEnd, page: fb.at, top: $.main.scrollTop }); }, t = h('textarea', { id: 'words', ariaLabel: 'Your words', value: kept.get(key) ?? (w.edit ? live.comments.get(w.edit).text : ''), oninput: () => { kept.set(key, t.value || null); mark(); }, onkeyup: mark, onpointerup: mark, onkeydown: e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) keep('feature'); if (e.key === 'Escape') write(null); } });
     const keep = async kind => {
       const text = t.value.trim(), id = uid('c'); if (!text) return;
-      if (asks) { const to = uid('r'); if (await act('Made a request', to, () => fb.requests.add(to, text, kind))) { kept.set(key, null); if (fb.writing === w) write(null); go(to); } return; }
-      const ok = w.edit ? await act('Changed a comment', w.on, () => fb.db.doc('comments/' + w.edit).update({ text })) : await act(w.to ? 'Replied' : 'Commented', w.on, () => fb.db.doc('comments/' + id).set({ on: w.on, ...(w.to ? { to: w.to } : {}), by: 'owner', text, at: now(), sentAt: null }));
+      if (asks) { const to = uid('r'); if (await act(() => fb.requests.add(to, text, kind))) { kept.set(key, null); if (fb.writing === w) write(null); go(to); } return; }
+      const ok = w.edit ? await act(() => fb.db.doc('comments/' + w.edit).update({ text })) : await act(() => fb.db.doc('comments/' + id).set({ on: w.on, ...(w.to ? { to: w.to } : {}), by: 'owner', text, at: now(), sentAt: null }));
       if (ok) { kept.set(key, null); if (fb.writing === w) write(null); const card = w.edit ? threadOf(w.edit) : w.to || id; if (wide() || !onPage(w)) showCard(card, 'comments'); }
     };
     const said = w.to || w.edit ? [] : threads().filter(x => x.on === w.on && x.turn !== 'closed');

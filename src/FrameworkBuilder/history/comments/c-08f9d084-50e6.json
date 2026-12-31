@@ -1,0 +1,20 @@
+{
+ "id": "c-08f9d084-50e6",
+ "at": "2026-12-30T19:36:39.820Z",
+ "by": "owner",
+ "closedAt": "2026-12-30T19:43:40.631Z",
+ "on": "join-supply",
+ "sentAt": "2026-12-30T19:37:21.689Z",
+ "text": "use the new single page Build",
+ "answers": [
+  {
+   "id": "c-213ae160-ca0a",
+   "at": "2026-12-30T19:38:03.048Z",
+   "by": "session",
+   "on": "join-supply",
+   "sentAt": "2026-12-30T19:38:03.048Z",
+   "text": "Done. A page now chooses Build, once. That replaces Ready to build, Build reports and Saved for building. It supplies the design to build from, what it relies on and what is in the way. The Build page does the rest, reports included. The picture above the table now shows six choices.",
+   "to": "c-08f9d084-50e6"
+  }
+ ]
+}

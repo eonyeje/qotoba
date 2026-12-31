@@ -1,0 +1,20 @@
+{
+ "id": "c-963a0ae0-1e68",
+ "at": "2026-12-30T20:09:04.597Z",
+ "by": "owner",
+ "closedAt": "2026-12-30T20:56:21.617Z",
+ "on": "building",
+ "sentAt": "2026-12-30T20:16:33.868Z",
+ "text": "i think once there is a UI Designer we need to change this to a UI Designer page so one can comment on the UI Design. This is is a feature request not a comment. now we need a place for such. Look at the Quanta Workbench",
+ "answers": [
+  {
+   "id": "c-0feda7d3-29d3",
+   "at": "2026-12-30T20:28:11.197Z",
+   "by": "session",
+   "on": "building",
+   "sentAt": "2026-12-30T20:28:11.197Z",
+   "text": "It is now a request, on the new Requests page under Project. You can write one there, or press Make it a request on a comment. It follows the Register in the Quanta Workbench.",
+   "to": "c-963a0ae0-1e68"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "id": "c-1a57ca86-ae1c",
+ "at": "2026-12-30T20:11:07.486Z",
+ "by": "owner",
+ "closedAt": "2026-12-30T20:57:44.146Z",
+ "on": "building-features-run",
+ "sentAt": "2026-12-30T20:16:33.868Z",
+ "text": "i do not think Run is appropriate for all builds. A page can call itself runnable e.g. the app page of an app Builder which maybe desktop/mobile sim/browser. so again it must announce itself runnable",
+ "answers": [
+  {
+   "id": "c-64fb72a2-7a68",
+   "at": "2026-12-30T20:28:11.196Z",
+   "by": "session",
+   "on": "building-features-run",
+   "sentAt": "2026-12-30T20:28:11.197Z",
+   "text": "Changed. A page now has to say that it can be run, and where: desktop, mobile simulator or browser. Only then does the Build page show Run. No page here says so today, so there is no Run button.",
+   "to": "c-1a57ca86-ae1c"
+  }
+ ]
+}

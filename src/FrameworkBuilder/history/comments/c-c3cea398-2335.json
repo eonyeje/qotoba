@@ -1,0 +1,38 @@
+{
+ "id": "c-c3cea398-2335",
+ "at": "2026-12-30T21:12:13.344Z",
+ "by": "owner",
+ "closedAt": "2026-12-30T22:03:29.582Z",
+ "on": "repository",
+ "sentAt": "2026-12-30T21:35:05.815Z",
+ "text": "the directory for the pages should mimic the same structure in the tree view",
+ "answers": [
+  {
+   "id": "c-95b89fe4-274f",
+   "at": "2026-12-30T21:39:09.132Z",
+   "by": "session",
+   "on": "repository",
+   "sentAt": "2026-12-30T21:39:09.133Z",
+   "text": "Done. The folder of the pages now has the same tree as the menu: a folder for each section, and inside it a folder for the pages under a page. For example, Getting around is the-core/screen/around.html. When a page moves in the menu, its file moves too. File names come from the page's fixed id and not its title, so a new title doesn't break its history. The files in a folder are listed by name, not in the order of the menu.",
+   "to": "c-c3cea398-2335"
+  },
+  {
+   "id": "c-b43f75df-a971",
+   "at": "2026-12-30T21:45:51.989Z",
+   "by": "owner",
+   "on": "repository",
+   "sentAt": "2026-12-30T21:46:25.044Z",
+   "text": "if there are many files and pages in the project showing it as one long list of pages and sources files is not great. it should be a tree view structure that mimics the page structure and file structure",
+   "to": "c-c3cea398-2335"
+  },
+  {
+   "id": "c-739a28f6-a26e",
+   "at": "2026-12-30T21:56:14.531Z",
+   "by": "session",
+   "on": "repository",
+   "sentAt": "2026-12-30T21:56:14.532Z",
+   "text": "Done, in version 10. Pages now stand as they do in the menu, and files stand in their folders. You can fold everything, and one tick on a section or a folder is for all that is in it. The same tree is used for Commit, for what is not ready, for each commit under Update, Push and History, and under the Commit button. The Build page still lists its pages in one table.",
+   "to": "c-c3cea398-2335"
+  }
+ ]
+}

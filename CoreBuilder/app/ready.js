@@ -17,7 +17,7 @@ export function ready(fb) {
     const was = repo().pages || {}, why = standing(), passed = builds().filter(b => b.state === 'passed');
     return [...pages().map(p => ({ id: p.id, title: p.title, hash: hash(live.pages.get(p.id)), kind: was[p.id] ? 'Changed' : 'New', why: why(p.id) })).filter(p => was[p.id] !== p.hash),
       ...Object.keys(was).filter(id => !live.pages.has(id)).map(id => ({ id, title: title(id), hash: '', kind: 'Taken out', why: why(id) })),
-      ...(repo().code || []).map(c => ({ id: 'code:' + c.path, path: c.path, title: c.path, hash: c.hash, kind: c.state, why: passed.some(b => b.files?.[c.path] === c.hash) ? [] : ['Its tests have not passed'] }))];
+      ...(repo().code || []).map(c => ({ id: 'code:' + c.path, path: c.path, title: c.path, hash: c.hash, kind: c.state, why: c.benchmark || passed.some(b => b.files?.[c.path] === c.hash) ? [] : ['Its tests have not passed'] }))];
   }
   // While a page that would be committed is not ready, nothing is committed or pushed.
   const held = () => waiting().filter(x => !x.path && x.why.length);

@@ -1,0 +1,20 @@
+{
+ "id": "c-9668c97d-f610",
+ "at": "2026-12-30T23:27:23.040Z",
+ "by": "owner",
+ "closedAt": "2026-12-31T00:00:44.405Z",
+ "on": "records-features-audit",
+ "sentAt": "2026-12-30T23:50:22.204Z",
+ "text": "Audit page still exists",
+ "answers": [
+  {
+   "id": "c-0c45e74a-3cb4",
+   "at": "2026-12-30T23:55:48.048Z",
+   "by": "session",
+   "on": "records-features-audit",
+   "sentAt": "2026-12-30T23:55:48.048Z",
+   "text": "The Audit page is gone, in version 12, and nothing is written for it any more. The old entries are still in this artifact's database, where nothing shows or uses them. I can delete them for good if you say so.",
+   "to": "c-9668c97d-f610"
+  }
+ ]
+}

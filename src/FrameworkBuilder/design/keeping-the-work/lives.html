@@ -41,7 +41,7 @@
     <rect x="38" y="332" width="330" height="58" rx="7" fill="var(--surface)" stroke="var(--apps)"/>
     <text class="t" x="54" y="356">The app</text><text class="s" x="54" y="376">a published copy of the code</text>
     <rect x="432" y="332" width="330" height="58" rx="7" fill="var(--surface)" stroke="var(--fw)"/>
-    <text class="t" x="448" y="356">Its database</text><text class="s" x="448" y="376">the live design, comments and Audit</text>
+    <text class="t" x="448" y="356">Its database</text><text class="s" x="448" y="376">the live design and comments</text>
     <path class="code" d="M203 244V328" marker-end="url(#ac)"/><text class="lc" x="215" y="286">published</text>
     <path class="dat" d="M597 328V248" marker-start="url(#ad)" marker-end="url(#ad)"/><text class="ld" x="609" y="286">reads and writes</text>
     <path class="dat" d="M372 361H428" marker-start="url(#ad)" marker-end="url(#ad)"/>
@@ -56,7 +56,7 @@
 <tbody>
 <tr data-id="lives-folders-core"><td><b>CoreBuilder</b></td><td>The Builder itself, the same in every product</td><td>Replaced whole. Nobody edits it inside a product</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
 <tr data-id="lives-folders-parts"><td><b>A folder for each part</b></td><td>Inside CoreBuilder. Each component and page has its own, with its code, styles, checks and a short guide</td><td>Comes with CoreBuilder</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
-<tr data-id="lives-folders-product"><td><b>The product's folder</b></td><td>Its name and settings, its designs and its own designers. Any name and place</td><td>Not touched</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="lives-folders-product"><td><b><code>Builders</code></b></td><td>A folder for each Builder, named after its product: its settings, its designs and its own designers. A repo can have several, and they share one CoreBuilder</td><td>Not touched</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
 </tbody></table></div>
 </section>
 <section data-kind="table" data-id="lives-places">
@@ -67,18 +67,21 @@
 <tr data-id="lives-places-custom-designers"><td><b>Custom designers</b></td><td>The product's repo</td><td><span class="st good">Agreed</span></td></tr>
 <tr data-id="lives-places-design-data"><td><b>Design data</b></td><td>The artifact while you work. The product's repo once ready and committed</td><td><span class="st good">Agreed</span></td></tr>
 <tr data-id="lives-places-generated-code"><td><b>Generated code</b></td><td>The session's working copy after Build, on a PC or in the cloud. The product's repo once committed. It is never in the artifact</td><td><span class="st good">Agreed</span></td></tr>
-<tr data-id="lives-places-comments-and-audit"><td><b>Comments, Changes and Audit</b></td><td>The artifact. Those of a ready page are committed with it, as long as the repo is private. Open comments stay in the artifact</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="lives-places-builds"><td><b>Build results</b></td><td>The artifact. They are never committed, because they would flood the repo</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="lives-places-benchmarks"><td><b>Benchmarks</b></td><td>The artifact. The repo too, if you choose to keep one</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="lives-places-source"><td><b>Which design the code was made from</b></td><td>One small file in the repo, with a line for each page. Without it, a teammate's new Builder would say "Not built" for everything</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="lives-places-comments-and-audit"><td><b>Comments and change history</b></td><td>The artifact while you work. The product's repo with their page, once it is ready and committed. Open comments stay in the artifact</td><td><span class="st good">Agreed</span></td></tr>
 <tr data-id="lives-places-list-of-pages-names-and"><td><b>List of pages, names and order</b></td><td>With the design data, in both</td><td><span class="st warn">Proposed</span></td></tr>
-<tr data-id="lives-places-which-release-and-which-artifact"><td><b>Which core and which artifact</b></td><td>In the product's folder: a note of the core it has, and a small file for each branch that names its artifact</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="lives-places-which-release-and-which-artifact"><td><b>Which core and which Builder</b></td><td><code>Builders/core.json</code> says which core the repo has. Each Builder has its own id in its settings. Where anybody's artifact is, is never in the repo</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
 </tbody></table></div>
 </section>
 <section data-kind="text" data-id="lives-here">
 <h3>For this Builder, both repos are one</h3>
-<p>Its product is the Builder itself. So the Qotoba repo has <code>CoreBuilder</code>, where the core is made, and <code>src/FrameworkBuilder</code>, with only this project's settings and designs. The designs are in folders that <a href="#repository-folders">follow the menu</a>. That repo is public, so comments and Audit stay in the artifact for now.</p>
+<p>Its product is the Builder itself. So the Qotoba repo has <code>CoreBuilder</code>, where the core is made, and <code>src/FrameworkBuilder</code>, with only this project's settings and designs. The designs are in folders that <a href="#repository-folders">follow the menu</a>. That repo is public, so its comments will be public too once they are committed.</p>
 </section>
 <section data-kind="fold" data-id="lives-deleted">
 <details class="more"><summary>If the artifact is deleted <span class="st good">Tried</span></summary><div class="in">
-<p>Everything it needs is in the product's repo. A session makes a new artifact from <code>CoreBuilder</code> and the product's own designers, and loads the committed designs into it. You lose only what changed since your last Push. The Builder gets a new link.</p>
+<p>Everything it needs is in the product's repo. <code>/qotoba:open-builder</code> makes a new artifact from <code>CoreBuilder</code> and the product's own designers, and loads the committed designs, comments and change history into it. You lose only what changed since your last Commit. The Builder gets a new link.</p>
 </div></details>
 </section>
 <section data-kind="fold" data-id="lives-changes">
@@ -94,8 +97,8 @@
 <section data-kind="fold" data-id="lives-release">
 <details class="more"><summary>A new product, and a newer core <span class="st good">Agreed</span> <span class="st built">Built</span></summary><div class="in">
 <ul>
-<li><b>New product:</b> a session copies <code>CoreBuilder</code> into its repo and runs one command. That makes an empty project and prepares the artifact.</li>
-<li><b>Newer core:</b> a session replaces the whole <code>CoreBuilder</code> folder, runs the checks and updates the artifact. Designs, comments and history stay as they are.</li>
+<li><b>New product:</b> <code>/qotoba:new-builder</code> does all of it. See <a href="#starting">Starting a Builder</a>.</li>
+<li><b>Newer core:</b> a session replaces the whole <code>CoreBuilder</code> folder, runs the checks and updates the artifacts. All the Builders in the repo get it together. Designs, comments and history stay as they are.</li>
 <li><b>If somebody edited the core in a product:</b> the update stops and names the files, because it would undo that edit. The change is asked for in Qotoba, so that every product gets it.</li>
 <li><b>If the new core does not start:</b> the artifact still has the one before it.</li>
 </ul>

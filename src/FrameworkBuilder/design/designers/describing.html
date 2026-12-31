@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How everything describes itself</title>
+<meta name="group" content="Designers">
+<meta name="order" content="94">
+<link rel="stylesheet" href="../../../../CoreBuilder/components/look/look.css">
+</head>
+<body>
+<h1>How everything describes itself</h1>
+<section data-kind="text" data-id="describing-what">
+<p class="say">A session that has never seen Qotoba can look anything up. Designers, components, intents and messages all describe themselves in one form.</p>
+</section>
+<section data-kind="table" data-id="describing-form">
+<h3>What a description holds</h3>
+<p>The same words teach the session, check the design and fill a designer's palette.</p>
+<div class="tw"><table>
+<thead><tr><th>It says</th><th>So that a session</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="describing-form-use"><td><b>What it is for</b></td><td>Finds the right one</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="describing-form-not"><td><b>What it is not for</b></td><td>Doesn't pick one that only looks right</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="describing-form-data"><td><b>Its data</b></td><td>Writes a correct design</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="describing-form-how"><td><b>How to use it, with an example</b></td><td>Uses it the same way every time</td><td><span class="st good">Agreed</span></td></tr>
+<tr data-id="describing-form-checks"><td><b>What must be true</b></td><td>Finds a mistake before anything is built</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="describing-form-code"><td><b>How it is drawn, and how it becomes code</b></td><td>Shows it in a designer and builds it</td><td><span class="st warn">Proposed</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="table" data-id="describing-where">
+<h3>Where a session finds them</h3>
+<div class="tw"><table>
+<thead><tr><th>What</th><th>What it holds</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="describing-where-item"><td><b>The description</b></td><td>In the folder of the thing it describes</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="describing-where-catalogue"><td><b>The catalogue</b></td><td>One line for each: its name, its use and its version. It is made from the descriptions, never written by hand. <code>CoreBuilder</code> has the one for everything standard, and each Builder's folder has one for what it added</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="describing-where-page"><td><b>The Catalogue page</b></td><td>Under Project in the menu. It shows both together, to look things up. Nothing is changed there</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="describing-where-first"><td><b>The first page</b></td><td>In plain words, because a new session doesn't know QDL yet. It says how to read the rest</td><td><span class="st warn">Proposed</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="table" data-id="describing-rules">
+<h3>Rules</h3>
+<div class="tw"><table>
+<thead><tr><th>Rule</th><th>What it means</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-id="describing-rules-own"><td><b>The product's own copy first</b></td><td>The public repo may be newer than what the product has. It is only for seeing what else there is</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="describing-rules-trust"><td><b>Adding someone else's needs your yes</b></td><td>Its description is something Claude will follow</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="describing-rules-guides"><td><b>The guides become descriptions</b></td><td>So that there is one kind of explanation. The core's parts have 17 short guides today</td><td><span class="st warn">Proposed</span></td></tr>
+</tbody></table></div>
+</section>
+<section data-kind="fold" data-id="describing-test">
+<details class="more"><summary>How we know that it works</summary><div class="in">
+<p>A new session gets nothing but this, and is asked to make a Builder, add a page and choose the right component. Where it guesses or has to ask, a description has a gap.</p>
+</div></details>
+</section>
+</body>
+</html>
