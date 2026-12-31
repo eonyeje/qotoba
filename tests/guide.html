@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>CoreBuilder's tests</title></head>
+<body>
+<h1>CoreBuilder's tests</h1>
+<p>They run here, before a change to CoreBuilder is committed. Products don't get them.</p>
+<ul>
+<li><code>core-tests.mjs</code>, <code>design-tests.mjs</code>, <code>repo-tests.mjs</code>, <code>history-tests.mjs</code> and <code>newer-tests.mjs</code>, with node. They don't depend on each other, so run them at the same time.</li>
+<li>The page checks: run <code>node CoreBuilder/session/try.mjs PORT tests/sample tests</code>, open it at desktop, tablet and phone size, one at a time and in front, because a tab behind another runs too slowly, and in each run <code>import('/tests/page-checks.js').then(m => m.run())</code>. With <code>src/FrameworkBuilder</code> instead of <code>tests/sample</code>, it only checks that every page draws well.</li>
+</ul>
+</body>
+</html>

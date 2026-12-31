@@ -47,7 +47,7 @@
 <ol>
 <li>Replace the repo's whole <code>CoreBuilder</code> folder with the one in the public repo it comes from. Take the old folder away first, so that nothing old stays in it. A person can do this by hand. Every Builder in the repo gets it.</li>
 <li>Run <code>core</code>, so that it is noted which version the repo has. Run from a copy of the newer <code>CoreBuilder</code> somewhere else, with <code>--home</code> set to the product's folder, it replaces the folder too, and stops if the core was edited there, because that edit would be lost.</li>
-<li>Run the tests below.</li>
+<li>Run <code>check</code> for each Builder in the repo. The core was tested where it is made, so don't test it here.</li>
 <li>Write the paths that the artifact serves now to a file, one on each line, and run <code>artifact</code> with <code>--had</code>. Update the artifact with the files it gives, and take away the ones it lists. The version before stays, in case the new one doesn't start.</li>
 </ol>
 <p>The product's pages, comments and history are not touched. A new core always opens older designs. If the saved form ever has to change, the core that changes it also converts it.</p>
@@ -99,7 +99,7 @@
 <tr><td><code>commit</code></td><td>Runs <code>commit</code>. It refuses a page that isn't ready, code whose tests have not passed as it stands, and anything that changed after the press. While any page with something to commit isn't ready, it commits nothing, and <code>push</code> pushes nothing. With <code>push: true</code> it pushes as well. The closed comments and the seen changes of each page go in with it, in <code>history/comments</code> and <code>history/changes</code>. Never write those files by hand</td></tr>
 <tr><td><code>push</code></td><td>Runs <code>push</code>. It brings in main first if main has moved, then pushes to main</td></tr>
 <tr><td><code>open</code></td><td>Runs <code>open</code>. It shows a page as it was in that commit</td></tr>
-<tr><td><code>build</code></td><td>Runs <code>working</code>, changes the code to match the designs in <code>pages</code>, runs the tests, then runs <code>built</code> with the real results. A failed build is reported too. The code stays uncommitted</td></tr>
+<tr><td><code>build</code></td><td>Runs <code>working</code>, changes the code to match the designs in <code>pages</code>, runs the product's own tests, then runs <code>built</code> with the real results. A failed build is reported too. The code stays uncommitted</td></tr>
 <tr><td><code>newer</code></td><td>Runs <code>newer</code>, as under Keeping the core up to date</td></tr>
 <tr><td><code>keep</code></td><td>Runs <code>keep</code>. It puts the number in <code>measure</code>, of the report in <code>build</code>, in <code>history/benchmarks</code> with the computer it ran on. It is not committed: it waits for the next Commit</td></tr>
 <tr><td><code>run</code></td><td>Starts the page in <code>page</code> on what <code>on</code> names, then runs <code>ran</code> to say where it is. Keep the process id: you will be asked to stop it</td></tr>
@@ -147,18 +147,11 @@ stopped  --live DIR --out DIR
 skills   --live DIR                              write the skills whose pages Build was pressed for
 skills   --test yes                              say if the skills are as designed
 check                                            check ids, links and folders of design/</pre>
-<p>The start of <code>builder.mjs</code> explains the plan files. To try the Builder on this machine, run <code>node CoreBuilder/session/try.mjs PORT FOLDER</code>. With no folder it opens the sample.</p>
-
-<h2>The tests</h2>
-<p>They don't depend on each other, so run them at the same time.</p>
-<ul>
-<li><code>session/tests/design-tests.mjs</code>, <code>repo-tests.mjs</code>, <code>history-tests.mjs</code>, <code>newer-tests.mjs</code> and <code>core-tests.mjs</code>, with node.</li>
-<li>The page checks: open the sample with <code>try.mjs</code> at desktop, tablet and phone size, one at a time and in front, because a tab behind another runs too slowly, and in each run <code>import('/session/tests/page-checks.js').then(m => m.run())</code>. Open the product's own pages the same way: there it only checks that every page draws well.</li>
-</ul>
+<p>The start of <code>builder.mjs</code> explains the plan files. To try the Builder on this machine, run <code>node CoreBuilder/session/try.mjs PORT FOLDER</code>.</p>
 
 <h2>Changing the Builder itself</h2>
 <ul>
-<li>Do it only in the repo where the core is made. In a product, ask for it there instead.</li>
+<li>Do it only in the repo where the core is made. In a product, ask for it there instead. Its tests are in that repo too, and don't come with the core.</li>
 <li>Nothing about one product goes in the core. A standard page has to make sense in every product.</li>
 <li>Work in the folder of the part it is about. Change its checks and its guide with it. A new part is a new folder, and one line in <code>builder.js</code>.</li>
 <li>New features come as a new version: a new number and what it brought, in <code>versions.json</code>. A fix can go into the version that is there. Older versions are in the repo's history.</li>

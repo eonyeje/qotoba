@@ -1,8 +1,8 @@
-// Opens the Builder on this machine, with a database that lives only in the browser tab:  node try.mjs [port] [the product's folder]
-// It starts from that product's pages, or from the sample when none is named. Nothing done here reaches the artifact or the files.
+// Opens the Builder on this machine, with a database that lives only in the browser tab:  node try.mjs PORT FOLDER [TESTS]
+// FOLDER is the product's, and it starts from its pages. TESTS is a folder to serve as /tests. Nothing done here reaches the artifact or the files.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { page } from './core.mjs'; import { readAll } from './pages.mjs';
-const here = path.dirname(fileURLToPath(import.meta.url)), core = path.join(here, '..'), home = process.argv[3] && path.resolve(process.argv[3]), port = +process.argv[2] || 5317;
-const cfg = home ? JSON.parse(fs.readFileSync(path.join(home, 'builder.json'), 'utf8')) : { name: 'Sample' }, versions = JSON.parse(fs.readFileSync(path.join(core, 'versions.json'), 'utf8')), n = versions.newest, design = home ? path.join(home, 'design') : path.join(here, 'tests/sample');
+const here = path.dirname(fileURLToPath(import.meta.url)), core = path.join(here, '..'), home = path.resolve(process.argv[3] || '.'), extra = process.argv[4] && path.resolve(process.argv[4]), port = +process.argv[2] || 5317;
+const cfg = JSON.parse(fs.readFileSync(path.join(home, 'builder.json'), 'utf8')), versions = JSON.parse(fs.readFileSync(path.join(core, 'versions.json'), 'utf8')), n = versions.newest, design = path.join(home, 'design');
 const kind = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
 const stand = `<script>{
 const docs = new Map(), hears = new Set(), snap = (id, d) => ({ id, exists: !!d, data: () => structuredClone(d), metadata: { fromCache: false } });
@@ -18,6 +18,6 @@ http.createServer((q, r) => {
   const u = decodeURIComponent(new URL(q.url, 'http://x').pathname);
   if (u === '/seed') { r.setHeader('content-type', 'application/json'); return r.end(JSON.stringify(Object.fromEntries(Object.entries(readAll(design)).map(([id, p]) => ['pages/' + id, p])))); }
   r.setHeader('cache-control', 'no-store'); if (u === '/versions.json') { r.setHeader('content-type', 'application/json'); return r.end(JSON.stringify({ ...versions, kept: [n] })); }
-  const f = path.join(core, u === '/' ? 'index.html' : u.replace(`/v/${n}/`, '/')); if (!f.startsWith(core) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.statusCode = 404; return r.end(); }
+  const root = extra && u.startsWith('/tests/') ? extra : core, f = path.join(root, u === '/' ? 'index.html' : root === extra ? u.slice(6) : u.replace(`/v/${n}/`, '/')); if (!f.startsWith(root + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.statusCode = 404; return r.end(); }
   let s = fs.readFileSync(f); if (u === '/') s = page(core, cfg).replace('<head>', '<head>' + stand); r.setHeader('content-type', (kind[path.extname(f)] || 'application/octet-stream') + '; charset=utf-8'); r.end(s);
 }).listen(port, '127.0.0.1', () => console.log('http://localhost:' + port));

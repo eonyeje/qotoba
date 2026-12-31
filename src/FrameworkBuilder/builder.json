@@ -5,7 +5,8 @@
   "main": "main",
   "code": [
     ".claude-plugin",
-    "skills"
+    "skills",
+    "tests"
   ],
   "skills": "skills"
 }

@@ -1,7 +1,7 @@
-// Tries the design commands (change, say, load, check) on the sample:  node session/tests/design-tests.mjs [folder for it]
-import { execFileSync as x } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { filesIn, fromFile, idOf, readAll } from '../pages.mjs';
-const here = path.dirname(fileURLToPath(import.meta.url)), core = path.join(here, '../..'), R = path.join(process.argv[2] || os.tmpdir(), 'qfb-design-test'), home = R + '/Builder'; fs.rmSync(R, { recursive: true, force: true }); fs.mkdirSync(home, { recursive: true });
-fs.writeFileSync(home + '/builder.json', '{ "name": "T", "main": "main" }'); fs.cpSync(path.join(here, 'sample'), home + '/design', { recursive: true });
+// Tries the design commands (change, say, load, check) on the sample:  node tests/design-tests.mjs [folder for it]
+import { execFileSync as x } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { filesIn, fromFile, idOf, readAll } from '../CoreBuilder/session/pages.mjs';
+const here = path.dirname(fileURLToPath(import.meta.url)), core = path.join(here, '../CoreBuilder'), R = path.join(process.argv[2] || os.tmpdir(), 'qfb-design-test'), home = R + '/Builder'; fs.rmSync(R, { recursive: true, force: true }); fs.mkdirSync(home, { recursive: true });
+fs.writeFileSync(home + '/builder.json', '{ "name": "T", "main": "main" }'); fs.cpSync(path.join(here, 'sample/design'), home + '/design', { recursive: true });
 const ok = (n, v, got) => { console.log(v ? 'ok  ' : 'BAD ', n, v ? '' : JSON.stringify(got)?.slice(0, 600)); if (!v) process.exitCode = 1; }, db = {}, of = c => Object.entries(db).filter(([k]) => k.startsWith(c + '/')).map(([, d]) => d.data);
 const mix = v => Array.isArray(v) ? v.map(mix) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).sort().map(([k, y]) => [k, mix(y)])) : v; // a real database gives fields back in its own order
 const put = (k, data) => { db[k] = { data: mix(data), version: (db[k]?.version || 0) + 1 }; };

@@ -1,0 +1,14 @@
+[
+ {
+  "id": "h-9c6669f7-a0b3",
+  "after": "<details class=\"more\"><summary>A new product, and a newer core <span class=\"st good\">Agreed</span> <span class=\"st built\">Built</span></summary><div class=\"in\">\n<ul>\n<li><b>New product:</b> <code>/qotoba:new-builder</code> does all of it. See <a href=\"#starting\">Starting a Builder</a>.</li>\n<li><b>Newer core:</b> a session replaces the whole <code>CoreBuilder</code> folder, checks that your own designs still work with it, and updates the artifacts. CoreBuilder is tested in Qotoba, never in a product. All the Builders in the repo get it together. Designs, comments and history stay as they are.</li>\n<li><b>If somebody edited the core in a product:</b> the update stops and names the files, because it would undo that edit. The change is asked for in Qotoba, so that every product gets it.</li>\n<li><b>If the new core does not start:</b> the artifact still has the one before it.</li>\n</ul>\n</div></details>",
+  "at": "2026-12-31T01:34:37.923Z",
+  "before": "<details class=\"more\"><summary>A new product, and a newer core <span class=\"st good\">Agreed</span> <span class=\"st built\">Built</span></summary><div class=\"in\">\n<ul>\n<li><b>New product:</b> <code>/qotoba:new-builder</code> does all of it. See <a href=\"#starting\">Starting a Builder</a>.</li>\n<li><b>Newer core:</b> a session replaces the whole <code>CoreBuilder</code> folder, runs the checks and updates the artifacts. All the Builders in the repo get it together. Designs, comments and history stay as they are.</li>\n<li><b>If somebody edited the core in a product:</b> the update stops and names the files, because it would undo that edit. The change is asked for in Qotoba, so that every product gets it.</li>\n<li><b>If the new core does not start:</b> the artifact still has the one before it.</li>\n</ul>\n</div></details>",
+  "on": "lives-release",
+  "page": "lives",
+  "reach": "builder",
+  "seenAt": "2026-12-31T01:46:38.436Z",
+  "title": "CoreBuilder is not tested in a product",
+  "why": "You asked for the testing step and the test folder to go. The tests are in the Qotoba repo now."
+ }
+]

@@ -1,5 +1,5 @@
-// Tries comments, changes and benchmarks in the repo:  node session/tests/history-tests.mjs [folder for it]
-import { execFileSync as x } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { hash } from '../../app/shared.js'; import { fromFile, toFile } from '../pages.mjs'; import { all, H, P, R, W, ask, db, edit, files, g, of, ok, page, put, repo, src, tool } from './world.mjs';
+// Tries comments, changes and benchmarks in the repo:  node tests/history-tests.mjs [folder for it]
+import { execFileSync as x } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { hash } from '../CoreBuilder/app/shared.js'; import { fromFile, toFile } from '../CoreBuilder/session/pages.mjs'; import { all, H, P, R, W, ask, db, edit, files, g, of, ok, page, put, repo, src, tool } from './world.mjs';
 let r;
 { const past = R + '/a' + W + '/history/', ls = k => fs.existsSync(past + k) ? fs.readdirSync(past + k) : [], j = f => JSON.parse(fs.readFileSync(past + f, 'utf8')), press = (more, ...ids) => { ask('commit', { pages: all(...ids), code: {}, ...more }); return tool('commit'); };
   for (const k of Object.keys(db)) if (/^(comments|changes)\//.test(k)) put(k); put('pages/n1', page('N1', ['n1-a', 'a'])); put('pages/n2', page('N2', ['n2-a', 'a'])); const had = { c: ls('comments').length, h: ls('changes').length };

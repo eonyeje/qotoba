@@ -10,4 +10,4 @@ export const when = t => { const d = new Date(t), today = new Date().toDateStrin
 export const kept = { get: (k, d = null) => { try { return JSON.parse(localStorage.getItem('qfb:' + k)) ?? d; } catch { return d; } }, set: (k, v) => { try { v == null ? localStorage.removeItem('qfb:' + k) : localStorage.setItem('qfb:' + k, JSON.stringify(v)); } catch { /* a convenience only */ } } };
 export const many = (n, one, more = one + 's') => n + ' ' + (n === 1 ? one : more);
 export const LAST = 'Project';                                                // the section the core's own pages stand in
-export const OWN = { home: 'Home', requests: 'Requests', build: 'Build', repo: 'Repository', installed: 'Designers', versions: 'Builder versions', test: 'Test' };       // the core's own pages. Home is the root: every other page is under it
+export const OWN = { home: 'Home', requests: 'Requests', build: 'Build', repo: 'Repository', installed: 'Designers', versions: 'Builder versions' };       // the core's own pages. Home is the root: every other page is under it
