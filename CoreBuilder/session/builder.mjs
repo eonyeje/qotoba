@@ -8,7 +8,8 @@
 //   change  --live DIR --out DIR --plan FILE                      change parts of pages. The change and its why go together. The copy in design/ follows
 //   say     --live DIR --out DIR --plan FILE                      answer comments, or start one of your own
 //   update, commit, push, open    --live DIR --out DIR            do what was pressed on the Repository page. Each one refuses without a press in app/ask. A commit takes the closed comments and the seen changes of its pages along, into history/
-//   newer   --live DIR --out DIR                                  look for a newer core, and bring it in. Run it when a command says it is time, about once a day, and when Check now is pressed on the Designers page
+//   newer   --live DIR --out DIR                                  look for updates and list them. It installs nothing. Run it when a command says it is time, about once a day, and when Check now is pressed on the Designers page
+//   install --live DIR --out DIR                                  install the updates that were ticked, when Install is pressed
 //   keep    --live DIR --out DIR                                  put one number of a build report in history/benchmarks. It goes in with the next commit
 //   look    --live DIR --out DIR                                  show the Repository page how the repo stands. Run it after any work in the repo
 //   working, failed, ran   --live DIR --out DIR --text WORDS      say how a request stands: being worked on, not done, or running
@@ -50,6 +51,6 @@ else {
   const home = find(), design = path.join(home, 'design'), all = { o, home, core, design, stop, git, tryGit, ...files(o) }; if (!fs.existsSync(path.join(home, 'builder.json'))) stop('No builder.json in ' + home);
   styles.at = path.relative(design, path.join(core, 'components/look/look.css')).replace(/\\/g, '/');
   if (CORE_COMMANDS.includes(cmd)) coreWork(cmd, all); else if (DESIGN_COMMANDS.includes(cmd)) designWork(cmd, all); else if (SKILL_COMMANDS.includes(cmd)) skillsWork(cmd, all); else repoWork(cmd, { ...all, db: all.live() });
-  // Any command that was given the database can tell that it is time to look for a newer core. It only says so: what was asked for comes first.
-  if (o.live && cmd !== 'newer') { const top = tryGit(home, 'rev-parse', '--show-toplevel'); if (top.ok && fs.existsSync(noteOf(top.out)) && due(all.live().app.core?.data, all.now())) console.error('TIME TO LOOK for a newer CoreBuilder. When what was asked for is done and written, export app again and run: newer'); }
+  // Any command that was given the database can tell that it is time to look for updates. It only says so: what was asked for comes first.
+  if (o.live && cmd !== 'newer') { const top = tryGit(home, 'rev-parse', '--show-toplevel'); if (top.ok && fs.existsSync(noteOf(top.out)) && due(all.live().app.core?.data, all.now())) console.error('TIME TO LOOK for updates. When what was asked for is done and written, export app again and run: newer'); }
 }

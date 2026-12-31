@@ -1,7 +1,8 @@
 {
   "source": "https://github.com/eonyeje/qotoba",
-  "newest": 16,
+  "newest": 17,
   "list": [
+    {"n": 17, "name": "You choose the updates", "made": "2026-12-31", "about": "The Designers page lists every update with what changed in it, and you tick the ones to install. Nothing is installed by itself any more. What an update brought goes away after the install."},
     {"n": 16, "name": "No tests in products, and no Test page", "made": "2026-12-31", "about": "CoreBuilder no longer brings its tests with it, and the guide no longer asks for them. CoreBuilder is tested where it is made. In a product, only your own designs are checked. The Test page is gone too."},
     {"n": 15, "name": "CoreBuilder updates itself", "made": "2026-12-31", "about": "A Designers page, which says which CoreBuilder you have. Claude looks for a newer one once a day and brings it in by itself, and Check now looks at once. A newer one is held back, with the reason, if CoreBuilder was edited in your repo or your designs don't work with it."},
     {"n": 14, "name": "Test page", "made": "2026-12-31", "about": "A page called Test, at the very bottom of the menu, with one panel. It does nothing. It is there to try how a Builder is brought up to date."},

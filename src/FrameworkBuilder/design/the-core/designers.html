@@ -19,11 +19,23 @@
 <thead><tr><th>Part</th><th>What it shows</th><th>Status</th></tr></thead>
 <tbody>
 <tr data-id="designers-parts-installed"><td><b>Installed</b></td><td>Every designer: those that came with <code>CoreBuilder</code>, with its version, and the project's own</td><td><span class="st warn">Proposed</span></td></tr>
-<tr data-id="designers-parts-updates"><td><b>CoreBuilder</b></td><td>Which version you have, when it was last checked, and what the last update brought. It <a href="#designers-auto">updates itself</a></td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="designers-parts-updates"><td><b>Updates</b></td><td>Every update there is, for <code>CoreBuilder</code> and for each designer. You <a href="#designers-auto">choose which to install</a></td><td><span class="st good">Agreed</span></td></tr>
 <tr data-id="designers-parts-add"><td><b>Add</b></td><td>Bring in a designer made for another project. It goes into this project's own folder</td><td><span class="st warn">Proposed</span></td></tr>
 <tr data-id="designers-parts-remove"><td><b>Remove</b></td><td>Only the project's own designers, and only when no page uses them</td><td><span class="st warn">Proposed</span></td></tr>
 <tr data-id="designers-parts-custom"><td><b>Custom</b></td><td>The project's own designers. They come with Update and can't be updated separately</td><td><span class="st warn">Proposed</span></td></tr>
 </tbody></table></div>
+</section>
+<section data-kind="table" data-id="designers-look">
+<h3>How the updates could look</h3>
+<p>The designers and versions are made up. <span class="st warn">Proposed</span></p>
+<div class="tw"><table>
+<thead><tr><th>Install</th><th>Update</th><th>You have</th><th>New</th><th>What changed</th></tr></thead>
+<tbody>
+<tr data-id="designers-look-core"><td>☑</td><td><b>CoreBuilder</b></td><td>16</td><td>18</td><td><b>17:</b> comments can have pictures. <b>18:</b> the menu opens faster</td></tr>
+<tr data-id="designers-look-ui"><td>☐</td><td><b>UI designer</b></td><td>3</td><td>4</td><td><b>4:</b> shows a screen at phone size</td></tr>
+<tr data-id="designers-look-data"><td>☑</td><td><b>Data designer</b></td><td>2</td><td>3</td><td><b>3:</b> links between tables. Needs CoreBuilder 18</td></tr>
+</tbody></table></div>
+<p>Under the list: <b>Install 2 updates</b>. Above it: <b>Check now</b>, and when it was last checked. With nothing new, only "Everything is up to date" and when it was checked.</p>
 </section>
 <section data-kind="table" data-id="designers-auto">
 <h3 id="designers-auto-h">How CoreBuilder stays up to date</h3>
@@ -31,10 +43,14 @@
 <div class="tw"><table>
 <thead><tr><th>Point</th><th>What happens</th><th>Status</th></tr></thead>
 <tbody>
-<tr data-id="designers-auto-when"><td><b>Once a day</b></td><td>The first time a session works with the Builder that day, for example after a Send. On a day when nobody uses the Builder, nothing is checked</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
-<tr data-id="designers-auto-now"><td><b>Check now</b></td><td>A button that looks at once</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
-<tr data-id="designers-auto-self"><td><b>By itself</b></td><td>The session replaces the <code>CoreBuilder</code> folder and updates your artifact. Your pages, comments and history stay as they are</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
-<tr data-id="designers-auto-held"><td><b>Held back</b></td><td>If <code>CoreBuilder</code> was edited in your repo, or a design in it doesn't work with the newer one. Nothing changes, and the page says why</td><td><span class="st warn">Proposed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="designers-auto-when"><td><b>Once a day</b></td><td>A session looks for updates the first time it works with the Builder that day. On a day when nobody uses the Builder, nothing is checked. What it finds goes in the list</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="designers-auto-now"><td><b>Check now</b></td><td>A button that looks at once, for <code>CoreBuilder</code> and for every designer</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="designers-auto-list"><td><b>The list</b></td><td>A line for each update: the version you have, the new one, and what changed. If you are several versions behind, it shows what changed in all of them</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="designers-auto-self"><td><b>You choose</b></td><td>You tick the updates you want and press Install. Nothing is installed by itself, <code>CoreBuilder</code> included. An update that you leave stays in the list. Your pages, comments and history stay as they are</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="designers-auto-needs"><td><b>One needs another</b></td><td>If a designer needs a newer <code>CoreBuilder</code>, ticking it ticks <code>CoreBuilder</code> too, and says so</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="designers-auto-own"><td><b>Each has its own version</b></td><td>A shared designer can be updated without <code>CoreBuilder</code>, and <code>CoreBuilder</code> without it</td><td><span class="st warn">Proposed</span></td></tr>
+<tr data-id="designers-auto-after"><td><b>After the install</b></td><td>The line leaves the list. "What it brought" is gone from this page. To read it again, open Builder versions</td><td><span class="st warn">Proposed</span> <span class="st built">Built</span></td></tr>
+<tr data-id="designers-auto-held"><td><b>Can't be installed</b></td><td>If it was edited in your repo, or one of your designs doesn't work with the newer one. The line says why, and can't be ticked</td><td><span class="st warn">Proposed</span> <span class="st built">Built</span></td></tr>
 <tr data-id="designers-auto-commit"><td><b>In the repo</b></td><td>It waits for your next Commit, and needs no build of its own because it was tested where it is made</td><td><span class="st warn">Proposed</span> <span class="st built">Built</span></td></tr>
 <tr data-id="designers-auto-back"><td><b>If it goes wrong</b></td><td>The version before stays in the artifact, under Builder versions</td><td><span class="st good">Agreed</span> <span class="st built">Built</span></td></tr>
 </tbody></table></div>
@@ -45,7 +61,7 @@
 <thead><tr><th>Where</th><th>What it brings in</th><th>From</th></tr></thead>
 <tbody>
 <tr data-id="designers-two-repository"><td><b>Repository page</b></td><td>The whole project: designs, code, its own designers and its copy of <code>CoreBuilder</code>. They always come together</td><td>This project's main</td></tr>
-<tr data-id="designers-two-designers"><td><b>Designers page</b></td><td>A newer <code>CoreBuilder</code>, with every shared designer in it. It comes by itself</td><td>The Qotoba repo</td></tr>
+<tr data-id="designers-two-designers"><td><b>Designers page</b></td><td>The updates you choose: a newer <code>CoreBuilder</code>, or a newer shared designer</td><td>The Qotoba repo</td></tr>
 </tbody></table></div>
 </section>
 <section data-kind="table" data-id="designers-guide">

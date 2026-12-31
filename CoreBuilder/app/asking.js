@@ -2,7 +2,7 @@
 import { now, h, when, many } from './helpers.js';
 import { show } from '../components/parts/parts.js';
 
-const LABEL = { look: 'look at the repo', update: 'update', commit: 'commit', push: 'push', open: 'open an earlier version', build: 'build', keep: 'keep a benchmark', newer: 'look for a newer CoreBuilder', run: 'run it', stop: 'stop it' };
+const LABEL = { look: 'look at the repo', update: 'update', commit: 'commit', push: 'push', open: 'open an earlier version', build: 'build', keep: 'keep a benchmark', newer: 'look for updates', install: 'install the updates', run: 'run it', stop: 'stop it' };
 export const ON = { desktop: 'the desktop', mobile: 'a mobile simulator', browser: 'the browser' };
 
 export function asking(fb) {

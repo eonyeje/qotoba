@@ -1,8 +1,8 @@
 // The session's side of the Repository and Build pages. Each command does what app/ask asks for, and answers it: a request is done, failed, or
 // waits for the owner to choose. Nothing is written to the artifact unless the repo part worked, and a press covers only what was on the page.
 import { execFileSync } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
-import { hash, stable } from '../app/shared.js'; import { computer, history } from './history.mjs'; import { edited, noteOf } from './core.mjs'; import { join } from './join.mjs'; import { bringNewer } from './newer.mjs'; import { check, drop, filesIn, fromFile, idOf, idsIn, placeOf, toFile, write } from './pages.mjs'; import { reportFaults } from './report.mjs';
-export const COMMANDS = ['look', 'update', 'commit', 'push', 'open', 'keep', 'newer', 'working', 'built', 'failed', 'ran', 'stopped'];
+import { hash, stable } from '../app/shared.js'; import { computer, history } from './history.mjs'; import { edited, noteOf } from './core.mjs'; import { join } from './join.mjs'; import { install, lookForUpdates } from './newer.mjs'; import { check, drop, filesIn, fromFile, idOf, idsIn, placeOf, toFile, write } from './pages.mjs'; import { reportFaults } from './report.mjs';
+export const COMMANDS = ['look', 'update', 'commit', 'push', 'open', 'keep', 'newer', 'install', 'working', 'built', 'failed', 'ran', 'stopped'];
 const many = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
 class No extends Error {}
 export function repoWork(cmd, { o, home, core, design, db, set, give, git, tryGit, now, uid }) {
@@ -115,12 +115,12 @@ export function repoWork(cmd, { o, home, core, design, db, set, give, git, tryGi
   const choose = c => end('choose', 'The same part was changed on both sides', { clashes: c });
   try {
     if (cmd === 'look') { const r = reach(); if (ask.do === 'look' || !['asked', 'working', 'choose'].includes(ask.state)) return end('done', r.ok ? 'Looked at the repo' : tryGit(root, 'remote', 'get-url', 'origin').ok ? 'Looked at the repo here. Origin could not be reached' : 'Looked at the repo here. It has no origin to push to yet'); return give([set('app/repo', look(), db.app.repo)]); }
-    if (['update', 'commit', 'push', 'open', 'keep'].includes(cmd) && (ask.do !== cmd || ask.state !== 'asked')) { console.error(`NOTHING DONE: ${cmd} was not asked for. It needs a press in the Builder.`); process.exit(1); }
-    if (cmd === 'newer') {
-      const was = db.app.core?.data, c = bringNewer({ root, home, core, ...(o.from ? { from: o.from } : {}), now: now() }), behind = c.state === 'updated' || was?.version && was.version < c.version && c.state !== 'made', text = { made: 'CoreBuilder is made in this repo', newest: 'CoreBuilder is the newest', updated: `CoreBuilder was updated from version ${c.from} to ${c.version}`, held: `CoreBuilder version ${c.newest} was held back. ${c.why}`, unreachable: 'The repo where CoreBuilder is made could not be reached: ' + c.why }[c.state];
-      // What an update brought stays on the page until the next one.
-      ops.push(set('app/core', c.state === 'newest' && was?.state === 'updated' && was.version === c.version ? { ...was, at: c.at } : c, db.app.core)); const say = behind ? { next: `Run artifact from the CoreBuilder in this repo, with --had, and update the artifact to version ${c.version}. Then write these files, and not before: they say that the artifact has it.` } : !was && c.state !== 'made' ? { next: `Look in the artifact's versions.json which version it has. If that is older than ${c.version}, run artifact with --had and update it first. Then write these files.` } : {};
-      return ask.do === 'newer' && ['asked', 'working'].includes(ask.state) ? end(['held', 'unreachable'].includes(c.state) ? 'failed' : 'done', text, {}, say) : give([...ops, set('app/repo', look(), db.app.repo)], { result: c.state.toUpperCase(), text, ...say });
+    if (['update', 'commit', 'push', 'open', 'keep', 'install'].includes(cmd) && (ask.do !== cmd || ask.state !== 'asked')) { console.error(`NOTHING DONE: ${cmd} was not asked for. It needs a press in the Builder.`); process.exit(1); }
+    if (['newer', 'install'].includes(cmd)) {
+      const was = db.app.core?.data, o2 = { root, home, core, was, ...(o.from ? { from: o.from } : {}), now: now() }, { found: c, did, no } = cmd === 'install' ? install({ ...o2, chosen: ask.install || {} }) : { found: lookForUpdates(o2) };
+      const text = did || no || { made: 'CoreBuilder is made in this repo', newest: 'Everything is up to date', updates: many(c.updates.length, 'update') + ' on the Designers page', unreachable: 'The repo where CoreBuilder is made could not be reached: ' + c.why }[c.state];
+      ops.push(set('app/core', c, db.app.core)); const behind = did || was?.version && was.version < c.version && c.state !== 'made', say = behind ? { next: `Run artifact from the CoreBuilder in this repo, with --had, and update the artifact to version ${c.version}. Then write these files, and not before: they say that the artifact has it.` } : !was && c.state !== 'made' ? { next: `Look in the artifact's versions.json which version it has. If that is older than ${c.version}, run artifact with --had and update it first. Then write these files.` } : {};
+      return ask.do === cmd && ['asked', 'working'].includes(ask.state) ? end(no || c.state === 'unreachable' ? 'failed' : 'done', text, {}, say) : give([...ops, set('app/repo', look(), db.app.repo)], { result: c.state.toUpperCase(), text, ...say });
     }
     if (cmd === 'update') { const u = update(); return u.clashes ? choose(u.clashes) : end('done', u); }
     if (cmd === 'commit' && !ask.committed || cmd === 'push') held();
